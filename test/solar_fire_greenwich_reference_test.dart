@@ -22,18 +22,31 @@ void main(){
    degree(9,9,36),degree(9,29,3),degree(10,27,42),
   ];
   final e=Ephemeris();
+  var total=0;
   for(final mode in EphemerisMode.values){
    final path=mode==EphemerisMode.jpl?env['ASTRO_JPL_PATH']:env['ASTRO_EPHE_PATH'];
-   if(mode==EphemerisMode.jpl&&path==null)continue;
+   if(mode==EphemerisMode.jpl) {
+    expect(path, isNotNull, reason:'AUDIT-01 requires DE440 reference data');
+   }
    final c=e.calculate(DateTime.utc(2000,1,1,12),51+29/60,0,'P',mode:mode,path:path??'',jplFile:env['ASTRO_JPL_FILE']??'de440.eph');
+   var maxArcsec=0.0;
+   void check(double actual,double expected,String label){
+    final delta=distance(actual,expected);
+    if(delta*3600>maxArcsec)maxArcsec=delta*3600;
+    stdout.writeln('AUDIT-01 $mode $label delta_arcsec=${(delta*3600).toStringAsFixed(3)}');
+    expect(delta,lessThan(1/60+0.0001),reason:'$mode $label');
+    total++;
+   }
    for(var i=0;i<11;i++){
-    expect(distance(c.planets[i].longitude,planets[i]),lessThan(1/60+0.0001),reason:'$mode ${c.planets[i].name}');
+    check(c.planets[i].longitude,planets[i],c.planets[i].name);
    }
    for(var i=0;i<12;i++){
-    expect(distance(c.houses[i],houses[i]),lessThan(1/60+0.0001),reason:'$mode house ${i+1}');
+    check(c.houses[i],houses[i],'house ${i+1}');
    }
-   expect(distance(c.asc,houses[0]),lessThan(1/60+0.0001));
-   expect(distance(c.mc,houses[9]),lessThan(1/60+0.0001));
+   check(c.asc,houses[0],'ASC');
+   check(c.mc,houses[9],'MC');
+   stdout.writeln('AUDIT-01 $mode 25/25 max_arcsec=${maxArcsec.toStringAsFixed(3)}');
   }
+  expect(total,75);
  },skip:env['ASTRO_NATIVE_TEST']!='1');
 }
