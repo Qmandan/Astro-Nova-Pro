@@ -1,0 +1,2745 @@
+{
+  "reference": "2.10.03",
+  "tolerance": 1e-07,
+  "scope": "Native C vs PySwissEph, shared algorithm",
+  "total": 342,
+  "passed": 342,
+  "rows": [
+    {
+      "kind": "body",
+      "key": 0,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 1,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 2,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 3,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 4,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 5,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 6,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 7,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 8,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 9,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 11,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 15,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 16,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 17,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 18,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 19,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 20,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 40,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 41,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 42,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 43,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 44,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 45,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 46,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 47,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100377,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100482,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146199,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146108,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146472,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 38978,
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:258",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:2306",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:258",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:2306",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:258",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:2306",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Antares:258",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Antares:2306",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:258",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:2306",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:P",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:K",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:W",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:E",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:P",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:K",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:W",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:E",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:P",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:K",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:W",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:E",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:P",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:K",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:W",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:E",
+      "year": 1900,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "body",
+      "key": 0,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 1,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 2,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 3,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 4,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 5,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 6,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 7,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 8,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 9,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 11,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 15,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 16,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 17,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 18,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 19,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 20,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 40,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 41,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 42,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 43,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 44,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 45,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 46,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 47,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100377,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100482,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146199,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146108,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146472,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 38978,
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:258",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:2306",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:258",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:2306",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:258",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:2306",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Antares:258",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Antares:2306",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:258",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:2306",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:P",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:K",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:W",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:E",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:P",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:K",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:W",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:E",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:P",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:K",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:W",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:E",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:P",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:K",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:W",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:E",
+      "year": 1950,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "body",
+      "key": 0,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 1,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 2,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 3,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 4,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 5,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 6,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 7,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 8,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 9,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 11,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 15,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 16,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 17,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 18,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 19,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 20,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 40,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 41,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 42,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 43,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 44,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 45,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 46,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 47,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100377,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100482,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146199,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146108,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146472,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 38978,
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:258",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:2306",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:258",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:2306",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:258",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:2306",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Antares:258",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Antares:2306",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:258",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:2306",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:P",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:K",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:W",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:E",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:P",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:K",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:W",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:E",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:P",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:K",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:W",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:E",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:P",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:K",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:W",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:E",
+      "year": 2000,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "body",
+      "key": 0,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 1,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 2,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 3,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 4,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 5,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 6,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 7,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 8,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 9,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 11,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 15,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 16,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 17,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 18,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 19,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 20,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 40,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 41,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 42,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 43,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 44,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 45,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 46,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 47,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100377,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100482,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146199,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146108,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146472,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 38978,
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:258",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:2306",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:258",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:2306",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:258",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:2306",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Antares:258",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Antares:2306",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:258",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:2306",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:P",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:K",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:W",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:E",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:P",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:K",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:W",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:E",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:P",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:K",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:W",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:E",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:P",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:K",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:W",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:E",
+      "year": 2025,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "body",
+      "key": 0,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 1,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 2,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 3,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 4,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 5,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 6,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 7,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 8,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 9,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 11,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 15,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 16,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 17,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 18,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 19,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 20,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 40,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 41,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 42,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 43,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 44,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 45,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 46,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 47,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100377,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100482,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146199,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146108,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146472,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 38978,
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:258",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:2306",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:258",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:2306",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:258",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:2306",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Antares:258",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Antares:2306",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:258",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:2306",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:P",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:K",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:W",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:E",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:P",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:K",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:W",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:E",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:P",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:K",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:W",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:E",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:P",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:K",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:W",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:E",
+      "year": 2050,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "body",
+      "key": 0,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 1,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 2,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 3,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 4,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 5,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 6,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 7,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 8,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 9,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 11,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 15,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 16,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 17,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 18,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 19,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 20,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 40,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 41,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 42,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 43,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 44,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 45,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 46,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "body",
+      "key": 47,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100377,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 100482,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146199,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146108,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 146472,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "asteroid",
+      "key": 38978,
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:258",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Regulus:2306",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:258",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Sirius:2306",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:258",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Aldebaran:2306",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Antares:258",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Antares:2306",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:258",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 258
+    },
+    {
+      "kind": "star",
+      "key": "Fomalhaut:2306",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": 2306
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:P",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:K",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:W",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "38.42,27.14:E",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:P",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:K",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:W",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "0,0:E",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:P",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:K",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:W",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "-33.87,151.21:E",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:P",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:K",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:W",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    },
+    {
+      "kind": "house",
+      "key": "65,25:E",
+      "year": 2100,
+      "max_error": 0.0,
+      "ok": true,
+      "flags": null
+    }
+  ]
+}

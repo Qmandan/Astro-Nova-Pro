@@ -1,0 +1,86 @@
+[
+  {
+    "id": 0,
+    "flags": 260,
+    "longitude": 280.81360986912307,
+    "swiss_flag": false
+  },
+  {
+    "id": 1,
+    "flags": 260,
+    "longitude": 293.9133221713465,
+    "swiss_flag": false
+  },
+  {
+    "id": 17,
+    "flags": 260,
+    "longitude": 309.01328190726275,
+    "swiss_flag": false
+  },
+  {
+    "id": 18,
+    "flags": 260,
+    "longitude": 282.27067574544833,
+    "swiss_flag": false
+  },
+  {
+    "id": 19,
+    "flags": 260,
+    "longitude": 228.99132999000923,
+    "swiss_flag": false
+  },
+  {
+    "id": 20,
+    "flags": 260,
+    "longitude": 209.2212997749649,
+    "swiss_flag": false
+  },
+  {
+    "id": 15,
+    "flags": 260,
+    "longitude": 19.002735598722378,
+    "swiss_flag": false
+  },
+  {
+    "id": 16,
+    "flags": 260,
+    "longitude": 279.4696043909954,
+    "swiss_flag": false
+  },
+  {
+    "id": 38978,
+    "flags": 260,
+    "longitude": 275.76515947626194,
+    "swiss_flag": false
+  },
+  {
+    "id": 60000,
+    "flags": 260,
+    "longitude": 279.705091494326,
+    "swiss_flag": false
+  },
+  {
+    "id": 100377,
+    "flags": 260,
+    "longitude": 60.26848374025933,
+    "swiss_flag": false
+  },
+  {
+    "id": 146108,
+    "flags": 260,
+    "longitude": 213.0023648956112,
+    "swiss_flag": false
+  },
+  {
+    "id": 146199,
+    "flags": 260,
+    "longitude": 24.39881611870822,
+    "swiss_flag": false
+  },
+  {
+    "id": 146472,
+    "flags": 260,
+    "longitude": 191.73424136388846,
+    "swiss_flag": false
+  }
+]

@@ -1,0 +1,1599 @@
+{
+  "version": "2.10.03",
+  "rows": [
+    {
+      "jd": 2440587.5,
+      "body": 0,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.15628470612336,
+      "latitude": -2.052083383261085e-05,
+      "speed": 1.0192523251949515,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 0,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.15628470612336,
+      "latitude": -2.052083383261085e-05,
+      "speed": 1.0192523251949515,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 0,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.15628470612336,
+      "latitude": -2.052083383261085e-05,
+      "speed": 1.0192523251949515,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 1,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 190.69904810254516,
+      "latitude": -2.2878323781551764,
+      "speed": 12.54767103667476,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 1,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 190.69904810254516,
+      "latitude": -2.2878323781551764,
+      "speed": 12.54767103667476,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 1,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 190.69904810254516,
+      "latitude": -2.2878323781551764,
+      "speed": 12.54767103667476,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 2,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 299.02147381023,
+      "latitude": -0.5085875435771836,
+      "speed": 0.5621733139532596,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 2,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 299.02147381023,
+      "latitude": -0.5085875435771836,
+      "speed": 0.5621733139532596,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 2,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 299.02147381023,
+      "latitude": -0.5085875435771836,
+      "speed": 0.5621733139532596,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 3,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 274.45326980816844,
+      "latitude": -0.26058682198550254,
+      "speed": 1.258317633789974,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 3,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 274.45326980816844,
+      "latitude": -0.26058682198550254,
+      "speed": 1.258317633789974,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 3,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 274.45326980816844,
+      "latitude": -0.26058682198550254,
+      "speed": 1.258317633789974,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 4,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 342.2362516788531,
+      "latitude": -0.8108545929037078,
+      "speed": 0.7457579266425487,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 4,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 342.2362516788531,
+      "latitude": -0.8108545929037078,
+      "speed": 0.7457579266425487,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 4,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 342.2362516788531,
+      "latitude": -0.8108545929037078,
+      "speed": 0.7457579266425487,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 5,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 212.32500320000833,
+      "latitude": 1.2092345778306055,
+      "speed": 0.13676061757239696,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 5,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 212.32500320000833,
+      "latitude": 1.2092345778306055,
+      "speed": 0.13676061757239696,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 5,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 212.32500320000833,
+      "latitude": 1.2092345778306055,
+      "speed": 0.13676061757239696,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 6,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 32.062306023104455,
+      "latitude": -2.5245293559309396,
+      "speed": -0.005422158678143165,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 6,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 32.062306023104455,
+      "latitude": -2.5245293559309396,
+      "speed": -0.005422158678143165,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 6,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 32.062306023104455,
+      "latitude": -2.5245293559309396,
+      "speed": -0.005422158678143165,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 7,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 188.7205892067852,
+      "latitude": 0.7196578807027766,
+      "speed": 0.0116235049474946,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 7,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 188.7205892067852,
+      "latitude": 0.7196578807027766,
+      "speed": 0.0116235049474946,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 7,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 188.7205892067852,
+      "latitude": 0.7196578807027766,
+      "speed": 0.0116235049474946,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 8,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 239.88586092030948,
+      "latitude": 1.6523839165807195,
+      "speed": 0.03045684157949622,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 8,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 239.88586092030948,
+      "latitude": 1.6523839165807195,
+      "speed": 0.03045684157949622,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 8,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 239.88586092030948,
+      "latitude": 1.6523839165807195,
+      "speed": 0.03045684157949622,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 9,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 177.39227022831497,
+      "latitude": 15.810679417325808,
+      "speed": -0.0009436042882566135,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 9,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 177.39227022831497,
+      "latitude": 15.810679417325808,
+      "speed": -0.0009436042882566135,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 9,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 177.39227022831497,
+      "latitude": 15.810679417325808,
+      "speed": -0.0009436042882566135,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 11,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 344.0586511057834,
+      "latitude": 0.0,
+      "speed": -0.000889996668509278,
+      "status": "accepted"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 11,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 344.0586511057834,
+      "latitude": 0.0,
+      "speed": -0.000889996668509278,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 11,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 344.0586511057834,
+      "latitude": 0.0,
+      "speed": -0.000889996668509278,
+      "status": "fallback"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 17,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 17,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 17,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 18,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 18,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 18,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 19,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 19,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 19,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 20,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 20,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 20,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 15,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 15,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 15,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 16,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 16,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 16,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 10433,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 10433,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 10433,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 100377,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 100377,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2440587.5,
+      "body": 100377,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 0,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.36891967534336,
+      "latitude": 0.000232326514176311,
+      "speed": 1.0194320944210782,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 0,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.36891967534336,
+      "latitude": 0.000232326514176311,
+      "speed": 1.0194320944210782,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 0,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.36891967534336,
+      "latitude": 0.000232326514176311,
+      "speed": 1.0194320944210782,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 1,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 223.32377543840954,
+      "latitude": 5.170815468996152,
+      "speed": 12.021182719804214,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 1,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 223.32377543840954,
+      "latitude": 5.170815468996152,
+      "speed": 12.021182719804214,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 1,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 223.32377543840954,
+      "latitude": 5.170815468996152,
+      "speed": 12.021182719804214,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 2,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 271.8892750074874,
+      "latitude": -0.9948251818699607,
+      "speed": 1.5562540922626242,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 2,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 271.8892750074874,
+      "latitude": -0.9948251818699607,
+      "speed": 1.5562540922626242,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 2,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 271.8892750074874,
+      "latitude": -0.9948251818699607,
+      "speed": 1.5562540922626242,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 3,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 241.5657983261687,
+      "latitude": 2.066347990864614,
+      "speed": 1.2090397204249068,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 3,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 241.5657983261687,
+      "latitude": 2.066347990864614,
+      "speed": 1.2090397204249068,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 3,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 241.5657983261687,
+      "latitude": 2.066347990864614,
+      "speed": 1.2090397204249068,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 4,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 327.9633133185202,
+      "latitude": -1.067782948274341,
+      "speed": 0.7756727772750058,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 4,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 327.9633133185202,
+      "latitude": -1.067782948274341,
+      "speed": 0.7756727772750058,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 4,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 327.9633133185202,
+      "latitude": -1.067782948274341,
+      "speed": 0.7756727772750058,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 5,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 25.253030309421764,
+      "latitude": -1.2621728355212258,
+      "speed": 0.040761317651403686,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 5,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 25.253030309421764,
+      "latitude": -1.2621728355212258,
+      "speed": 0.040761317651403686,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 5,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 25.253030309421764,
+      "latitude": -1.2621728355212258,
+      "speed": 0.040761317651403686,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 6,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 40.39563895600193,
+      "latitude": -2.4448225546192166,
+      "speed": -0.01994475935472004,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 6,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 40.39563895600193,
+      "latitude": -2.4448225546192166,
+      "speed": -0.01994475935472004,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 6,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 40.39563895600193,
+      "latitude": -2.4448225546192166,
+      "speed": -0.01994475935472004,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 7,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 314.8092231658263,
+      "latitude": -0.6583328776085637,
+      "speed": 0.05034355444612237,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 7,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 314.8092231658263,
+      "latitude": -0.6583328776085637,
+      "speed": 0.05034355444612237,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 7,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 314.8092231658263,
+      "latitude": -0.6583328776085637,
+      "speed": 0.05034355444612237,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 8,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 303.19298122364415,
+      "latitude": 0.23499118275176933,
+      "speed": 0.03557012441920768,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 8,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 303.19298122364415,
+      "latitude": 0.23499118275176933,
+      "speed": 0.03557012441920768,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 8,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 303.19298122364415,
+      "latitude": 0.23499118275176933,
+      "speed": 0.03557012441920768,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 9,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 251.45470884674097,
+      "latitude": 10.855202461622458,
+      "speed": 0.03515290155875641,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 9,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 251.45470884674097,
+      "latitude": 10.855202461622458,
+      "speed": 0.03515290155875641,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 9,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 251.45470884674097,
+      "latitude": 10.855202461622458,
+      "speed": 0.03515290155875641,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 11,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 123.95289541307294,
+      "latitude": 0.0,
+      "speed": -0.054382186675331005,
+      "status": "accepted"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 11,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 123.95289541307294,
+      "latitude": 0.0,
+      "speed": -0.054382186675331005,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 11,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 123.95289541307294,
+      "latitude": 0.0,
+      "speed": -0.054382186675331005,
+      "status": "fallback"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 17,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 17,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 17,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 18,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 18,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 18,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 19,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 19,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 19,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 20,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 20,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 20,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 15,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 15,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 15,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 16,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 16,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 16,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 10433,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 10433,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 10433,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 100377,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 100377,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2451545.0,
+      "body": 100377,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 0,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.81360986912307,
+      "latitude": -0.00018243401698156132,
+      "speed": 1.0196459247675222,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 0,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.81360986912307,
+      "latitude": -0.00018243401698156132,
+      "speed": 1.0196459247675222,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 0,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 280.81360986912307,
+      "latitude": -0.00018243401698156132,
+      "speed": 1.0196459247675222,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 1,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 293.9133221713465,
+      "latitude": -4.609748088147543,
+      "speed": 13.444152419743649,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 1,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 293.9133221713465,
+      "latitude": -4.609748088147543,
+      "speed": 13.444152419743649,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 1,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 293.9133221713465,
+      "latitude": -4.609748088147543,
+      "speed": 13.444152419743649,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 2,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 259.8699833564179,
+      "latitude": 1.1134973379027757,
+      "speed": 1.2864330508510922,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 2,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 259.8699833564179,
+      "latitude": 1.1134973379027757,
+      "speed": 1.2864330508510922,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 2,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 259.8699833564179,
+      "latitude": 1.1134973379027757,
+      "speed": 1.2864330508510922,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 3,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 327.7121008407785,
+      "latitude": -1.4052934538978081,
+      "speed": 1.0736195908860788,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 3,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 327.7121008407785,
+      "latitude": -1.4052934538978081,
+      "speed": 1.0736195908860788,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 3,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 327.7121008407785,
+      "latitude": -1.4052934538978081,
+      "speed": 1.0736195908860788,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 4,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 121.91786171689449,
+      "latitude": 3.9146007624597017,
+      "speed": -0.3279927741171389,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 4,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 121.91786171689449,
+      "latitude": 3.9146007624597017,
+      "speed": -0.3279927741171389,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 4,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 121.91786171689449,
+      "latitude": 3.9146007624597017,
+      "speed": -0.3279927741171389,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 5,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 73.21555680607372,
+      "latitude": -0.60153229101055,
+      "speed": -0.10646624046373658,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 5,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 73.21555680607372,
+      "latitude": -0.60153229101055,
+      "speed": -0.10646624046373658,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 5,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 73.21555680607372,
+      "latitude": -0.60153229101055,
+      "speed": -0.10646624046373658,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 6,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 344.52410575437875,
+      "latitude": -1.9775637084638125,
+      "speed": 0.07562250446062069,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 6,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 344.52410575437875,
+      "latitude": -1.9775637084638125,
+      "speed": 0.07562250446062069,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 6,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 344.52410575437875,
+      "latitude": -1.9775637084638125,
+      "speed": 0.07562250446062069,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 7,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 53.63583572018532,
+      "latitude": -0.25271772817673926,
+      "speed": -0.02437718800343893,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 7,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 53.63583572018532,
+      "latitude": -0.25271772817673926,
+      "speed": -0.02437718800343893,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 7,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 53.63583572018532,
+      "latitude": -0.25271772817673926,
+      "speed": -0.02437718800343893,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 8,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 357.2977194243433,
+      "latitude": -1.2853856343117194,
+      "speed": 0.013806281719243465,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 8,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 357.2977194243433,
+      "latitude": -1.2853856343117194,
+      "speed": 0.013806281719243465,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 8,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 357.2977194243433,
+      "latitude": -1.2853856343117194,
+      "speed": 0.013806281719243465,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 9,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 301.0647255260657,
+      "latitude": -3.274230031629791,
+      "speed": 0.03069552698054264,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 9,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 301.0647255260657,
+      "latitude": -3.274230031629791,
+      "speed": 0.03069552698054264,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 9,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 301.0647255260657,
+      "latitude": -3.274230031629791,
+      "speed": 0.03069552698054264,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 11,
+      "requested": "moshier",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 0.874531017486623,
+      "latitude": 0.0,
+      "speed": -0.20348800447975296,
+      "status": "accepted"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 11,
+      "requested": "swiss",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 0.874531017486623,
+      "latitude": 0.0,
+      "speed": -0.20348800447975296,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 11,
+      "requested": "jpl",
+      "flags": 260,
+      "actual": "moshier",
+      "longitude": 0.874531017486623,
+      "latitude": 0.0,
+      "speed": -0.20348800447975296,
+      "status": "fallback"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 17,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 17,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 17,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 18,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 18,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 18,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 19,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 19,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 19,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 20,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 20,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 20,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 15,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 15,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 15,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 16,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 16,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 16,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 10433,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 10433,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 10433,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 100377,
+      "requested": "moshier",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 100377,
+      "requested": "swiss",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "jd": 2460676.5,
+      "body": 100377,
+      "requested": "jpl",
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    }
+  ],
+  "comparisons": []
+}

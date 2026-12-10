@@ -1,0 +1,7 @@
+{
+  "samples": 1000,
+  "matches": 1000,
+  "failures": [],
+  "polar_rejected": 8,
+  "limitations": "Python mirror, shared Moshier, not Dart or full Morinus; local offset fixed for each case"
+}

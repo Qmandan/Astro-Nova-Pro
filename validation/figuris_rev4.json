@@ -1,0 +1,7 @@
+{
+  "horizon_samples": 1000,
+  "horizon_matches": 1000,
+  "max_altitude_error_deg": 1.5631940186722204e-13,
+  "equal_house_boundary_tests": 36,
+  "limitations": "Python Swiss Moshier and independent spherical formula; not Dart, not full Morinus; equal spaced cusps only"
+}

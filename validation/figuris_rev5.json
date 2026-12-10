@@ -1,0 +1,28 @@
+{
+  "syzygy_checks": 400,
+  "max_error_seconds": 0.6579726934432983,
+  "house_systems": {
+    "P": {
+      "charts": 500,
+      "boundary_checks": 12000,
+      "invalid_shifted_charts": 0
+    },
+    "K": {
+      "charts": 500,
+      "boundary_checks": 12000,
+      "invalid_shifted_charts": 0
+    },
+    "W": {
+      "charts": 500,
+      "boundary_checks": 12000,
+      "invalid_shifted_charts": 0
+    },
+    "E": {
+      "charts": 500,
+      "boundary_checks": 12000,
+      "invalid_shifted_charts": 0
+    }
+  },
+  "invalid_shifted_charts": 0,
+  "limitations": "Python algorithm port, common Swiss library per root comparison; not Dart or full Morinus/Solar Fire; latitude +/-65"
+}

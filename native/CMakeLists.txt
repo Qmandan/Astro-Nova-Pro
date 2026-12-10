@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.18)
+project(swe C)
+set(SWE_SOURCE_DIR "" CACHE PATH "Swiss Ephemeris source directory")
+set(SWE_FILES swecl.c swedate.c swehel.c swehouse.c swejpl.c swemmoon.c swemplan.c sweph.c swephlib.c)
+list(TRANSFORM SWE_FILES PREPEND "${SWE_SOURCE_DIR}/")
+add_library(swe SHARED ${SWE_FILES})
+target_include_directories(swe PRIVATE "${SWE_SOURCE_DIR}")
+target_link_libraries(swe PRIVATE m)

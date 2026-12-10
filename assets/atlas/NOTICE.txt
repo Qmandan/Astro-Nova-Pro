@@ -1,0 +1,1 @@
+GeoNames geographical database: https://www.geonames.org/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted from supplied cities15000.txt; selected fields, sorted by population. No endorsement implied.

@@ -1,0 +1,27 @@
+{
+  "charts": 100,
+  "counts_total_match": {
+    "essential": [
+      3500,
+      3500
+    ],
+    "house": [
+      700,
+      700
+    ],
+    "phase": [
+      300,
+      300
+    ],
+    "total": [
+      700,
+      700
+    ],
+    "winner": [
+      100,
+      100
+    ]
+  },
+  "examples": [],
+  "limitations": "Python transcription of Dart scoring; actual Morinus methods executed; shared syzygy input and synthetic common day/hour rulers; not Dart runtime or end-to-end."
+}

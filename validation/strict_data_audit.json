@@ -1,0 +1,2981 @@
+{
+  "version": "2.10.03",
+  "files": {},
+  "rows": [
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 280.6632881017334,
+      "latitude": 7.653369107216638e-05,
+      "speed": 1.0198530538910693,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 279.61640817995755,
+      "latitude": 1.7444347920512184,
+      "speed": 14.473606349243065,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 259.63935459235324,
+      "latitude": 1.0559142956291785,
+      "speed": 1.2895979415204306,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 306.99616367603824,
+      "latitude": -1.6864348815458259,
+      "speed": 1.2433409674024336,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 284.2530342934595,
+      "latitude": -0.9282384237985958,
+      "speed": 0.770744307782397,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 241.23357617360247,
+      "latitude": 0.8143999891883045,
+      "speed": 0.1950475713121055,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 267.7749568125278,
+      "latitude": 1.0073046313360718,
+      "speed": 0.1162222506172935,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 250.16682936931744,
+      "latitude": 0.06333473657906853,
+      "speed": 0.05515756397362672,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 85.20517340067272,
+      "latitude": -1.299460314186897,
+      "speed": -0.02712025447860698,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 75.2427546098801,
+      "latitude": -9.775813887407214,
+      "speed": -0.017185482451785753,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-01-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 99.15441364279326,
+      "latitude": -0.00014889011314710293,
+      "speed": 0.9534972789312961,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 150.64843753349183,
+      "latitude": -5.131657285807918,
+      "speed": 12.079513536041516,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 124.95235307970353,
+      "latitude": 0.4953242933097742,
+      "speed": 1.106831354182373,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 109.9203760364744,
+      "latitude": -2.7071053625346297,
+      "speed": -0.5304772673926037,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 62.91501368605211,
+      "latitude": -0.22533213653287293,
+      "speed": 0.7068470642669327,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 242.15002006467898,
+      "latitude": 0.7950062163431549,
+      "speed": -0.07982945711598419,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 271.1771410456698,
+      "latitude": 0.9849430296333782,
+      "speed": -0.07258467258714889,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 249.3209887335339,
+      "latitude": 0.0386942060997754,
+      "speed": -0.03384668226601308,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 87.20176288115891,
+      "latitude": -1.1941245618304512,
+      "speed": 0.03663023077412375,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 76.72475966679426,
+      "latitude": -9.283756289063993,
+      "speed": 0.021676031540042398,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-07-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 279.3995583419311,
+      "latitude": 1.7785386653832975e-05,
+      "speed": 1.019231387145863,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 41.25078173490281,
+      "latitude": 1.7847697070055266,
+      "speed": 14.14084124881989,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 266.9185260431453,
+      "latitude": -0.507829742424535,
+      "speed": 1.5201008142805026,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 250.13167702999868,
+      "latitude": 1.2932513526758576,
+      "speed": 1.2409090528192488,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 161.5715154072533,
+      "latitude": 3.1947398846623387,
+      "speed": 0.14731245756069597,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 265.8458470265662,
+      "latitude": 0.30764585361997837,
+      "speed": 0.2250170809667716,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 277.64346270411744,
+      "latitude": 0.6006860481661114,
+      "speed": 0.11809575732005474,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 254.27939038757657,
+      "latitude": 0.0070400378684379065,
+      "speed": 0.05693229971860154,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 87.53289615862221,
+      "latitude": -1.2491338292652092,
+      "speed": -0.027643112962424162,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 76.2713871824926,
+      "latitude": -9.528422762603915,
+      "speed": -0.017597936549455177,
+      "status": "rejected"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1900-12-31",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 280.6659248228285,
+      "latitude": -3.629775548184056e-05,
+      "speed": 1.0193055356533438,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 197.01955530527655,
+      "latitude": -2.7752900771592857,
+      "speed": 12.737743091711929,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 299.2841837131293,
+      "latitude": -0.38502168155544664,
+      "speed": 0.488049516406125,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 275.0824326225093,
+      "latitude": -0.28027405843844366,
+      "speed": 1.2583323117992022,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 342.6091217224028,
+      "latitude": -0.8017005792044317,
+      "speed": 0.745719564551746,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 212.39312272965938,
+      "latitude": 1.2106357275330142,
+      "speed": 0.1357160026855356,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 32.05982871204177,
+      "latitude": -2.5220854159386743,
+      "speed": -0.0044871450511491644,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 188.7262844443013,
+      "latitude": 0.7199649645417819,
+      "speed": 0.011157464467854691,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 239.90104765168786,
+      "latitude": 1.6526562836973155,
+      "speed": 0.03028952519793666,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 177.3917289495119,
+      "latitude": 15.815253311485082,
+      "speed": -0.0012245368498995197,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-01-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 99.2308280248058,
+      "latitude": 0.00010500836248997876,
+      "speed": 0.9537845089428741,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 74.68162594519157,
+      "latitude": 5.005801447371553,
+      "speed": 12.649567531175478,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 92.63046522164426,
+      "latitude": 0.6350834841677535,
+      "speed": 2.1424893453008247,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 137.29268213794822,
+      "latitude": 1.8088529828258195,
+      "speed": 1.1624240290371077,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 109.14744070687097,
+      "latitude": 1.0499145766309013,
+      "speed": 0.6496448958747204,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 206.16862894761215,
+      "latitude": 1.2595628813619353,
+      "speed": 0.024160448096506623,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 49.15936196333522,
+      "latitude": -2.1786776945184614,
+      "speed": 0.09767004004376309,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 184.81687578616578,
+      "latitude": 0.7035848993561228,
+      "speed": 0.01681346176386398,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 238.51628030148458,
+      "latitude": 1.7272327074465295,
+      "speed": -0.01884486448250767,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 174.86300674764107,
+      "latitude": 15.712497651887487,
+      "speed": 0.013940176491498849,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-07-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 279.40377425847714,
+      "latitude": 9.971094130974116e-05,
+      "speed": 1.0196147094575612,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 320.2809350780401,
+      "latitude": -0.36979423259367855,
+      "speed": 14.482239281128532,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 272.589228584916,
+      "latitude": 2.9886665743873397,
+      "speed": -1.2072989557136105,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 234.3857121094997,
+      "latitude": 3.7866363041108224,
+      "speed": 0.8157837908409172,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 225.74271708586937,
+      "latitude": 0.8133146819250935,
+      "speed": 0.6335324227285893,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 237.4880657514709,
+      "latitude": 0.8822966650691376,
+      "speed": 0.19053378595578166,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 45.967136393792586,
+      "latitude": -2.3689384402404654,
+      "speed": -0.03130987989581237,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 193.41592721035857,
+      "latitude": 0.690211776301337,
+      "speed": 0.01669488443611681,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 241.97770532517112,
+      "latitude": 1.630208353584473,
+      "speed": 0.03144897137043706,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 179.70727230736614,
+      "latitude": 16.04221713817694,
+      "speed": 0.0008416781873880328,
+      "status": "rejected"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "1970-12-31",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 280.36891967534336,
+      "latitude": 0.000232326514176311,
+      "speed": 1.0194320944210782,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 223.32377543840954,
+      "latitude": 5.170815468996152,
+      "speed": 12.021182719804214,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 271.8892750074874,
+      "latitude": -0.9948251818699607,
+      "speed": 1.5562540922626242,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 241.5657983261687,
+      "latitude": 2.066347990864614,
+      "speed": 1.2090397204249068,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 327.9633133185202,
+      "latitude": -1.067782948274341,
+      "speed": 0.7756727772750058,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 25.253030309421764,
+      "latitude": -1.2621728355212258,
+      "speed": 0.040761317651403686,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 40.39563895600193,
+      "latitude": -2.4448225546192166,
+      "speed": -0.01994475935472004,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 314.8092231658263,
+      "latitude": -0.6583328776085637,
+      "speed": 0.05034355444612237,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 303.19298122364415,
+      "latitude": 0.23499118275176933,
+      "speed": 0.03557012441920768,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 251.45470884674097,
+      "latitude": 10.855202461622458,
+      "speed": 0.03515290155875641,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-01-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 99.94400729683599,
+      "latitude": -8.895718579257792e-05,
+      "speed": 0.9538652653416595,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 95.59296402565565,
+      "latitude": -1.7245267452935182,
+      "speed": 15.190280270202773,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 107.64668507295787,
+      "latitude": -3.849958363592849,
+      "speed": -0.5235949061011771,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 105.45057447165092,
+      "latitude": 0.8439608691827781,
+      "speed": 1.2293424746473163,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 99.99050302904394,
+      "latitude": 0.8710944798776122,
+      "speed": 0.6628095903853262,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 60.24662107465935,
+      "latitude": -0.8406516959808171,
+      "speed": 0.20769132472481597,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 56.695308003497935,
+      "latitude": -2.0225288678324005,
+      "speed": 0.10566906365907971,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 320.29341255771,
+      "latitude": -0.7253488355992652,
+      "speed": -0.027124044145912796,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 305.8650521752403,
+      "latitude": 0.2153318258350295,
+      "speed": -0.023587158948917632,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 250.77867144331978,
+      "latitude": 11.218028920981242,
+      "speed": -0.022648223961639465,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-07-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 280.1237016884268,
+      "latitude": -0.00014504715360836307,
+      "speed": 1.0193987819762285,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 342.6866799503344,
+      "latitude": -4.458695543784462,
+      "speed": 11.99324712406421,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 283.461016721086,
+      "latitude": -1.9519085472492548,
+      "speed": 1.6196776233905403,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 326.41379627407616,
+      "latitude": -1.546064457574858,
+      "speed": 1.1068726025022317,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 214.64525513874284,
+      "latitude": 1.2598364921990644,
+      "speed": 0.585316564699655,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 62.230583078772355,
+      "latitude": -0.8102574803719635,
+      "speed": -0.08182084426775567,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 54.61285809488115,
+      "latitude": -2.199585517078053,
+      "speed": -0.04402559929653669,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 318.6258521803652,
+      "latitude": -0.6820240509069363,
+      "speed": 0.04830213308656996,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 305.3096412536101,
+      "latitude": 0.17026992699528554,
+      "speed": 0.035051362572343245,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 253.7503330042926,
+      "latitude": 10.31430215706023,
+      "speed": 0.03555076187173904,
+      "status": "rejected"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2000-12-31",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 281.32343259755095,
+      "latitude": -0.0001744166475048035,
+      "speed": 1.0196397653622917,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 300.6608946846648,
+      "latitude": -4.3479583710653795,
+      "speed": 13.544266158492967,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 260.516387862198,
+      "latitude": 1.0432707456674335,
+      "speed": 1.2990572613818114,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 328.248297206552,
+      "latitude": -1.3704324293320138,
+      "speed": 1.07115762232937,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 121.75263131806263,
+      "latitude": 3.932349843996818,
+      "speed": -0.33290193113924915,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 73.16261529714616,
+      "latitude": -0.5998812089538302,
+      "speed": -0.1052965166180191,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 344.5620839410822,
+      "latitude": -1.976451520830864,
+      "speed": 0.07628975893308115,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 53.623735471120966,
+      "latitude": -0.2525569719729898,
+      "speed": -0.0240233221704789,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 357.30469020914285,
+      "latitude": -1.2850878320371506,
+      "speed": 0.014076939250567083,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 301.08009149778167,
+      "latitude": -3.274642765759013,
+      "speed": 0.03076813775649424,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-01-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 99.91174722687866,
+      "latitude": -8.694661321103837e-05,
+      "speed": 0.9536440001907968,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 175.28732430448233,
+      "latitude": -0.3744068755535125,
+      "speed": 12.247313420874532,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 125.65709877503146,
+      "latitude": 0.48792185773956476,
+      "speed": 1.0916073855817165,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 56.5463512714773,
+      "latitude": -2.618259751881345,
+      "speed": 1.0934413463429935,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 158.05820072976945,
+      "latitude": 1.0074849682216946,
+      "speed": 0.5795808482682289,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 94.93009928567211,
+      "latitude": -0.12854843028420437,
+      "speed": 0.22772243540578346,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 1.8201477529488608,
+      "latitude": -2.2383820907019376,
+      "speed": 0.019513675194212085,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 59.73135981804219,
+      "latitude": -0.2091301437216072,
+      "speed": 0.04753689037933068,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 2.1723543606095954,
+      "latitude": -1.3240265571559697,
+      "speed": 0.0018278132269921405,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 303.130429327735,
+      "latitude": -3.7117348250571247,
+      "speed": -0.021193869013113015,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-07-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 280.0591504837184,
+      "latitude": 0.00017573807720401075,
+      "speed": 1.0188711826724772,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 59.2436644966363,
+      "latitude": 4.957615008094343,
+      "speed": 14.894876721419092,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 267.88964905213413,
+      "latitude": -0.5146475067638835,
+      "speed": 1.522454782670118,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 278.57732374514734,
+      "latitude": -0.48635317810601286,
+      "speed": 1.2583411829447528,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 282.30506184717996,
+      "latitude": -0.8879717195960258,
+      "speed": 0.7660240368719196,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 111.42283317722817,
+      "latitude": 0.237940394858053,
+      "speed": -0.13009594799942453,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 356.1382954969656,
+      "latitude": -2.260371084950709,
+      "speed": 0.05754424105975955,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 57.963071040598344,
+      "latitude": -0.19772382198371796,
+      "speed": -0.027780818346261216,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 359.50060864723184,
+      "latitude": -1.3326672100636983,
+      "speed": 0.012155034840859474,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 302.7034767272465,
+      "latitude": -3.770376414519027,
+      "speed": 0.030044272679239092,
+      "status": "rejected"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2025-12-31",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 281.1138879125277,
+      "latitude": 5.831839063400383e-05,
+      "speed": 1.0189431550079486,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 164.42795678860224,
+      "latitude": 0.4779338262250433,
+      "speed": 14.03562392583639,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 288.8180392062519,
+      "latitude": -2.123511772562694,
+      "speed": 1.6245863716304505,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 320.6719917790906,
+      "latitude": -1.8411366831574285,
+      "speed": 1.2021260768821551,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 29.729420263850812,
+      "latitude": 0.9613891150711914,
+      "speed": 0.40928783638992083,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 201.25920967736002,
+      "latitude": 1.2784382024776055,
+      "speed": 0.10507504614202322,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 205.66042667684567,
+      "latitude": 2.4242705080812885,
+      "speed": 0.05722658882847361,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 17.743658279024828,
+      "latitude": -0.6291364386083532,
+      "speed": 0.004972412659733031,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 167.28630397734287,
+      "latitude": 0.9641995816913261,
+      "speed": -0.007470984146465878,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 32.400707914285064,
+      "latitude": -16.91834505521927,
+      "speed": -0.005252197850820031,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-01-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 99.79346793623544,
+      "latitude": 1.6469903597182532e-05,
+      "speed": 0.9536968299693852,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 31.648447803494474,
+      "latitude": 3.9723117594121065,
+      "speed": 11.844954117005132,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 78.63754849343587,
+      "latitude": -3.605986247762648,
+      "speed": 0.7256407410977207,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 56.050921027527544,
+      "latitude": -3.629365895039355,
+      "speed": 0.7443920100120293,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 133.29502426877525,
+      "latitude": 1.2440269523203271,
+      "speed": 0.618792123098979,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 194.00010120226568,
+      "latitude": 1.3053062319081257,
+      "speed": 0.06281085984071269,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 199.97290638797458,
+      "latitude": 2.5422534414465843,
+      "speed": 0.014766505558658884,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 25.32167285123045,
+      "latitude": -0.6012599270013587,
+      "speed": 0.023729970180895864,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 164.908199477607,
+      "latitude": 0.9656464240975339,
+      "speed": 0.019082227120047635,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 35.118485387572804,
+      "latitude": -16.620252269028228,
+      "speed": 0.011491974987057816,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-07-01",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 0,
+      "flags": 260,
+      "longitude": 279.8543185988895,
+      "latitude": -1.8236012399345432e-05,
+      "speed": 1.0195128237472293,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 1,
+      "flags": 260,
+      "longitude": 286.69579306022433,
+      "latitude": -3.5099670553899016,
+      "speed": 14.592251259956848,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 2,
+      "flags": 260,
+      "longitude": 297.58945503197003,
+      "latitude": -1.868755229328283,
+      "speed": 1.4186847859851208,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 3,
+      "flags": 260,
+      "longitude": 265.1896137404185,
+      "latitude": 0.32628383775468855,
+      "speed": 1.2562765041910482,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 4,
+      "flags": 260,
+      "longitude": 253.6512457561239,
+      "latitude": -0.14506160270047067,
+      "speed": 0.7109322669479285,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 5,
+      "flags": 260,
+      "longitude": 226.92255031160826,
+      "latitude": 1.0525618923121476,
+      "speed": 0.170025891997882,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 6,
+      "flags": 260,
+      "longitude": 216.9178572593912,
+      "latitude": 2.363441154692486,
+      "speed": 0.07532711946071635,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 7,
+      "flags": 260,
+      "longitude": 21.731323219799005,
+      "latitude": -0.5987480635555543,
+      "speed": 0.0005237810394080229,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 8,
+      "flags": 260,
+      "longitude": 169.50523949271627,
+      "latitude": 1.018239960980147,
+      "speed": -0.005534847793878416,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 9,
+      "flags": 260,
+      "longitude": 33.38199693264654,
+      "latitude": -16.87258444136005,
+      "speed": -0.005957051272946118,
+      "status": "rejected"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 15,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 16,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 17,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 18,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 19,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 20,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'seas_18.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 10433,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se00433s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 100377,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 'se90377s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "body",
+      "object": 146199,
+      "status": "error",
+      "error": "swisseph.calc_ut: SwissEph file 's136199s.se1' not found in PATH 'EPHE_PATH/'"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "star",
+      "object": ",alLeo",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "star",
+      "object": ",alCMa",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "star",
+      "object": ",alTau",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "star",
+      "object": ",alSco",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    },
+    {
+      "date": "2100-12-31",
+      "kind": "star",
+      "object": ",alPsA",
+      "status": "error",
+      "error": "Local sefstars.txt missing"
+    }
+  ],
+  "summary": {
+    "accepted": 0,
+    "rejected": 150,
+    "error": 210
+  }
+}

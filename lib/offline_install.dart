@@ -1,0 +1,29 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
+import 'ephemeris_store.dart';
+
+Future<String> installOfflineEphemeris() async {
+ final root=await EphemerisStore.directory();
+ final rows=jsonDecode(await rootBundle.loadString('assets/ephemeris/manifest.json')) as List;
+ var installed=0, existing=0, conflicts=0;
+ for(final row in rows){
+  final path=row['path'] as String;
+  if(!RegExp(r'^(ast[0-9]+/)?[a-zA-Z0-9_.]+$').hasMatch(path)||path.contains('..'))throw FormatException('Geçersiz dosya yolu');
+  final file=File('${root.path}/$path');
+  final hash=row['sha256'] as String;
+  if(await file.exists()){
+   if((await sha256.bind(file.openRead()).first).toString()==hash){existing++;}else{conflicts++;}continue;
+  }
+  final data=await rootBundle.load('assets/ephemeris/$path');
+  final bytes=data.buffer.asUint8List(data.offsetInBytes,data.lengthInBytes);
+  if(bytes.length!=row['size']||sha256.convert(bytes).toString()!=hash)throw StateError('$path: veri doğrulanamadı');
+  await file.parent.create(recursive:true);
+  final temp=File('${file.path}.offline.part');
+  await temp.writeAsBytes(bytes,flush:true);
+  if(await file.exists()){await temp.delete();conflicts++;continue;}
+  await temp.rename(file.path);installed++;
+ }
+ return '$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu.';
+}

@@ -1,0 +1,6 @@
+import 'package:flutter/material.dart';
+import 'classical.dart';
+import 'ephemeris.dart';
+import 'analysis.dart';
+class ClassicalPanel extends StatefulWidget{final ChartData chart;const ClassicalPanel({super.key,required this.chart});@override State<ClassicalPanel> createState()=>_ClassicalPanelState();}
+class _ClassicalPanelState extends State<ClassicalPanel>{bool day=true,pt=false;@override Widget build(BuildContext context){final p=widget.chart.planets.where((x)=>classicalNames.contains(x.name));return ExpansionTile(title:const Text('Klasik astroloji • esas asaletler'),children:[const Text('Gündüz/gece seçimini haritaya göre yapın. Puanlar yalnızca pozitif esas asaletlerdir.'),SwitchListTile(title:const Text('Gündüz haritası'),value:day,onChanged:(v)=>setState(()=>day=v)),SwitchListTile(title:const Text('Ptolemy sınırları (kapalı: Mısır)'),value:pt,onChanged:(v)=>setState(()=>pt=v)),for(final x in p)ListTile(title:Text(x.name),subtitle:Text('Sınır: ${boundRuler(x.longitude,usePtolemy:pt)} • Dekan: ${faceRuler(x.longitude)}\nÜçlü: ${triplicity(x.longitude).join(" / ")}\nAntiscia: ${degree(antiscia(x.longitude))} • Contra: ${degree(contraAntiscia(x.longitude))}'),trailing:Text('${essentialScores(x.longitude,day:day,usePtolemy:pt)[x.name]}')),const Text('Karşılıklı burç yöneticiliği'),for(final r in mutualDomicile(widget.chart.planets))Text(r)]);}}

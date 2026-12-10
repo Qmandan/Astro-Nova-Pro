@@ -1,0 +1,10 @@
+import 'package:flutter/material.dart';
+import 'accidental.dart';
+import 'analysis.dart';
+import 'classical.dart';
+import 'ephemeris.dart';
+class AccidentalPanel extends StatefulWidget {final ChartData chart;const AccidentalPanel({super.key,required this.chart});@override State<AccidentalPanel> createState()=>_AccidentalPanelState();}
+class _AccidentalPanelState extends State<AccidentalPanel>{final weights=Map<String,int>.of(accidentalWeights);final houses=accidentalHouses.toList();@override Widget build(BuildContext context)=>ExpansionTile(title:const Text('Arızi asaletler • ayrıntılı'),children:[const Text('Lilly esinli kısmi profil; boylam esaslı, oturumluk puanlar. Açılar bilgi amaçlıdır, toplam puana dahil değildir.'),for(final p in widget.chart.planets.where((p)=>classicalNames.contains(p.name)))...[
+ ListTile(title:Text(p.name),subtitle:Text(accidental(p,widget.chart,weights:weights,houses:houses).map((x)=>'${x.label}: ${x.score}').join(' • ')),trailing:Text('${accidental(p,widget.chart,weights:weights,houses:houses).fold<int>(0,(s,x)=>s+x.score)}'))],
+ ExpansionTile(title:const Text('Benefik / malefik açılar (5° orb)'),children:[for(final a in aspects(widget.chart.planets.where((p)=>classicalNames.contains(p.name)).toList(),{0:5,60:5,90:5,120:5,180:5}))if(['Venüs','Jüpiter','Mars','Satürn'].contains(a.a.name)||['Venüs','Jüpiter','Mars','Satürn'].contains(a.b.name))ListTile(title:Text('${a.a.name} – ${a.b.name} ${a.angle}°'),subtitle:Text('${a.phase} • ${a.orb.toStringAsFixed(2)}°'))]),
+ ExpansionTile(title:const Text('Puanları düzenle'),children:[for(final k in weights.keys)ListTile(title:Text(k),trailing:DropdownButton<int>(value:weights[k],items:[for(var n=-10;n<=10;n++)DropdownMenuItem(value:n,child:Text('$n'))],onChanged:(v)=>setState(()=>weights[k]=v!))),for(var i=0;i<12;i++)ListTile(title:Text('Ev ${i+1}'),trailing:DropdownButton<int>(value:houses[i],items:[for(var n=-10;n<=10;n++)DropdownMenuItem(value:n,child:Text('$n'))],onChanged:(v)=>setState(()=>houses[i]=v!))),TextButton(onPressed:()=>setState((){weights.addAll(accidentalWeights);houses.setAll(0,accidentalHouses);}),child:const Text('Varsayılanlara dön'))])]);}
