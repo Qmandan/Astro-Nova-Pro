@@ -48,4 +48,15 @@ test('Fixed star orb and zodiac wrap',(){
  expect(accidentalStars(p,{'algol':359.5}).single.score,-5);
  expect(accidentalStars(p,{}),isEmpty);
 });
+
+test('Lilly chapter XXVIII daily motion example',(){
+ final names=['Güneş','Ay','Merkür','Venüs','Mars','Jüpiter','Satürn'];
+ final speeds=[57/60,11+54/60,1+44/60,1+13/60,35/60,13/60,2/60];
+ final planets=[for(var i=0;i<7;i++)Planet(names[i],i*40.0,speeds[i])];
+ final chart=ChartData(planets,List.generate(12,(i)=>i*30.0),0,270);
+ final expected=['slow','slow','fast','fast','fast','fast','slow'];
+ for(var i=0;i<7;i++){
+ expect(accidental(planets[i],chart).where((r)=>r.key=='fast'||r.key=='slow').single.key,expected[i],reason:names[i]);
+ }
+});
 }
