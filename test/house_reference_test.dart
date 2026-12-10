@@ -6,9 +6,9 @@ import '../lib/ephemeris.dart';
 double delta(double a,double b)=>((a-b+180)%360-180).abs();
 void main(){
  final env=Platform.environment;
- test('80 natal house reference charts',(){
+ test('340 natal house reference charts',(){
   final rows=jsonDecode(File(env['ASTRO_HOUSE_REFERENCE']!).readAsStringSync()) as List;
-  expect(rows.length,80);
+  expect(rows.length,340);
   final engine=Ephemeris();
   final settings=EngineSettings(mode:EphemerisMode.swiss,path:env['ASTRO_EPHE_PATH']!);
   for(final r in rows){
