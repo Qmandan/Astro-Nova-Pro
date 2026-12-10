@@ -74,6 +74,10 @@ jobs:
         run: |
           "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_house_reference.py ci-reports/house_reference.json
           echo "ASTRO_HOUSE_REFERENCE=$GITHUB_WORKSPACE/ci-reports/house_reference.json" >> "$GITHUB_ENV"
+      - name: Generate sidereal reference matrix
+        run: |
+          "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_sidereal_reference.py "$ASTRO_EPHE_PATH" ci-reports/sidereal_reference.json
+          echo "ASTRO_SIDEREAL_REFERENCE=$GITHUB_WORKSPACE/ci-reports/sidereal_reference.json" >> "$GITHUB_ENV"
       - name: Run Dart and native reference tests
         run: |
           set -o pipefail
