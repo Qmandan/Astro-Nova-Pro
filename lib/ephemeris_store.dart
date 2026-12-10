@@ -35,8 +35,14 @@ class EphemerisStore {
    final target=File('${dir.path}/$relative');
    try {
     await target.parent.create(recursive:true);
-    final temp=await File(item.path!).copy('${target.path}.part');
-    await temp.rename(target.path);
+    final source=File(item.path!);
+    if(await source.length()!=item.size)throw StateError('Kaynak dosya boyutu uyuşmuyor');
+    final staging=await target.parent.createTemp('.import-');
+    try {
+     final temp=await source.copy('${staging.path}/payload');
+     if(await temp.length()!=item.size)throw StateError('Aktarılan dosya boyutu uyuşmuyor');
+     await temp.rename(target.path);
+    } finally {await staging.delete(recursive:true);}
     messages.add('$relative: aktarıldı');
    } catch(e){messages.add('${item.name}: $e');}
   }
