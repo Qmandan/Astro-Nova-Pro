@@ -13,10 +13,11 @@ void main(){
   final c=settings.calculate(Ephemeris(),date,51+29/60,0,'P');
   final extra=calculateExtra(date,path,settings:settings);
   var count=0;
+  final failures=<String>[];
   void check(String name,double actual,double expected){
    final residual=((actual-expected+180)%360-180).abs()*3600;
    print('AUDIT-02H Solar Fire $name residual_arcsec=$residual');
-   expect(residual,lessThan(5),reason:name);
+   if(residual>=5)failures.add('$name: $residual arcsec');
    count++;
   }
   final planets=[d(9,10,22,8),d(7,13,19,25),d(9,1,53,21),d(8,1,33,56),d(10,27,57,47),d(0,25,15,11),d(1,10,23,44),d(10,14,48,33),d(10,3,11,34),d(8,11,27,17),d(4,3,57,14)];
@@ -32,5 +33,6 @@ void main(){
   check('Fortune',lots['Şans Noktası']!,d(10,27,14,8));
   check('South node',lots['Güney Ay Düğümü']!,d(10,3,57,14));
   expect(count,33);
+  expect(failures,isEmpty,reason:'All Solar Fire residuals evaluated before assertion');
  },skip:env['ASTRO_NATIVE_TEST']!='1');
 }
