@@ -38,7 +38,11 @@ class EphemerisStore {
  static Future<List<String>> inventory(Directory dir) async {
   final files=<String>[];
   await for(final e in dir.list(recursive:true,followLinks:false)) {
-   if(e is File) files.add(e.path.substring(dir.path.length+1));
+   if(e is File){
+    final relative=e.path.substring(dir.path.length+1);
+    final name=relative.split(Platform.pathSeparator).last;
+    if(ephemerisRelativePath(name)==relative)files.add(relative);
+   }
   }
   return files..sort();
  }
