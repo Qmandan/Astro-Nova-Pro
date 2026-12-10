@@ -32,6 +32,7 @@ void verify(List<String> reference,BoundProfile profile){
  }
 }
 void main(){
- test('Solar Fire Ptolemaic table matches current Lilly profile',()=>verify(referencePtolemaic,BoundProfile.lilly1647));
+ test('Solar Fire Ptolemaic profile matches manual',()=>verify(referencePtolemaic,BoundProfile.solarFirePtolemaic));
+ test('Historical Lilly profile retains current baseline',()=>verify(referencePtolemaic,BoundProfile.lilly1647));
  test('Solar Fire Egyptian table matches Egyptian profile',()=>verify(referenceEgyptian,BoundProfile.egyptian));
 }
