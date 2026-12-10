@@ -36,6 +36,14 @@ void main(){
      print('AUDIT-02J chart=$i planet=${c.planets[k].name} residual_arcsec=$e');
      if(e>=5)failures.add('chart=$i planet=$k residual=$e');
     }
+    final mean=EngineSettings(mode:EphemerisMode.swiss,path:env['ASTRO_EPHE_PATH']!,meanHouses:true).calculate(engine,dates[i],lats[i],lons[i],'P');
+    expect(mean.settings.meanHouses,isTrue);
+    for(var k=0;k<11;k++){expect(residual(mean.planets[k].longitude,c.planets[k].longitude),lessThan(0.000001));}
+    for(var k=0;k<12;k++){expect(residual(mean.houses[k],(refs[i][k%6]+(k>=6?180:0))%360),lessThan(5));}
+    expect(residual(mean.asc,refs[i][0]),lessThan(5));
+    expect(residual(mean.mc,(refs[i][3]+180)%360),lessThan(5));
+    expect(residual(mean.vertex!,refs[i][6]),lessThan(5));
+    expect(residual(arabicLots(mean,day:mean.isDay!)['Şans Noktası']!,refs[i][7]),lessThan(5));
     final jd=2440587.5+dates[i].millisecondsSinceEpoch/86400000.0;
     for(final flag in [0,64]){
      expect(house(jd,flag,lats[i],lons[i],80,cusps,angles),0);
