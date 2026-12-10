@@ -2,13 +2,16 @@ import 'dart:ffi' as f;
 import 'dart:io';
 import 'package:ffi/ffi.dart';
 enum EphemerisMode { swiss, moshier, jpl }
+enum LunarNodeMode { trueNode, meanNode }
+int lunarNodeId(LunarNodeMode mode)=>mode==LunarNodeMode.trueNode?11:10;
 int engineFlag(EphemerisMode mode) => switch(mode) {EphemerisMode.swiss=>2, EphemerisMode.moshier=>4, EphemerisMode.jpl=>1};
 bool engineMatches(int result, EphemerisMode mode) => result>=0 && (result&7)==engineFlag(mode);
 class EngineSettings {
  final EphemerisMode mode;
+ final LunarNodeMode nodeMode;
  final String path, jplFile;
- const EngineSettings({this.mode=EphemerisMode.moshier,this.path='',this.jplFile='de431.eph'});
- ChartData calculate(Ephemeris engine,DateTime utc,double lat,double lon,String system)=>engine.calculate(utc,lat,lon,system,mode:mode,path:path,jplFile:jplFile);
+ const EngineSettings({this.mode=EphemerisMode.moshier,this.nodeMode=LunarNodeMode.trueNode,this.path='',this.jplFile='de431.eph'});
+ ChartData calculate(Ephemeris engine,DateTime utc,double lat,double lon,String system)=>engine.calculate(utc,lat,lon,system,mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode);
 }
 class Planet {
  final String name; final double longitude, speed; final double? latitude;
@@ -79,7 +82,7 @@ class Ephemeris {
    if(!output[1].isFinite)throw StateError('Ay ufuk yüksekliği hesaplanamadı');return output[1]>=0;
   }finally{calloc.free(geo);calloc.free(input);calloc.free(output);}
  }
- ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph"}) {
+ ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode}) {
   if(!lat.isFinite || !lon.isFinite || lat.abs()>=90 || lon.abs()>180 || !['P','K','W','E'].contains(system)) throw ArgumentError('Konum veya ev sistemi geçersiz');
   final jd=2440587.5+utc.millisecondsSinceEpoch/86400000.0;
   final calc=lib.lookupFunction<CalcN,CalcD>('swe_calc_ut');
@@ -99,14 +102,14 @@ class Ephemeris {
    const names=['Güneş','Ay','Merkür','Venüs','Mars','Jüpiter','Satürn','Uranüs','Neptün','Plüton','Kuzey Ay Düğümü'];
    for(var i=0;i<names.length;i++) {
     err[0]=0;
-    final result=calc(jd,i==10?11:i,engineFlag(mode)|256,xx,err);
+    final result=calc(jd,i==10?lunarNodeId(nodeMode):i,engineFlag(mode)|256,xx,err);
     if(!engineMatches(result,mode)) {throw StateError('Efemeris hesaplama hatası: ${err.cast<Utf8>().toDartString()}');}
     if(!xx[0].isFinite || !xx[1].isFinite || !xx[3].isFinite) throw StateError('Geçersiz gezegen koordinatı');
     planets.add(Planet(names[i],xx[0],xx[3],latitude:xx[1]));
    }
    if(house(jd,lat,lon,system.codeUnitAt(0),cusps,angles)<0) {throw StateError('Seçilen ev sistemi bu konumda hesaplanamadı.');}
    if(!List.generate(12,(i)=>cusps[i+1]).every((x)=>x.isFinite)||!angles[0].isFinite||!angles[1].isFinite)throw StateError('Geçersiz ev koordinatı');
-   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],settings:EngineSettings(mode:mode,path:path,jplFile:jplFile));
+   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode));
   } finally {calloc.free(xx);calloc.free(err);calloc.free(cusps);calloc.free(angles);}
  }
 }
