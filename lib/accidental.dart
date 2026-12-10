@@ -2,7 +2,8 @@ import 'analysis.dart';
 import 'classical.dart';
 import 'ephemeris.dart';
 const accidentalWeights=<String,int>{'direct':4,'retro':-5,'fast':2,'slow':-2,'cazimi':5,'combust':-5,'beams':-4,'free':5,'oriental':2,'occidental':-2,'waxing':2,'waning':-2,'beneficConjunction':5,'beneficTrine':4,'beneficSextile':3,'maleficConjunction':-5,'maleficOpposition':-4,'maleficSquare':-3,'northNode':4,'southNode':-4,'besieged':-5,'regulus':6,'spica':5,'algol':-5};
-const meanSpeeds=[0.9856,13.1764,1.3833,1.2,0.524,0.0831,0.0335];
+// Lilly, Christian Astrology (1647), pp. 57, 61, 65, 69, 72, 76, 80. Arcseconds per day.
+const meanSpeeds=[3548/3600,47436/3600,3548/3600,3548/3600,1887/3600,299/3600,121/3600];
 const accidentalHouses=[5,3,1,4,3,-2,4,-2,2,5,4,-5];
 class AccidentalItem {final String key,label;final int score;const AccidentalItem(this.key,this.label,this.score);}
 String solarCondition(double distance)=>distance<=17/60?'cazimi':distance<8.5?'combust':distance<17?'beams':'free';
