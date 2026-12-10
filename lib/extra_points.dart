@@ -21,6 +21,37 @@ double evaluateLot(double a,double b,double c,{required bool day,bool reverseAtN
  final result=norm(a)+(day||!reverseAtNight?norm(b)-norm(c):norm(c)-norm(b));
  return norm(result);
 }
+/// Available chart components for user-defined lots, in the chart's zodiac.
+Map<String,double> lotComponents(ChartData chart){
+ final result=<String,double>{
+  for(final p in chart.planets) p.name:p.longitude,
+  'ASC':chart.asc,'MC':chart.mc,
+  'DSC':norm(chart.asc+180),'IC':norm(chart.mc+180),
+  for(var i=0;i<chart.houses.length && i<12;i++) 'Ev ${i+1}':chart.houses[i],
+ };
+ if(result.containsKey('Kuzey Ay Düğümü')){
+  result['Güney Ay Düğümü']=norm(result['Kuzey Ay Düğümü']!+180);
+ }
+ if(chart.vertex!=null)result['Vertex']=chart.vertex!;
+ if(chart.antiVertex!=null)result['Anti-Vertex']=chart.antiVertex!;
+ return Map.unmodifiable(result);
+}
+class LotFormula {
+ final String a,b,c;
+ final bool reverseAtNight;
+ const LotFormula(this.a,this.b,this.c,{this.reverseAtNight=true});
+ double calculate(ChartData chart,{bool? day}){
+  final components=lotComponents(chart);
+  double resolve(String key){
+   final value=components[key];
+   if(value==null||!value.isFinite)throw ArgumentError('Arap noktası bileşeni kullanılamıyor: $key');
+   return value;
+  }
+  final daylight=day??chart.isDay;
+  if(daylight==null&&reverseAtNight)throw StateError('Gündüz/gece bilgisi gerekli.');
+  return evaluateLot(resolve(a),resolve(b),resolve(c),day:daylight??true,reverseAtNight:reverseAtNight);
+ }
+}
 Map<String,double> arabicLots(ChartData chart,{required bool day}) {
  double p(String name)=>chart.planets.firstWhere((x)=>x.name==name).longitude;
  final sun=p('Güneş'),moon=p('Ay'),asc=chart.asc;
