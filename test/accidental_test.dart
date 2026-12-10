@@ -80,4 +80,19 @@ test('Lilly star-specific orb boundaries',(){
  expect(accidentalStars(p,{e.key: (358+e.value)%360},orbs:narrowStarOrbs),isEmpty);
  }
 });
+
+test('Integrated accidental totals and missing star metadata',(){
+ final p=Planet('Merkür',10.2,1.1);
+ final chart=ChartData([Planet('Güneş',340,1),p,Planet('Venüs',70.9,1),Planet('Satürn',100.5,0.03)],List.generate(12,(i)=>i*30.0),0,270);
+ final partial=summarizeAccidental(p,chart);
+ expect(partial.positive,21);
+ expect(partial.negative,-3);
+ expect(partial.net,18);
+ expect(partial.starsComplete,isFalse);
+ final full=summarizeAccidental(p,chart,stars:{'regulus':10.2,'spica':200,'algol':100});
+ expect(full.positive,27);
+ expect(full.negative,-3);
+ expect(full.net,24);
+ expect(full.starsComplete,isTrue);
+});
 }
