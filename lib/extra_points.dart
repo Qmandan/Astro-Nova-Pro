@@ -13,12 +13,20 @@ class ExtraResult {
  final Map<String,double> positions = {};
  final Map<String,String> errors = {};
 }
+/// Independent, typed A+B-C lot formula. Night reversal swaps B and C.
+double evaluateLot(double a,double b,double c,{required bool day,bool reverseAtNight=true}){
+ if(!a.isFinite||!b.isFinite||!c.isFinite){
+  throw ArgumentError('Arap noktası bileşenleri sonlu olmalıdır.');
+ }
+ final result=norm(a)+(day||!reverseAtNight?norm(b)-norm(c):norm(c)-norm(b));
+ return norm(result);
+}
 Map<String,double> arabicLots(ChartData chart,{required bool day}) {
  double p(String name)=>chart.planets.firstWhere((x)=>x.name==name).longitude;
  final sun=p('Güneş'),moon=p('Ay'),asc=chart.asc;
  return {'Güney Ay Düğümü':norm(p('Kuzey Ay Düğümü')+180),
- 'Şans Noktası':norm(asc+(day?moon-sun:sun-moon)),
- 'Ruh Noktası':norm(asc+(day?sun-moon:moon-sun)),
+ 'Şans Noktası':evaluateLot(asc,moon,sun,day:day),
+ 'Ruh Noktası':evaluateLot(asc,sun,moon,day:day),
  };
 }
 ExtraResult calculateExtra(DateTime utc,String path,{EngineSettings? settings}) {
