@@ -41,7 +41,7 @@ class Ephemeris {
   } finally {calloc.free(buffer);}
  }
  void checkSymbols(){
-  for(final name in ['swe_version','swe_calc_ut','swe_houses','swe_fixstar2_ut','swe_fixstar2_mag','swe_rise_trans','swe_heliacal_ut','swe_set_ephe_path']){
+  for(final name in ['swe_version','swe_calc_ut','swe_houses','swe_fixstar2_ut','swe_fixstar2_mag','swe_rise_trans','swe_heliacal_ut','swe_set_ephe_path','swe_set_jpl_file','swe_azalt']){
    if(!lib.providesSymbol(name))throw StateError('Eksik native fonksiyon: $name');
   }
  }
