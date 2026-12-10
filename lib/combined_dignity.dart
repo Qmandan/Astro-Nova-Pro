@@ -1,0 +1,31 @@
+import 'accidental.dart';
+import 'classical.dart';
+import 'ephemeris.dart';
+import 'pro_analysis.dart';
+
+List<AccidentalItem> essentialDignityItems(Planet p,{required bool day,bool usePtolemy=true}){
+ if(!classicalNames.contains(p.name))throw ArgumentError('Klasik gezegen gerekli');
+ final s=signOf(p.longitude);
+ final out=<AccidentalItem>[];
+ void add(String key,String label,int score)=>out.add(AccidentalItem(key,label,score));
+ if(rulers[s]==p.name)add('domicile','Yöneticilik',5);
+ if(exaltations[s]==p.name)add('exaltation','Yücelim',4);
+ if(triplicity(p.longitude)[day?0:1]==p.name)add('triplicity','Üçlü yöneticilik',3);
+ if(boundRuler(p.longitude,usePtolemy:usePtolemy)==p.name)add('bound','Term',2);
+ if(faceRuler(p.longitude)==p.name)add('face','Dekan',1);
+ if(out.isEmpty)add('peregrine','Peregrin',-5);
+ if(rulers[(s+6)%12]==p.name)add('detriment','Zararda',-5);
+ if(exaltations[(s+6)%12]==p.name)add('fall','Düşüşte',-4);
+ return out;
+}
+class CombinedDignity {
+ final List<AccidentalItem> essential;
+ final AccidentalSummary accidental;
+ CombinedDignity(Iterable<AccidentalItem> essential,this.accidental):essential=List.unmodifiable(essential);
+ int get essentialNet=>essential.fold<int>(0,(s,x)=>s+x.score);
+ int get net=>essentialNet+accidental.net;
+ bool get starsComplete=>accidental.starsComplete;
+}
+CombinedDignity combinedDignity(Planet p,ChartData chart,{required bool day,bool usePtolemy=true,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
+ return CombinedDignity(essentialDignityItems(p,day:day,usePtolemy:usePtolemy),summarizeAccidental(p,chart,stars:stars,cuspOrb:cuspOrb,starOrbs:starOrbs));
+}
