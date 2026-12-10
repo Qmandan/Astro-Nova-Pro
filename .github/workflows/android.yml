@@ -58,6 +58,10 @@ jobs:
           "$RUNNER_TEMP/catalog-python/bin/python" -c 'import json; j=json.load(open("validation/catalog_reference.json")); assert len(j["cases"])==51 and not j["errors"] and all(r["accepted"] for r in j["cases"])'
           cp validation/catalog_reference.json ci-reports/catalog_reference.json
           echo "ASTRO_CATALOG_REFERENCE=$GITHUB_WORKSPACE/ci-reports/catalog_reference.json" >> "$GITHUB_ENV"
+      - name: Generate Swiss planetary reference
+        run: |
+          "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_planet_reference.py "$ASTRO_EPHE_PATH" ci-reports/planet_reference.json
+          echo "ASTRO_PLANET_REFERENCE=$GITHUB_WORKSPACE/ci-reports/planet_reference.json" >> "$GITHUB_ENV"
       - name: Run Dart and native reference tests
         run: |
           set -o pipefail
