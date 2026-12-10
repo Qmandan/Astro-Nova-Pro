@@ -46,7 +46,7 @@ void main(){
  test('AUDIT-07 synastry all supported aspect angles',(){
   for(final angle in [0,30,45,60,90,120,135,150,180]){
    for(final sign in [-1,1]){
-    final a=Planet('Güneş',359,1),b=Planet('Ay',norm(359+sign*angle),12);
+    final a=Planet('Güneş',359,1),b=Planet('Ay',norm((359+sign*angle).toDouble()),12);
     final result=crossAspects([a],[b],{angle:0.001});
     expect(result.length,1);
     expect(result.single.angle,angle);
