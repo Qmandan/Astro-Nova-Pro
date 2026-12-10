@@ -1,3 +1,4 @@
+import 'custom_bounds.dart';
 import 'classical.dart';
 
 /// Compare existing term profiles without changing the selected chart profile.
@@ -28,4 +29,19 @@ Map<BoundProfile,Map<String,int>> compareEssentialScores(double longitude,{
   for(final profile in profiles)
    profile:Map<String,int>.unmodifiable(essentialScores(longitude,day:day,boundProfile:profile,boundary:boundary,profile:triplicity)),
  });
+}
+
+Map<String,Map<String,int>> compareCustomEssentialScores(double longitude,{
+ required bool day,
+ required Iterable<CustomBounds> tables,
+ BoundSignBoundary boundary=BoundSignBoundary.zeroBased,
+ TriplicityProfile triplicity=TriplicityProfile.dorotheus,
+}){
+ if(!longitude.isFinite)throw ArgumentError.value(longitude,'longitude');
+ final result=<String,Map<String,int>>{};
+ for(final table in tables){
+  if(result.containsKey(table.name))throw ArgumentError('Tekrarlanan tablo adı');
+  result[table.name]=Map.unmodifiable(essentialScores(longitude,day:day,customBounds:table,boundary:boundary,profile:triplicity));
+ }
+ return Map.unmodifiable(result);
 }
