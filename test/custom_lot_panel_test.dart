@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../lib/ephemeris.dart';
+import '../lib/extra_panel.dart';
+
+void main(){
+ testWidgets('custom lot create edit persist search favorite and delete',(tester) async{
+  SharedPreferences.setMockInitialValues({});
+  final chart=ChartData([],List.generate(12,(i)=>i*30.0),0,270,solarAltitude:10);
+  Widget app()=>MaterialApp(home:Scaffold(body:SingleChildScrollView(child:CustomLotsPanel(chart:chart,day:true))));
+  await tester.pumpWidget(app());
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Özel Arap noktaları'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Yeni formül oluştur'));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextFormField),'Deneme');
+  await tester.tap(find.text('Kaydet'));
+  await tester.pumpAndSettle();
+  expect(find.text('Deneme'),findsOneWidget);
+  final prefs=await SharedPreferences.getInstance();
+  expect(prefs.getString('custom_lots_v1'),contains('Deneme'));
+  await tester.ensureVisible(find.byTooltip('Düzenle'));
+  await tester.tap(find.byTooltip('Düzenle'));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextFormField),'Yeni Deneme');
+  await tester.tap(find.text('Kaydet'));
+  await tester.pumpAndSettle();
+  expect(prefs.getString('custom_lots_v1'),contains('Yeni Deneme'));
+  await tester.pumpWidget(const SizedBox());
+  await tester.pumpAndSettle();
+  await tester.pumpWidget(app());
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Özel Arap noktaları'));
+  await tester.pumpAndSettle();
+  expect(find.text('Yeni Deneme'),findsOneWidget);
+  await tester.enterText(find.byType(TextField),'Yeni Deneme');
+  await tester.pumpAndSettle();
+  expect(find.text('Şans Noktası'),findsNothing);
+  await tester.ensureVisible(find.byTooltip('Favori'));
+  await tester.tap(find.byTooltip('Favori'));
+  await tester.pumpAndSettle();
+  expect(prefs.getStringList('lot_favorites_v1'),contains('Yeni Deneme'));
+  await tester.ensureVisible(find.byTooltip('Sil'));
+  await tester.tap(find.byTooltip('Sil'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Sil'));
+  await tester.pumpAndSettle();
+  expect(prefs.getString('custom_lots_v1'),'[]');
+ });
+}
