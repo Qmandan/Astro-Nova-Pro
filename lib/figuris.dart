@@ -25,10 +25,10 @@ int figurisHouse(double longitude,List<double> cusps,{bool morinus=false}) {
  if(spans.any((v)=>v<1e-9)||(spans.fold<double>(0,(a,b)=>a+b)-360).abs()>1e-7)throw StateError('Ev toleransları bu haritada geçersiz; Morinus toleransını kapatın.');
  return houseOf(longitude,shifted);
 }
-Map<String,List<int>> figurisScores(ChartData c,Syzygy sy,PlanetHour hour,String dayRuler,List<int> w,{bool pt=false,bool morinus=false,BoundProfile? boundProfile,TriplicityProfile profile=TriplicityProfile.dorotheus}) {
+Map<String,List<int>> figurisScores(ChartData c,Syzygy sy,PlanetHour hour,String dayRuler,List<int> w,{bool pt=false,bool morinus=false,BoundProfile? boundProfile,BoundSignBoundary boundary=BoundSignBoundary.zeroBased,TriplicityProfile profile=TriplicityProfile.dorotheus}) {
  if(w.length!=22||!classicalNames.contains(dayRuler))throw ArgumentError('Puan profili geçersiz');
  final sun=c.planets.firstWhere((p)=>p.name=='Güneş').longitude,moon=c.planets.firstWhere((p)=>p.name=='Ay').longitude;
  final points=[sun,moon,c.asc,fortune(c.asc,sun,moon,hour.day),sy.longitude];
  final out=<String,List<int>>{};
- for(final p in c.planets.where((p)=>classicalNames.contains(p.name))){final parts=<int>[];for(final x in points){final s=signOf(x);final rs=[rulers[s],morinus&&s==5?null:exaltations[s],triplicityRuler(x,day:hour.day,profile:profile),boundRuler(x,usePtolemy:pt,boundProfile:boundProfile),faceRuler(x)];parts.add(List.generate(5,(i)=>rs[i]==p.name?w[i]:0).fold<int>(0,(a,b)=>a+b));}parts.add(w[7+figurisHouse(p.longitude,c.houses,morinus:morinus)-1]);parts.add(p.name==dayRuler?w[5]:0);parts.add(p.name==hour.ruler?w[6]:0);final arc=norm(sun-p.longitude);parts.add(['Mars','Jüpiter','Satürn'].contains(p.name)?(arc>40&&arc<80?w[19]:arc>30&&arc<100?w[20]:arc>18&&arc<120?w[21]:0):0);out[p.name]=parts;}return out;
+ for(final p in c.planets.where((p)=>classicalNames.contains(p.name))){final parts=<int>[];for(final x in points){final s=signOf(x);final rs=[rulers[s],morinus&&s==5?null:exaltations[s],triplicityRuler(x,day:hour.day,profile:profile),boundRuler(x,usePtolemy:pt,boundProfile:boundProfile,boundary:boundary),faceRuler(x)];parts.add(List.generate(5,(i)=>rs[i]==p.name?w[i]:0).fold<int>(0,(a,b)=>a+b));}parts.add(w[7+figurisHouse(p.longitude,c.houses,morinus:morinus)-1]);parts.add(p.name==dayRuler?w[5]:0);parts.add(p.name==hour.ruler?w[6]:0);final arc=norm(sun-p.longitude);parts.add(['Mars','Jüpiter','Satürn'].contains(p.name)?(arc>40&&arc<80?w[19]:arc>30&&arc<100?w[20]:arc>18&&arc<120?w[21]:0):0);out[p.name]=parts;}return out;
 }
