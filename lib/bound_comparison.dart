@@ -45,3 +45,29 @@ Map<String,Map<String,int>> compareCustomEssentialScores(double longitude,{
  }
  return Map.unmodifiable(result);
 }
+
+class BoundComparisonRow {
+ final String name;
+ final BoundProfile? profile;
+ final String ruler;
+ final Map<String,int> scores;
+ BoundComparisonRow(this.name,this.profile,this.ruler,Map<String,int> scores):scores=Map.unmodifiable(scores);
+}
+
+List<BoundComparisonRow> compareAllBounds(double longitude,{
+ required bool day,
+ Iterable<BoundProfile> profiles=BoundProfile.values,
+ Iterable<CustomBounds> tables=const [],
+ BoundSignBoundary boundary=BoundSignBoundary.zeroBased,
+ TriplicityProfile triplicity=TriplicityProfile.dorotheus,
+}){
+ if(!longitude.isFinite)throw ArgumentError.value(longitude,'longitude');
+ final custom=tables.toList();
+ final scores=compareCustomEssentialScores(longitude,day:day,tables:custom,boundary:boundary,triplicity:triplicity);
+ return List.unmodifiable([
+  for(final p in profiles.toSet())
+   BoundComparisonRow(p.name,p,boundRuler(longitude,boundProfile:p,boundary:boundary),essentialScores(longitude,day:day,boundProfile:p,boundary:boundary,profile:triplicity)),
+  for(final t in custom)
+   BoundComparisonRow(t.name,null,t.ruler(longitude,boundary:boundary),scores[t.name]!),
+ ]);
+}
