@@ -71,4 +71,13 @@ test('Solar phase dignity by planet and zodiac wrap',(){
  }
  expect(solarPhaseDignity(sun,sun),isEmpty);
 });
+
+test('Lilly star-specific orb boundaries',(){
+ final p=Planet('Ay',358,13);
+ for(final e in lillyStarOrbs.entries){
+ expect(accidentalStars(p,{e.key: (358+e.value)%360},orbs:lillyStarOrbs).single.key,e.key);
+ expect(accidentalStars(p,{e.key: (358+e.value+0.001)%360},orbs:lillyStarOrbs),isEmpty);
+ expect(accidentalStars(p,{e.key: (358+e.value)%360},orbs:narrowStarOrbs),isEmpty);
+ }
+});
 }
