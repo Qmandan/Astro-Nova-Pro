@@ -6,9 +6,9 @@ const meanSpeeds=[0.9856,13.1764,1.3833,1.2,0.524,0.0831,0.0335];
 const accidentalHouses=[5,3,1,4,3,-2,4,-2,2,5,4,-5];
 class AccidentalItem {final String key,label;final int score;const AccidentalItem(this.key,this.label,this.score);}
 String solarCondition(double distance)=>distance<=17/60?'cazimi':distance<8.5?'combust':distance<17?'beams':'free';
-List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weights=accidentalWeights,List<int> houses=accidentalHouses,Map<String,double> stars=const {}}){
+List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weights=accidentalWeights,List<int> houses=accidentalHouses,Map<String,double> stars=const {},double cuspOrb=0}){
  final sun=chart.planets.firstWhere((x)=>x.name=='Güneş');final out=<AccidentalItem>[];void add(String k,String label)=>out.add(AccidentalItem(k,label,weights[k]??0));
- final h=houseOf(p.longitude,chart.houses);out.add(AccidentalItem('house','Ev $h',houses[h-1]));
+ final h=accidentalHouse(p.longitude,chart.houses,cuspOrb:cuspOrb);out.add(AccidentalItem('house','Ev $h',houses[h-1]));
  final i=classicalNames.indexOf(p.name);if(i<0)return out;
  if(i>=2){if(p.speed.abs()<0.0001){out.add(const AccidentalItem('station','Durağan',0));}else{add(p.speed<0?'retro':'direct',p.speed<0?'Retrograd':'Direkt');}}
  if(p.speed.abs()>=0.0001){final fast=p.speed.abs()>meanSpeeds[i];add(fast?'fast':'slow',fast?'Ortalamanın üzerinde hız':'Ortalamanın altında/eşit hız');}
@@ -50,4 +50,12 @@ List<AccidentalItem> accidentalStars(Planet p,Map<String,double> stars,{Map<Stri
  if(separation(p.longitude,l)<=orb)out.add(AccidentalItem(e.key,'${e.value} kavuşumu',weights[e.key]??0));
  }
  return out;
+}
+
+int accidentalHouse(double longitude,List<double> cusps,{double cuspOrb=0}){
+ if(!cuspOrb.isFinite||cuspOrb<0||cuspOrb>5)throw ArgumentError('Ev başlangıcı orb değeri geçersiz');
+ final h=houseOf(longitude,cusps);
+ final next=h%12;
+ final distance=norm(cusps[next]-longitude);
+ return cuspOrb>0&&distance<=cuspOrb?next+1:h;
 }
