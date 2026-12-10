@@ -20,6 +20,8 @@ void main(){
   await tester.pumpAndSettle();
   expect(find.text('Deneme'),findsOneWidget);
   final prefs=await SharedPreferences.getInstance();
+  await prefs.reload();
+  await prefs.reload();
   expect(prefs.getString('custom_lots_v1'),contains('Deneme'));
   await tester.ensureVisible(find.byTooltip('Düzenle'));
   await tester.tap(find.byTooltip('Düzenle'));
@@ -27,6 +29,7 @@ void main(){
   await tester.enterText(find.byType(TextFormField),'Yeni Deneme');
   await tester.tap(find.text('Kaydet'));
   await tester.pumpAndSettle();
+  await prefs.reload();
   expect(prefs.getString('custom_lots_v1'),contains('Yeni Deneme'));
   await tester.pumpWidget(const SizedBox());
   await tester.pumpAndSettle();
@@ -41,12 +44,14 @@ void main(){
   await tester.ensureVisible(find.byTooltip('Favori'));
   await tester.tap(find.byTooltip('Favori'));
   await tester.pumpAndSettle();
+  await prefs.reload();
   expect(prefs.getStringList('lot_favorites_v1'),contains('Yeni Deneme'));
   await tester.ensureVisible(find.byTooltip('Sil'));
   await tester.tap(find.byTooltip('Sil'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Sil'));
   await tester.pumpAndSettle();
+  await prefs.reload();
   expect(prefs.getString('custom_lots_v1'),'[]');
  });
 }
