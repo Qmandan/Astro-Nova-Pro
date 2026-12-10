@@ -41,3 +41,17 @@ List<Reception> receptionCandidates(List<Planet> planets,{required bool day,bool
  return result;
 }
 bool isMutualReception(Reception r,List<Reception> all)=>all.any((x)=>x.guest==r.host&&x.host==r.guest);
+
+enum ReceptionAspectPolicy { any, applyingOrExact, unrestricted }
+const receptionOrbs=<int,double>{0:8,60:5,90:7,120:7,180:8};
+int receptionScore(Reception r)=>r.dignities.fold(0,(sum,d)=>sum+5-d.index);
+List<Aspect> receptionAspects(Reception r,List<Planet> planets,{Map<int,double> orbs=receptionOrbs}){
+ final pair=planets.where((p)=>p.name==r.guest||p.name==r.host).toList();
+ if(pair.length!=2)return [];
+ return aspects(pair,{for(final e in orbs.entries)if(receptionOrbs.containsKey(e.key))e.key:e.value});
+}
+List<Reception> qualifiedReceptions(List<Planet> planets,{required bool day,bool usePtolemy=false,ReceptionAspectPolicy policy=ReceptionAspectPolicy.applyingOrExact,Map<int,double> orbs=receptionOrbs}){
+ final rows=receptionCandidates(planets,day:day,usePtolemy:usePtolemy);
+ if(policy==ReceptionAspectPolicy.unrestricted)return rows;
+ return rows.where((r)=>receptionAspects(r,planets,orbs:orbs).any((a)=>policy==ReceptionAspectPolicy.any||a.phase=='Yaklaşan'||a.phase=='Kesin')).toList();
+}
