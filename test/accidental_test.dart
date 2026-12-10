@@ -12,4 +12,21 @@ void main(){test('solar boundaries',(){expect(solarCondition(17/60),'cazimi');ex
  final p=Planet('Mars',5,0.6);
  final c=ChartData([Planet('Güneş',1,1),p],List.generate(12,(i)=>i*30.0),0,270);
  expect(accidental(p,c).any((x)=>x.key=='combust'),isTrue);
-});}
+});
+test('Partile benefic and malefic contacts',(){
+ final p=Planet('Merkür',10.2,1);
+ final rows=accidentalContacts(p,[p,Planet('Venüs',70.9,1),Planet('Jüpiter',130.1,0.1),Planet('Satürn',100.5,0.03),Planet('Mars',190.9,0.5)]);
+ expect(rows.map((r)=>r.score),[3,4,-4,-4]);
+ expect(accidentalContacts(p,[Planet('Venüs',71.0,1)]),isEmpty);
+});
+test('True node and opposite south node',(){
+ final node=Planet('Kuzey Ay Düğümü',359.8,-0.05);
+ expect(accidentalContacts(Planet('Ay',359.1,13),[node]).single.score,4);
+ expect(accidentalContacts(Planet('Ay',179.1,13),[node]).single.score,-4);
+});
+test('Same sign bodily besiegement',(){
+ final p=Planet('Ay',15,13);
+ final rows=accidentalContacts(p,[Planet('Mars',10,0.5),Planet('Satürn',20,0.03)]);
+ expect(rows.single.key,'besieged');
+});
+}
