@@ -1,10 +1,11 @@
+import 'custom_bounds.dart';
 import 'analysis.dart';
 import 'classical.dart';
 import 'pro_analysis.dart';
 import 'ephemeris.dart';
 import 'star_events.dart';
 import 'catalog.dart';
-Map<String,int> almutenScores(Iterable<double> points,{required bool day,bool pt=false,BoundProfile? boundProfile,BoundSignBoundary boundary=BoundSignBoundary.zeroBased,TriplicityProfile profile=TriplicityProfile.dorotheus}) {final out={for(final n in classicalNames)n:0};for(final p in points){for(final e in essentialScores(p,day:day,usePtolemy:pt,boundProfile:boundProfile,boundary:boundary,profile:profile).entries){out[e.key]=out[e.key]!+e.value;}}return out;}
+Map<String,int> almutenScores(Iterable<double> points,{required bool day,bool pt=false,BoundProfile? boundProfile,CustomBounds? customBounds,BoundSignBoundary boundary=BoundSignBoundary.zeroBased,TriplicityProfile profile=TriplicityProfile.dorotheus}) {final out={for(final n in classicalNames)n:0};for(final p in points){for(final e in essentialScores(p,day:day,usePtolemy:pt,boundProfile:boundProfile,customBounds:customBounds,boundary:boundary,profile:profile).entries){out[e.key]=out[e.key]!+e.value;}}return out;}
 String winners(Map<String,int> scores){final max=scores.values.reduce((a,b)=>a>b?a:b);return scores.entries.where((e)=>e.value==max).map((e)=>'${e.key} ($max)').join(' / ');}
 int debility(Planet p){final s=(signOf(p.longitude)+6)%12;return (rulers[s]==p.name?-5:0)+(exaltations[s]==p.name?-4:0);}
 int houseScore(int h)=>const [5,3,1,4,3,1,4,2,2,5,4,1][h-1];
