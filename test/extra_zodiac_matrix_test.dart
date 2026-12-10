@@ -13,6 +13,8 @@ void main(){
   final swiss=env['ASTRO_EPHE_PATH']!,jpl=env['ASTRO_JPL_PATH']!;
   final engine=Ephemeris();
   var charts=0,positions=0,errors=0,comparisons=0;
+  final failures=<String,int>{};
+  final reasons=<String,String>{};
   for(final date in [DateTime.utc(2000,1,1,12),DateTime.utc(2025,7,1,12)]){
    for(final mode in EphemerisMode.values){
     final path=mode==EphemerisMode.jpl?jpl:swiss;
@@ -26,7 +28,7 @@ void main(){
      expect(distance(extra.positions['Ortalama Kuzey Ay Düğümü']!,c.planets.last.longitude),lessThan(1e-7));
      for(final name in [...extraBodies.keys,...fixedStars]){
       expect(extra.positions.containsKey(name)!=extra.errors.containsKey(name),isTrue,reason:'$mode $a $name');
-      if(extra.positions.containsKey(name)){positions++;}else{errors++;expect(extra.errors[name],isNotEmpty);}
+      if(extra.positions.containsKey(name)){positions++;}else{errors++;expect(extra.errors[name],isNotEmpty);final key='${mode.name}: $name';failures.update(key,(v)=>v+1,ifAbsent:()=>1);reasons[key]=extra.errors[name]!;}
      }
      final reset=calculateExtra(date,path,settings:settings(null));
      expect(reset.positions.keys.toSet(),tropical.positions.keys.toSet());
@@ -51,6 +53,7 @@ void main(){
    }
   }
   expect(charts,36);expect(positions+errors,684);expect(comparisons,252);
+  for(final e in failures.entries){print('AUDIT-02H unavailable ${e.key} count=${e.value} reason=${reasons[e.key]}');}
   print('AUDIT-02H matrix charts=$charts positions=$positions errors=$errors catalog_checks=$comparisons');
  },skip:Platform.environment['ASTRO_NATIVE_TEST']!='1');
 }
