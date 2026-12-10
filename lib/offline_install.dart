@@ -8,7 +8,17 @@ import 'ephemeris_probe.dart';
 
 Future<String> installOfflineEphemeris({bool repair=false}) async {
  final root=await EphemerisStore.directory();
- final rows=jsonDecode(await rootBundle.loadString('assets/ephemeris/manifest.json')) as List;
+ final summary=await installEphemerisFiles(root,rootBundle,repair:repair);
+ try {
+  probeEphemeris(Ephemeris(),EngineSettings(mode:EphemerisMode.swiss,path:root.path),DateTime.utc(2000,1,1,12));
+  return '$summary Swiss hesaplama kontrolü (J2000) başarılı.';
+ } catch(e) {
+  return '$summary Swiss hesaplama kontrolü başarısız: $e';
+ }
+}
+
+Future<String> installEphemerisFiles(Directory root,AssetBundle bundle,{bool repair=false}) async {
+ final rows=jsonDecode(await bundle.loadString('assets/ephemeris/manifest.json')) as List;
  var installed=0, existing=0, conflicts=0, repaired=0;
  for(final row in rows){
   final path=row['path'] as String;
@@ -21,7 +31,7 @@ Future<String> installOfflineEphemeris({bool repair=false}) async {
    if(previousHash==hash){existing++;continue;}
    if(!repair){conflicts++;continue;}
   }
-  final data=await rootBundle.load('assets/ephemeris/$path');
+  final data=await bundle.load('assets/ephemeris/$path');
   final bytes=data.buffer.asUint8List(data.offsetInBytes,data.lengthInBytes);
   if(bytes.length!=row['size']||sha256.convert(bytes).toString()!=hash)throw StateError('$path: veri doğrulanamadı');
   await file.parent.create(recursive:true);
@@ -35,11 +45,5 @@ Future<String> installOfflineEphemeris({bool repair=false}) async {
    await temp.rename(file.path);repaired++;
   }else{await temp.rename(file.path);installed++;}
  }
- final summary='$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu, $repaired onarıldı (yedekli).';
- try {
-  probeEphemeris(Ephemeris(),EngineSettings(mode:EphemerisMode.swiss,path:root.path),DateTime.utc(2000,1,1,12));
-  return '$summary Swiss hesaplama kontrolü (J2000) başarılı.';
- } catch(e) {
-  return '$summary Swiss hesaplama kontrolü başarısız: $e';
- }
+ return '$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu, $repaired onarıldı (yedekli).';
 }
