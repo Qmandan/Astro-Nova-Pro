@@ -11,9 +11,10 @@ void main(){
  test('Solar Fire Greenwich precise chart analysis reference',(){
   final date=DateTime.utc(2000,1,1,12);
   final path=env['ASTRO_EPHE_PATH']!;
-  final settings=EngineSettings(mode:EphemerisMode.swiss,path:path);
+  final settings=EngineSettings(mode:EphemerisMode.swiss,path:path,meanHouses:true);
   final engine=Ephemeris();
   final c=settings.calculate(engine,date,51+29/60,0,'P');
+  expect(c.settings.meanHouses,isTrue);
   print('AUDIT-02H native Swiss version=${engine.version()}');
   final jd=2451545.0;
   final sid=engine.lib.lookupFunction<ffi.Double Function(ffi.Double),double Function(double)>('swe_sidtime')(jd);
