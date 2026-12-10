@@ -9,10 +9,11 @@ class ExtraPanel extends StatefulWidget {
 }
 class _ExtraPanelState extends State<ExtraPanel>{
  final path=TextEditingController(); bool day=true; ExtraResult? result; String error='';
- @override void initState(){super.initState(); path.text=widget.chart.settings.path; final sun=widget.chart.planets.firstWhere((p)=>p.name=='Güneş'); final h=houseOf(sun.longitude,widget.chart.houses);day=h>=7;}
+ @override void initState(){super.initState(); path.text=widget.chart.settings.path; day=widget.chart.isDay??true;}
+ @override void didUpdateWidget(covariant ExtraPanel oldWidget){super.didUpdateWidget(oldWidget);if(oldWidget.chart!=widget.chart){day=widget.chart.isDay??true;path.text=widget.chart.settings.path;result=null;error='';}}
  @override void dispose(){path.dispose();super.dispose();}
  @override Widget build(BuildContext context)=>ExpansionTile(title:const Text('Asteroidler, sabit yıldızlar ve özel noktalar'),children:[
- SwitchListTile(title:const Text('Gündüz haritası (elle değiştirilebilir)'),subtitle:const Text('İlk seçim Güneş’in evine göre önerilir.'),value:day,onChanged:(v)=>setState(()=>day=v)),
+ SwitchListTile(title:const Text('Gündüz haritası (elle değiştirilebilir)'),subtitle:Text(widget.chart.isDay==null?'Ufuk bilgisi yok; gündüz/gece seçimini elle doğrulayın.':'İlk seçim Güneş’in geometrik ufuk yüksekliğine göre yapılır.'),value:day,onChanged:(v)=>setState(()=>day=v)),
  if(widget.chart.vertex!=null)ListTile(title:const Text('Vertex'),subtitle:Text('Ev ${houseOf(widget.chart.vertex!,widget.chart.houses)}'),trailing:Text(degree(widget.chart.vertex!))),
  if(widget.chart.antiVertex!=null)ListTile(title:const Text('Anti-Vertex'),subtitle:Text('Ev ${houseOf(widget.chart.antiVertex!,widget.chart.houses)}'),trailing:Text(degree(widget.chart.antiVertex!))),
  for(final e in arabicLots(widget.chart,day:day).entries)ListTile(title:Text(e.key),trailing:Text(degree(e.value))),
