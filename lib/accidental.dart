@@ -91,3 +91,23 @@ class AccidentalSummary {
 AccidentalSummary summarizeAccidental(Planet p,ChartData chart,{Map<String,int> weights=accidentalWeights,List<int> houses=accidentalHouses,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
  return AccidentalSummary(accidental(p,chart,weights:weights,houses:houses,stars:stars,cuspOrb:cuspOrb,starOrbs:starOrbs),starsComplete:['regulus','spica','algol'].every((k)=>stars[k]?.isFinite==true));
 }
+
+class AccidentalRank {
+ final String planet;
+ final int rank;
+ final AccidentalSummary summary;
+ const AccidentalRank(this.planet,this.rank,this.summary);
+}
+List<AccidentalRank> rankAccidental(Map<String,AccidentalSummary> scores,{bool allowIncomplete=false}){
+ if(!allowIncomplete&&scores.values.any((s)=>!s.starsComplete))throw StateError('Sabit yıldız verileri eksik; kesin sıralama yapılamaz.');
+ final entries=scores.entries.toList()..sort((a,b){
+ final c=b.value.net.compareTo(a.value.net);
+ return c!=0?c:a.key.compareTo(b.key);
+ });
+ final out=<AccidentalRank>[];
+ for(var i=0;i<entries.length;i++){
+ final rank=i>0&&entries[i].value.net==entries[i-1].value.net?out.last.rank:i+1;
+ out.add(AccidentalRank(entries[i].key,rank,entries[i].value));
+ }
+ return out;
+}
