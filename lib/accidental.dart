@@ -79,3 +79,15 @@ List<AccidentalItem> solarPhaseDignity(Planet p,Planet sun,{Map<String,int> weig
  final k=preferred?'oriental':'occidental';
  return [AccidentalItem(k,oriental?'Oriental (sabah)':'Occidental (akşam)',weights[k]??0)];
 }
+
+class AccidentalSummary {
+ final List<AccidentalItem> items;
+ final bool starsComplete;
+ AccidentalSummary(Iterable<AccidentalItem> items,{required this.starsComplete}):items=List.unmodifiable(items);
+ int get positive=>items.where((x)=>x.score>0).fold<int>(0,(s,x)=>s+x.score);
+ int get negative=>items.where((x)=>x.score<0).fold<int>(0,(s,x)=>s+x.score);
+ int get net=>positive+negative;
+}
+AccidentalSummary summarizeAccidental(Planet p,ChartData chart,{Map<String,int> weights=accidentalWeights,List<int> houses=accidentalHouses,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
+ return AccidentalSummary(accidental(p,chart,weights:weights,houses:houses,stars:stars,cuspOrb:cuspOrb,starOrbs:starOrbs),starsComplete:['regulus','spica','algol'].every((k)=>stars[k]?.isFinite==true));
+}
