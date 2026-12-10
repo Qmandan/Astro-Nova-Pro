@@ -17,7 +17,12 @@ class Planet {
  final String name; final double longitude, speed; final double? latitude;
  Planet(this.name,this.longitude,this.speed,{this.latitude});
 }
+Planet southLunarNode(Planet north) {
+ if(north.name!='Kuzey Ay Düğümü'||!north.longitude.isFinite||!north.speed.isFinite)throw ArgumentError('Geçersiz Kuzey Ay Düğümü');
+ return Planet('Güney Ay Düğümü',(north.longitude+180)%360,north.speed,latitude:north.latitude==null?null:-north.latitude!);
+}
 class ChartData {
+ Planet get southNode=>southLunarNode(planets.firstWhere((p)=>p.name=='Kuzey Ay Düğümü'));
  final List<Planet> planets; final List<double> houses; final double asc,mc;
  final EngineSettings settings;
  ChartData(this.planets,this.houses,this.asc,this.mc,{this.settings=const EngineSettings()});
