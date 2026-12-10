@@ -34,4 +34,10 @@ void main(){
   await expectLater(CustomBoundsStore(file).load(),throwsFormatException);
   expect(await file.readAsString(),'{"version":2,"tables":[]}');
  });
+
+ test('Concurrent saves preserve invocation order',() async {
+  final store=CustomBoundsStore(file);
+  await Future.wait([store.save([table('A')]),store.save([table('B')]),store.save([table('C')])]);
+  expect((await store.load()).single.name,'C');
+ });
 }
