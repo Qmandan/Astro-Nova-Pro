@@ -13,7 +13,7 @@ List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weight
  final i=classicalNames.indexOf(p.name);if(i<0)return out;
  if(i>=2){if(p.speed.abs()<0.0001){out.add(const AccidentalItem('station','Durağan',0));}else{add(p.speed<0?'retro':'direct',p.speed<0?'Retrograd':'Direkt');}}
  if(p.speed.abs()>=0.0001){final fast=p.speed.abs()>meanSpeeds[i];add(fast?'fast':'slow',fast?'Ortalamanın üzerinde hız':'Ortalamanın altında/eşit hız');}
- if(i!=0){final d=separation(p.longitude,sun.longitude);final raw=solarCondition(d);final k=raw=='combust'&&norm(p.longitude)~/30!=norm(sun.longitude)~/30?'beams':raw;add(k,{'cazimi':'Cazimi','combust':'Yanık','beams':'Güneş ışınları altında','free':'Işınlardan uzak'}[k]!);final east=norm(p.longitude-sun.longitude);if(i==1){if(east!=0&&east!=180)add(east<180?'waxing':'waning',east<180?'Büyüyen Ay':'Küçülen Ay');}else if(east!=0&&east!=180){final oriental=east>180;final preferred=i>=4?oriental:!oriental;add(preferred?'oriental':'occidental',oriental?'Oriental (sabah)':'Occidental (akşam)');}}
+ if(i!=0){final d=separation(p.longitude,sun.longitude);final raw=solarCondition(d);final k=raw=='combust'&&norm(p.longitude)~/30!=norm(sun.longitude)~/30?'beams':raw;add(k,{'cazimi':'Cazimi','combust':'Yanık','beams':'Güneş ışınları altında','free':'Işınlardan uzak'}[k]!);out.addAll(solarPhaseDignity(p,sun,weights:weights));}
  out.addAll(accidentalContacts(p,chart.planets,weights:weights));
  out.addAll(accidentalStars(p,stars,weights:weights));
  return out;
@@ -59,4 +59,19 @@ int accidentalHouse(double longitude,List<double> cusps,{double cuspOrb=0}){
  final next=h%12;
  final distance=norm(cusps[next]-longitude);
  return cuspOrb>0&&distance<=cuspOrb?next+1:h;
+}
+
+List<AccidentalItem> solarPhaseDignity(Planet p,Planet sun,{Map<String,int> weights=accidentalWeights}){
+ final i=classicalNames.indexOf(p.name);
+ if(i<=0)return [];
+ final east=norm(p.longitude-sun.longitude);
+ if(east<1e-9||360-east<1e-9||(east-180).abs()<1e-9)return [];
+ if(i==1){
+ final k=east<180?'waxing':'waning';
+ return [AccidentalItem(k,east<180?'Büyüyen Ay':'Küçülen Ay',weights[k]??0)];
+ }
+ final oriental=east>180;
+ final preferred=i>=4?oriental:!oriental;
+ final k=preferred?'oriental':'occidental';
+ return [AccidentalItem(k,oriental?'Oriental (sabah)':'Occidental (akşam)',weights[k]??0)];
 }
