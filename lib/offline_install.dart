@@ -29,6 +29,7 @@ Future<OfflineInstallResult> installOfflineEphemerisResult({bool repair=false}) 
 Future<String> installEphemerisFiles(Directory root,AssetBundle bundle,{bool repair=false}) => EphemerisStore.exclusive(()=>_installEphemerisFiles(root,bundle,repair:repair));
 
 Future<String> _installEphemerisFiles(Directory root,AssetBundle bundle,{bool repair=false}) async {
+ await cleanInterruptedOfflineStages(root);
  final rows=jsonDecode(await bundle.loadString('assets/ephemeris/manifest.json')) as List;
  var installed=0, existing=0, conflicts=0, repaired=0;
  for(final row in rows){
@@ -61,4 +62,24 @@ Future<String> _installEphemerisFiles(Directory root,AssetBundle bundle,{bool re
   }finally{await staging.delete(recursive:true);}
  }
  return '$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu, $repaired onarıldı (yedekli).';
+}
+
+Future<int> cleanInterruptedOfflineStages(Directory root) async {
+ if(!await root.exists())return 0;
+ var removed=0;
+ final parents=<Directory>[root];
+ await for(final entry in root.list(followLinks:false)){
+  if(entry is Directory&&RegExp(r'^ast[0-9]+$').hasMatch(entry.path.split(Platform.pathSeparator).last))parents.add(entry);
+ }
+ for(final parent in parents){
+  await for(final entry in parent.list(followLinks:false)){
+   final name=entry.path.split(Platform.pathSeparator).last;
+   if(entry is Directory&&(name.startsWith('.offline-')||name.startsWith('.import-'))){
+    // Only remove abandoned stages, not potentially active external operations.
+    final age=DateTime.now().difference((await entry.stat()).modified);
+    if(age.inHours>=24){await entry.delete(recursive:true);removed++;}
+   }
+  }
+ }
+ return removed;
 }
