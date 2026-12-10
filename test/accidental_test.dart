@@ -95,4 +95,16 @@ test('Integrated accidental totals and missing star metadata',(){
  expect(full.net,24);
  expect(full.starsComplete,isTrue);
 });
+
+test('Accidental ranking preserves ties and rejects incomplete totals',(){
+ AccidentalSummary score(int n,{bool complete=true})=>AccidentalSummary([AccidentalItem('test','test',n)],starsComplete:complete);
+ final scores={'Mars':score(-4),'Ay':score(10),'Venüs':score(10),'Merkür':score(2)};
+ final ranked=rankAccidental(scores);
+ expect(ranked.map((r)=>r.rank),[1,1,3,4]);
+ expect(ranked.map((r)=>r.summary.net),[10,10,2,-4]);
+ scores['Mars']=score(-4,complete:false);
+ expect(()=>rankAccidental(scores),throwsStateError);
+ expect(rankAccidental(scores,allowIncomplete:true).length,4);
+ expect(rankAccidental({}),isEmpty);
+});
 }
