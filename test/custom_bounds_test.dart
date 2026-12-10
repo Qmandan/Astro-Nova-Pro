@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import '../lib/custom_bounds.dart';
 import '../lib/classical.dart';
@@ -41,5 +42,29 @@ void main(){
   expect(t.ruler(0),'Jüpiter');
   expect(()=>t.signs[0].clear(),throwsUnsupportedError);
   expect(()=>t.signs.clear(),throwsUnsupportedError);
+ });
+
+ test('JSON roundtrip preserves every term and boundary convention',(){
+  final original=CustomBounds('Özel tablo',rows());
+  final restored=CustomBounds.fromJson(jsonDecode(jsonEncode(original.toJson())) as Map<String,dynamic>);
+  expect(restored.toJson(),original.toJson());
+  for(var d=0;d<360;d++){
+   for(final b in BoundSignBoundary.values){
+    expect(restored.ruler(d+0.5,boundary:b),original.ruler(d+0.5,boundary:b));
+   }
+  }
+ });
+ test('Reject unsupported version and malformed JSON fields',(){
+  final t=CustomBounds('Test',rows());
+  for(final bad in [
+   {...t.toJson(),'version':2},
+   {...t.toJson(),'name':42},
+   {...t.toJson(),'signs':'invalid'},
+   {...t.toJson(),'signs':[null]},
+   {...t.toJson(),'signs':[[{'ruler':'Mars','end':'6'}]]},
+  ]){
+   expect(()=>CustomBounds.fromJson(bad),throwsFormatException);
+  }
+  expect(()=>CustomBounds.fromJson({...t.toJson(),'signs':[]}),throwsArgumentError);
  });
 }
