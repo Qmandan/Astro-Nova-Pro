@@ -7,9 +7,10 @@ double angularDifference(double a,double b)=>((a-b+180)%360-180).abs();
 void main(){
  final env=Platform.environment;
  final path=env['ASTRO_JPL_PATH'];
- test('Real DE440 calculates planetary positions near Swiss reference',(){
+ final filename=env['ASTRO_JPL_FILE']??'de440.eph';
+ test('Selected JPL file calculates planetary positions near Swiss reference',(){
   final engine=Ephemeris();
-  final jpl=EngineSettings(mode:EphemerisMode.jpl,path:path!,jplFile:'de440.eph');
+  final jpl=EngineSettings(mode:EphemerisMode.jpl,path:path!,jplFile:filename);
   final swiss=EngineSettings(mode:EphemerisMode.swiss,path:env['ASTRO_EPHE_PATH']!);
   for(final year in [1900,1950,2000,2025,2050]){
    final date=DateTime.utc(year,1,1,12);
