@@ -35,9 +35,9 @@ void main(){
         maxLongitude=math.max(maxLongitude,lon);
         maxLatitude=math.max(maxLatitude,lat);
         maxSpeed=math.max(maxSpeed,speed);
-        expect(lon,lessThan(0.01),reason:'$date ${p.name} $a/$b longitude');
-        expect(lat,lessThan(0.01),reason:'$date ${p.name} $a/$b latitude');
-        expect(speed,lessThan(0.01),reason:'$date ${p.name} $a/$b speed');
+        expect(lon,lessThan(5/3600),reason:'$date ${p.name} $a/$b longitude');
+        expect(lat,lessThan(3/3600),reason:'$date ${p.name} $a/$b latitude');
+        expect(speed,lessThan(0.001),reason:'$date ${p.name} $a/$b speed');
         comparisons+=3;
        }
       }
@@ -50,7 +50,7 @@ void main(){
        final measured=signedDelta(after.planets[i].longitude,before.planets[i].longitude)*144;
        final error=(measured-p.speed).abs();
        maxMotion=math.max(maxMotion,error);
-       expect(error,lessThan(0.01),reason:'$date ${p.name} engine $a motion');
+       expect(error,lessThan(0.001),reason:'$date ${p.name} engine $a motion');
        if(p.speed<0)retrograde++;else if(p.speed>0)direct++;
        motion++;
       }
