@@ -11,6 +11,11 @@ void main(){
  test('AUDIT-02H engine zodiac matrix and catalog agreement',(){
   final env=Platform.environment;
   final swiss=env['ASTRO_EPHE_PATH']!,jpl=env['ASTRO_JPL_PATH']!;
+  // JPL supplies planetary ephemerides; minor bodies still require Swiss files.
+  final asteroidFile=File('$swiss/seas_18.se1');
+  expect(asteroidFile.existsSync(),isTrue);
+  final jplAsteroidFile=File('$jpl/seas_18.se1');
+  if(!jplAsteroidFile.existsSync())asteroidFile.copySync(jplAsteroidFile.path);
   final engine=Ephemeris();
   var charts=0,positions=0,errors=0,comparisons=0;
   final failures=<String,int>{};
@@ -52,7 +57,7 @@ void main(){
     }
    }
   }
-  expect(charts,36);expect(positions+errors,684);expect(comparisons,252);
+  expect(charts,36);expect(positions+errors,684);expect(errors,0,reason:failures.toString());expect(comparisons,252);
   for(final e in failures.entries){print('AUDIT-02H unavailable ${e.key} count=${e.value} reason=${reasons[e.key]}');}
   print('AUDIT-02H matrix charts=$charts positions=$positions errors=$errors catalog_checks=$comparisons');
  },skip:Platform.environment['ASTRO_NATIVE_TEST']!='1');
