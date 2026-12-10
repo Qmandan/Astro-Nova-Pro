@@ -12,3 +12,32 @@ double antiscia(double longitude)=>norm(180-longitude);
 double contraAntiscia(double longitude)=>norm(360-longitude);
 Map<String,int> essentialScores(double longitude,{required bool day,bool usePtolemy=false}){final s=signOf(longitude);final scores={for(final n in classicalNames)n:0};void add(String? n,int v){if(n!=null)scores[n]=scores[n]!+v;}add(rulers[s],5);add(exaltations[s],4);add(triplicity(longitude)[day?0:1],3);add(boundRuler(longitude,usePtolemy:usePtolemy),2);add(faceRuler(longitude),1);return scores;}
 List<String> mutualDomicile(List<Planet> planets){final p=planets.where((x)=>classicalNames.contains(x.name)).toList();return [for(var i=0;i<p.length;i++)for(var j=i+1;j<p.length;j++)if(rulers[signOf(p[i].longitude)]==p[j].name&&rulers[signOf(p[j].longitude)]==p[i].name)'${p[i].name} ↔ ${p[j].name}'];}
+
+enum ReceptionDignity { domicile, exaltation, triplicity, bound, face }
+class Reception {
+ final String guest, host;
+ final List<ReceptionDignity> dignities;
+ const Reception(this.guest,this.host,this.dignities);
+}
+/// Dignity-based reception candidates; an aspect is not required by this function.
+List<Reception> receptionCandidates(List<Planet> planets,{required bool day,bool usePtolemy=false}){
+ final p=planets.where((x)=>classicalNames.contains(x.name)).toList();
+ final result=<Reception>[];
+ for(final guest in p){
+  final l=guest.longitude;
+  final owners=<ReceptionDignity,String?>{
+   ReceptionDignity.domicile:rulers[signOf(l)],
+   ReceptionDignity.exaltation:exaltations[signOf(l)],
+   ReceptionDignity.triplicity:triplicity(l)[day?0:1],
+   ReceptionDignity.bound:boundRuler(l,usePtolemy:usePtolemy),
+   ReceptionDignity.face:faceRuler(l),
+  };
+  for(final host in p){
+   if(host.name==guest.name)continue;
+   final d=owners.entries.where((e)=>e.value==host.name).map((e)=>e.key).toList();
+   if(d.isNotEmpty)result.add(Reception(guest.name,host.name,List.unmodifiable(d)));
+  }
+ }
+ return result;
+}
+bool isMutualReception(Reception r,List<Reception> all)=>all.any((x)=>x.guest==r.host&&x.host==r.guest);
