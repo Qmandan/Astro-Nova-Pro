@@ -26,7 +26,9 @@ Future<OfflineInstallResult> installOfflineEphemerisResult({bool repair=false}) 
  }
 }
 
-Future<String> installEphemerisFiles(Directory root,AssetBundle bundle,{bool repair=false}) async {
+Future<String> installEphemerisFiles(Directory root,AssetBundle bundle,{bool repair=false}) => EphemerisStore.exclusive(()=>_installEphemerisFiles(root,bundle,repair:repair));
+
+Future<String> _installEphemerisFiles(Directory root,AssetBundle bundle,{bool repair=false}) async {
  final rows=jsonDecode(await bundle.loadString('assets/ephemeris/manifest.json')) as List;
  var installed=0, existing=0, conflicts=0, repaired=0;
  for(final row in rows){
