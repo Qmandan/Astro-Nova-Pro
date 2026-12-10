@@ -25,6 +25,12 @@ Future<void> validateImportedEphemeris(File file,String relative,Map<String,Stri
  if(actual!=expected)throw StateError('Efemeris dosyası paket referansıyla uyuşmuyor: $relative');
 }
 class EphemerisStore {
+ static Future<void> _pending=Future<void>.value();
+ static Future<T> exclusive<T>(Future<T> Function() operation){
+  final result=_pending.then((_)=>operation());
+  _pending=result.then<void>((_) {},onError:(Object error,StackTrace stack){});
+  return result;
+ }
  static Future<Directory> directory() async {
   final root=await getApplicationSupportDirectory();
   return Directory('${root.path}/ephemeris').create(recursive:true);
@@ -38,6 +44,7 @@ class EphemerisStore {
  }
  static Future<List<String>> importFiles(Directory dir) async {
   final picked=await FilePicker.platform.pickFiles(allowMultiple:true,type:FileType.any,withData:false);
+  return exclusive(() async {
   final messages=<String>[];
   for(final item in picked?.files??<PlatformFile>[]) {
    final relative=ephemerisRelativePath(item.name);
@@ -66,5 +73,6 @@ class EphemerisStore {
    } catch(e){messages.add('${item.name}: $e');}
   }
   return messages;
+  });
  }
 }
