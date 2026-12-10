@@ -23,28 +23,7 @@ void main(){
    final rows=jsonDecode(await File('${source.path}/manifest.json').readAsString()) as List;
    for(final row in rows){
     final name=row['path'] as String;
-    if(!RegExp(r'^se(pl|mo)_[0-9]+\.se1(name))continue;
-    await File('${source.path}/$name').copy('${isolated.path}/$name');
-   }
-   final settings=EngineSettings(mode:EphemerisMode.swiss,path:isolated.path);
-   expect(settings.calculate(engine,DateTime.utc(2000,1,1),0,0,'W').planets.length,11);
-   for(final year in [-1000,6000]){
-    expect(()=>settings.calculate(engine,DateTime.utc(year,7,1),0,0,'W'),throwsStateError,reason:'Year $year');
-   }
-  }finally{await isolated.delete(recursive:true);}
- },skip:skip);
- test('Moshier accepts interior dates and rejects far outside its range',(){
-  final engine=Ephemeris();
-  const settings=EngineSettings(mode:EphemerisMode.moshier);
-  for(final year in [-2990,2990]){
-   expect(settings.calculate(engine,DateTime.utc(year,7,1),0,0,'W').planets.length,11);
-  }
-  for(final year in [-4000,4000]){
-   expect(()=>settings.calculate(engine,DateTime.utc(year,7,1),0,0,'W'),throwsStateError);
-  }
- },skip:skip);
-}
-).hasMatch(name))continue;
+    if(!RegExp(r'^se(pl|mo)_[0-9]+\.se1$').hasMatch(name))continue;
     await File('${source.path}/$name').copy('${isolated.path}/$name');
    }
    final settings=EngineSettings(mode:EphemerisMode.swiss,path:isolated.path);
