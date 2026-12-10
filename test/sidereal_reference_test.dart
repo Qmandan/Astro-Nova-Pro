@@ -41,17 +41,21 @@ void main(){
    }
    angle(c.asc,r['asc'] as num);
    angle(c.mc,r['mc'] as num);
-   houseChecks+=2;
+   expect(c.vertex,isNotNull);
+   angle(c.vertex!,r['vertex'] as num);
+   angle(c.antiVertex!,((r['vertex'] as num)+180)%360);
+   houseChecks+=4;
    final after=tropical.calculate(e,date,38.46,27.1,system);
    expect(after.houses,before.houses);
    expect(after.asc,before.asc);
    expect(after.mc,before.mc);
+   expect(after.vertex,before.vertex);
    for(var i=0;i<11;i++){
     expect(delta(after.planets[i].longitude,before.planets[i].longitude),lessThan(0.0000001));
    }
   }
   expect(planetChecks,2640);
-  expect(houseChecks,1120);
+  expect(houseChecks,1280);
   stdout.writeln('AUDIT-02 sidereal charts=${rows.length} planet_checks=$planetChecks house_checks=$houseChecks max_longitude_or_house_arcsec=${maxAngle*3600}');
  },skip:env['ASTRO_NATIVE_TEST']!='1');
 }
