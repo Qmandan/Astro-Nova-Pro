@@ -1,0 +1,44 @@
+name: Astro Nova Pro - iOS CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  ios-build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.29.3'
+          channel: stable
+      - name: Prepare iOS project
+        run: |
+          if [ ! -f ios/Runner.xcodeproj/project.pbxproj ]; then
+            flutter create --platforms=ios --project-name astro_nova_pro --no-pub .
+          fi
+          flutter pub get
+      - name: Analyze Dart
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings lib test
+      - name: Build iOS simulator
+        run: flutter build ios --simulator --debug
+      - name: Build unsigned iOS device app
+        run: flutter build ios --release --no-codesign
+      - name: Inspect native symbols
+        run: |
+          find build/ios/iphoneos/Runner.app -type f | while IFS= read -r f; do
+            if file "$f" | grep -q 'Mach-O'; then
+              nm -gU "$f" 2>/dev/null || true
+            fi
+          done > ios-symbols.txt
+          for symbol in swe_version swe_calc_ut swe_houses swe_fixstar2_ut swe_rise_trans swe_set_ephe_path; do
+            grep -Eq "[[:space:]]_${symbol}$" ios-symbols.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iOS-unsigned-device-app
+          path: build/ios/iphoneos/Runner.app
+          if-no-files-found: error
