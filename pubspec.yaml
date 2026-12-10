@@ -1,6 +1,6 @@
 name: astro_nova_pro
 description: Astro Nova Pro professional astrology starter
-version: 0.55.5+60
+version: 0.56.0+61
 environment:
   sdk: '>=3.5.1 <4.0.0'
 dependencies:
