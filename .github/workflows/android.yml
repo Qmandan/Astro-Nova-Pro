@@ -70,6 +70,10 @@ jobs:
           echo "29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062  $RUNNER_TEMP/jpl/de440.eph" | sha256sum -c -
           echo "ASTRO_JPL_PATH=$RUNNER_TEMP/jpl" >> "$GITHUB_ENV"
           echo "ASTRO_JPL_FILE=de440.eph" >> "$GITHUB_ENV"
+      - name: Generate house reference matrix
+        run: |
+          "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_house_reference.py ci-reports/house_reference.json
+          echo "ASTRO_HOUSE_REFERENCE=$GITHUB_WORKSPACE/ci-reports/house_reference.json" >> "$GITHUB_ENV"
       - name: Run Dart and native reference tests
         run: |
           set -o pipefail
