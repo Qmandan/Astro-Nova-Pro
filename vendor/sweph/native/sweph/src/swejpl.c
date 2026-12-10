@@ -77,6 +77,11 @@
   typedef __int64 off_t64;
   #define FSEEK _fseeki64
   #define FTELL _ftelli64
+#elif defined(__ANDROID__)
+  /* Android API 21 supports explicit 64-bit file offsets. */
+  typedef off64_t off_t64;
+  #define FSEEK fseeko64
+  #define FTELL ftello64
 #else
   typedef off_t off_t64;
   #define FSEEK fseeko
