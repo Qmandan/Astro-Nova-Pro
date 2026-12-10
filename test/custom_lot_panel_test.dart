@@ -16,6 +16,8 @@ void main(){
   await tester.tap(find.text('Yeni formül oluştur'));
   await tester.pumpAndSettle();
   await tester.enterText(find.descendant(of:find.byType(AlertDialog),matching:find.byType(TextFormField)),'Deneme');
+  await tester.pumpAndSettle();
+  expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton,'Kaydet')).onPressed,isNotNull);
   await tester.ensureVisible(find.widgetWithText(FilledButton,'Kaydet'));
   await tester.tap(find.widgetWithText(FilledButton,'Kaydet'));
   await tester.pumpAndSettle();
@@ -28,6 +30,8 @@ void main(){
   await tester.tap(find.byTooltip('Düzenle'));
   await tester.pumpAndSettle();
   await tester.enterText(find.descendant(of:find.byType(AlertDialog),matching:find.byType(TextFormField)),'Yeni Deneme');
+  await tester.pumpAndSettle();
+  expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton,'Kaydet')).onPressed,isNotNull);
   await tester.ensureVisible(find.widgetWithText(FilledButton,'Kaydet'));
   await tester.tap(find.widgetWithText(FilledButton,'Kaydet'));
   await tester.pumpAndSettle();
