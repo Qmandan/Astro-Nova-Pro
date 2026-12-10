@@ -34,9 +34,10 @@ class EngineSettings {
  final EphemerisMode mode;
  final LunarNodeMode nodeMode;
  final Ayanamsa? ayanamsa;
+ final bool meanHouses;
  final String path, jplFile;
- const EngineSettings({this.mode=EphemerisMode.moshier,this.ayanamsa,this.nodeMode=LunarNodeMode.trueNode,this.path='',this.jplFile='de431.eph'});
- ChartData calculate(Ephemeris engine,DateTime utc,double lat,double lon,String system)=>engine.calculate(utc,lat,lon,system,mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa);
+ const EngineSettings({this.mode=EphemerisMode.moshier,this.ayanamsa,this.meanHouses=false,this.nodeMode=LunarNodeMode.trueNode,this.path='',this.jplFile='de431.eph'});
+ ChartData calculate(Ephemeris engine,DateTime utc,double lat,double lon,String system)=>engine.calculate(utc,lat,lon,system,mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa,meanHouses:meanHouses);
 }
 class Planet {
  final String name; final double longitude, speed; final double? latitude;
@@ -116,7 +117,7 @@ class Ephemeris {
    if(!output[1].isFinite)throw StateError('Ay ufuk yüksekliği hesaplanamadı');return output[1]>=0;
   }finally{calloc.free(geo);calloc.free(input);calloc.free(output);}
  }
- ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode,Ayanamsa? ayanamsa}) {
+ ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode,Ayanamsa? ayanamsa,bool meanHouses=false}) {
   if(!lat.isFinite || !lon.isFinite || lat.abs()>=90 || lon.abs()>180 || !supportedHouseSystems.containsKey(system)) throw ArgumentError('Konum veya ev sistemi geçersiz');
   final jd=2440587.5+utc.millisecondsSinceEpoch/86400000.0;
   final calc=lib.lookupFunction<CalcN,CalcD>('swe_calc_ut');
@@ -145,7 +146,8 @@ class Ephemeris {
     if(!xx[0].isFinite || !xx[1].isFinite || !xx[3].isFinite) throw StateError('Geçersiz gezegen koordinatı');
     planets.add(Planet(names[i],xx[0],xx[3],latitude:xx[1]));
    }
-   final houseResult=ayanamsa==null?house(jd,lat,lon,system.codeUnitAt(0),cusps,angles):lib.lookupFunction<f.Int32 Function(f.Double,f.Int32,f.Double,f.Double,f.Int32,f.Pointer<f.Double>,f.Pointer<f.Double>),int Function(double,int,double,double,int,f.Pointer<f.Double>,f.Pointer<f.Double>)>('swe_houses_ex')(jd,zodiacFlag,lat,lon,system.codeUnitAt(0),cusps,angles);
+   final houseFlag=zodiacFlag|(meanHouses?64:0);
+   final houseResult=houseFlag==0?house(jd,lat,lon,system.codeUnitAt(0),cusps,angles):lib.lookupFunction<f.Int32 Function(f.Double,f.Int32,f.Double,f.Double,f.Int32,f.Pointer<f.Double>,f.Pointer<f.Double>),int Function(double,int,double,double,int,f.Pointer<f.Double>,f.Pointer<f.Double>)>('swe_houses_ex')(jd,houseFlag,lat,lon,system.codeUnitAt(0),cusps,angles);
    if(houseResult<0) {throw StateError('Seçilen ev sistemi bu konumda hesaplanamadı.');}
    if(!List.generate(12,(i)=>cusps[i+1]).every((x)=>x.isFinite)||!angles[0].isFinite||!angles[1].isFinite)throw StateError('Geçersiz ev koordinatı');
    // Geometric geocentric solar centre altitude, independent of zodiac and houses.
@@ -159,7 +161,7 @@ class Ephemeris {
     altitude=horizontal[1];
     if(!altitude.isFinite)throw StateError('Güneş ufuk yüksekliği hesaplanamadı');
    }finally{calloc.free(geo);calloc.free(horizontal);}
-   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],vertex:angles[3].isFinite?angles[3]:null,solarAltitude:altitude,settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa));
+   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],vertex:angles[3].isFinite?angles[3]:null,solarAltitude:altitude,settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa,meanHouses:meanHouses));
   } finally {calloc.free(xx);calloc.free(err);calloc.free(cusps);calloc.free(angles);}
  }
 }
