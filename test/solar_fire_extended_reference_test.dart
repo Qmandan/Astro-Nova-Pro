@@ -41,10 +41,13 @@ void main(){
      expect(house(jd,flag,lats[i],lons[i],80,cusps,angles),0);
      for(var k=0;k<12;k++){
       final e=residual(cusps[k+1],(refs[i][k%6]+(k>=6?180:0))%360);
+      if(flag==64&&e>=5)failures.add('chart=$i mean house=$k residual=$e');
       print('AUDIT-02J chart=$i flag=$flag house=${k+1} residual_arcsec=$e');
      }
+     if(flag==64&&residual(angles[3],refs[i][6])>=5)failures.add('chart=$i mean Vertex');
      print('AUDIT-02J chart=$i flag=$flag Vertex residual_arcsec=${residual(angles[3],refs[i][6])}');
      final fortune=evaluateLot(angles[0],c.planets[1].longitude,c.planets[0].longitude,day:c.isDay!);
+     if(flag==64&&residual(fortune,refs[i][7])>=5)failures.add('chart=$i mean Fortune');
      print('AUDIT-02J chart=$i flag=$flag Fortune residual_arcsec=${residual(fortune,refs[i][7])}');
     }
    }
