@@ -36,4 +36,27 @@ class CustomBounds {
   }
   return signs[sign].firstWhere((t)=>degree<t.end).ruler;
  }
+
+ Map<String,dynamic> toJson()=> {
+  'version':1,'name':name,
+  'signs':signs.map((row)=>row.map((t)=>{'ruler':t.ruler,'end':t.end}).toList()).toList(),
+ };
+ factory CustomBounds.fromJson(Map<String,dynamic> json){
+  if(json['version']!=1||json['name'] is! String||json['signs'] is! List){
+   throw const FormatException('Geçersiz term tablosu biçimi');
+  }
+  final rows=<List<CustomBound>>[];
+  for(final row in json['signs'] as List){
+   if(row is! List)throw const FormatException('Geçersiz burç satırı');
+   final terms=<CustomBound>[];
+   for(final term in row){
+    if(term is! Map||term['ruler'] is! String||term['end'] is! num){
+     throw const FormatException('Geçersiz term kaydı');
+    }
+    terms.add(CustomBound(term['ruler'] as String,(term['end'] as num).toDouble()));
+   }
+   rows.add(terms);
+  }
+  return CustomBounds(json['name'] as String,rows);
+ }
 }
