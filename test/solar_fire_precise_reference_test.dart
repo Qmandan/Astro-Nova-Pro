@@ -1,0 +1,36 @@
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import '../lib/ephemeris.dart';
+import '../lib/extra_points.dart';
+
+double d(int sign,int deg,int min,int sec)=>sign*30+deg+min/60+sec/3600;
+void main(){
+ final env=Platform.environment;
+ test('Solar Fire Greenwich precise chart analysis reference',(){
+  final date=DateTime.utc(2000,1,1,12);
+  final path=env['ASTRO_EPHE_PATH']!;
+  final settings=EngineSettings(mode:EphemerisMode.swiss,path:path);
+  final c=settings.calculate(Ephemeris(),date,51+29/60,0,'P');
+  final extra=calculateExtra(date,path,settings:settings);
+  var count=0;
+  void check(String name,double actual,double expected){
+   final residual=((actual-expected+180)%360-180).abs()*3600;
+   print('AUDIT-02H Solar Fire $name residual_arcsec=$residual');
+   expect(residual,lessThan(5),reason:name);
+   count++;
+  }
+  final planets=[d(9,10,22,8),d(7,13,19,25),d(9,1,53,21),d(8,1,33,56),d(10,27,57,47),d(0,25,15,11),d(1,10,23,44),d(10,14,48,33),d(10,3,11,34),d(8,11,27,17),d(4,3,57,14)];
+  final houses=[d(0,24,16,50),d(2,1,9,11),d(2,22,1,37),d(3,9,36,50),d(3,29,3,43),d(4,27,42,2),d(6,24,16,50),d(8,1,9,11),d(8,22,1,37),d(9,9,36,50),d(9,29,3,43),d(10,27,42,2)];
+  for(var i=0;i<planets.length;i++){check(c.planets[i].name,c.planets[i].longitude,planets[i]);}
+  for(var i=0;i<houses.length;i++){check('house ${i+1}',c.houses[i],houses[i]);}
+  final reference={'Chiron':d(8,11,37,3),'Vesta':d(8,5,58,19),'Pallas':d(4,14,2,35),'Juno':d(9,7,59,45),'Ceres':d(6,4,27,10),'Ortalama Lilith':d(8,23,27,51)};
+  for(final entry in reference.entries){expect(extra.positions[entry.key],isNotNull);check(entry.key,extra.positions[entry.key]!,entry.value);}
+  check('Vertex',c.vertex!,d(6,8,28,20));
+  check('Anti-Vertex derived',c.antiVertex!,d(0,8,28,20));
+  expect(c.isDay,isTrue);
+  final lots=arabicLots(c,day:c.isDay!);
+  check('Fortune',lots['Şans Noktası']!,d(10,27,14,8));
+  check('South node',lots['Güney Ay Düğümü']!,d(10,3,57,14));
+  expect(count,33);
+ },skip:env['ASTRO_NATIVE_TEST']!='1');
+}
