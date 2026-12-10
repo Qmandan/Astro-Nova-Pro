@@ -53,4 +53,26 @@ void main(){
   expect(count,33);
   expect(failures,isEmpty,reason:'All Solar Fire residuals evaluated before assertion');
  },skip:env['ASTRO_NATIVE_TEST']!='1');
+
+ test('Solar Fire mean houses diagnostic at both Greenwich latitudes',(){
+  final engine=Ephemeris();
+  final house=engine.lib.lookupFunction<ffi.Int32 Function(ffi.Double,ffi.Int32,ffi.Double,ffi.Double,ffi.Int32,ffi.Pointer<ffi.Double>,ffi.Pointer<ffi.Double>),int Function(double,int,double,double,int,ffi.Pointer<ffi.Double>,ffi.Pointer<ffi.Double>)>('swe_houses_ex');
+  final cusps=calloc<ffi.Double>(13),angles=calloc<ffi.Double>(10);
+  final refs=[
+   [d(0,24,15,53),d(2,1,8,19),d(2,22,1,12),d(3,9,36,50),d(3,29,4,6),d(4,27,42,38),d(6,8,28,15)],
+   [d(0,24,16,50),d(2,1,9,11),d(2,22,1,37),d(3,9,36,50),d(3,29,3,43),d(4,27,42,2),d(6,8,28,20)]
+  ];
+  try{
+   for(var i=0;i<2;i++){
+    expect(house(2451545.0,64,51+(28+i)/60,0,80,cusps,angles),0);
+    for(var k=0;k<13;k++){
+     final actual=k==12?angles[3]:cusps[k+1];
+     final expected=k==12?refs[i][6]:(refs[i][k%6]+(k>=6?180:0))%360;
+     final residual=((actual-expected+180)%360-180).abs()*3600;
+     print('AUDIT-02H NONUT latitude=${28+i} point=$k residual_arcsec=$residual');
+     expect(residual,lessThan(5));
+    }
+   }
+  }finally{calloc.free(cusps);calloc.free(angles);}
+ },skip:env['ASTRO_NATIVE_TEST']!='1');
 }
