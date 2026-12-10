@@ -7,7 +7,7 @@ void main(){
  expect(rows.map((x)=>x.key),containsAll(['detriment','peregrine']));
  });
  test('Own face prevents peregrine even in detriment',(){
- final rows=essentialDignityItems(Planet('Mars',55,0.5),day:true);
+ final rows=essentialDignityItems(Planet('Mars',45,0.5),day:true);
  expect(rows.map((x)=>x.key),containsAll(['detriment','face']));
  expect(rows.map((x)=>x.key),isNot(contains('peregrine')));
  });
