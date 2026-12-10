@@ -22,8 +22,8 @@ double foldLongitude(double longitude,int dial)=>norm(longitude)%dial;
 List<List<double>> dialSegments(double a,double b,int dial){
  final y=foldLongitude(a,dial), delta=signedAngle(b-a), z=y+delta;
  if(delta.abs()>=dial)throw ArgumentError('Örnekleme aralığı kadran için fazla büyük.');
- if(z>=dial){final f=(dial-y)/delta;return [[0,y,f,dial],[f,0,1,z-dial]];}
- if(z<0){final f=-y/delta;return [[0,y,f,0],[f,dial,1,z+dial]];}
+ if(z>=dial){final f=(dial-y)/delta;return [[0,y,f,dial.toDouble()],[f,0,1,z-dial]];}
+ if(z<0){final f=-y/delta;return [[0,y,f,0],[f,dial.toDouble(),1,z+dial]];}
  return [[0,y,1,z]];
 }
 class TimeSpan {
