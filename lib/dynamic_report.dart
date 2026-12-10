@@ -17,7 +17,9 @@ class DynamicReport {
   ChartData at(DateTime t)=>cache.putIfAbsent(t.millisecondsSinceEpoch,()=>sample(t));
   void crossing(DateTime a,DateTime b,double Function(DateTime) fn,String label){
    var fa=fn(a);final fb=fn(b);
-   if(!fa.isFinite||!fb.isFinite|| (fa-fb).abs()>180 || fa==0 || (fa>0)==(fb>0)&&fb!=0)return;
+   if(!fa.isFinite||!fb.isFinite||(fa-fb).abs()>180)return;
+   if(fa==0){if(a==start&&fb!=0)events.add(DynamicEvent(a,label));return;}
+   if((fa>0)==(fb>0)&&fb!=0)return;
    while(b.difference(a).inMilliseconds>1000){final m=a.add(Duration(milliseconds:b.difference(a).inMilliseconds~/2));final fm=fn(m);if(fm==0){b=m;break;}if((fm>0)==(fa>0)){a=m;fa=fm;}else{b=m;}}
    events.add(DynamicEvent(b,label));
   }
@@ -29,7 +31,7 @@ class DynamicReport {
     final p=ca.planets[i];if(!selected.contains(p.name))continue;
     double lon(DateTime t)=>at(t).planets[i].longitude;
     double speed(DateTime t)=>at(t).planets[i].speed;
-    if((p.speed<0)!=(cb.planets[i].speed<0))crossing(a,b,speed,'${p.name}: ${cb.planets[i].speed<0?'Retro başlangıcı':'Direkt hareket'}');
+    if((p.speed<0)!=(cb.planets[i].speed<0)||(a==start&&p.speed==0&&cb.planets[i].speed!=0))crossing(a,b,speed,'${p.name}: ${cb.planets[i].speed<0?'Retro başlangıcı':'Direkt hareket'}');
     for(var k=0;k<12;k++){final boundary=k*30.0;crossing(a,b,(t)=>signedAngle(lon(t)-boundary),'${p.name}: burç sınırı ${k*30}°');
      if(k<natal.houses.length)crossing(a,b,(t)=>signedAngle(lon(t)-natal.houses[k]),'${p.name}: natal ev ${k+1} sınırı');}
     for(final n in natal.planets){for(final entry in orbs.entries){final angle=entry.key;final orb=entry.value;if(orb<0||orb>15||angle<0||angle>180)continue;
