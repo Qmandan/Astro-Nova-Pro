@@ -35,6 +35,14 @@ jobs:
           mkdir -p ci-reports
           set -o pipefail
           flutter analyze --no-fatal-infos --no-fatal-warnings lib test 2>&1 | tee ci-reports/analyze.txt
+      - name: Generate full bundle catalog reference
+        run: |
+          python3 -m venv "$RUNNER_TEMP/catalog-python"
+          "$RUNNER_TEMP/catalog-python/bin/pip" install pyswisseph==2.10.3.2
+          "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_catalog_reference.py "$ASTRO_EPHE_PATH"
+          "$RUNNER_TEMP/catalog-python/bin/python" -c 'import json; j=json.load(open("validation/catalog_reference.json")); assert len(j["cases"])==51 and not j["errors"] and all(r["accepted"] for r in j["cases"])'
+          cp validation/catalog_reference.json ci-reports/catalog_reference.json
+          echo "ASTRO_CATALOG_REFERENCE=$GITHUB_WORKSPACE/ci-reports/catalog_reference.json" >> "$GITHUB_ENV"
       - name: Run Dart and native reference tests
         run: |
           set -o pipefail
