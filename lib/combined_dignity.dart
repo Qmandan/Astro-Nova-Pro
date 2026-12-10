@@ -3,7 +3,7 @@ import 'classical.dart';
 import 'ephemeris.dart';
 import 'pro_analysis.dart';
 
-List<AccidentalItem> essentialDignityItems(Planet p,{required bool day,bool usePtolemy=true,TriplicityProfile profile=TriplicityProfile.dorotheus}){
+List<AccidentalItem> essentialDignityItems(Planet p,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus}){
  if(!classicalNames.contains(p.name))throw ArgumentError('Klasik gezegen gerekli');
  final s=signOf(p.longitude);
  final out=<AccidentalItem>[];
@@ -26,7 +26,7 @@ class CombinedDignity {
  int get net=>essentialNet+accidental.net;
  bool get starsComplete=>accidental.starsComplete;
 }
-CombinedDignity combinedDignity(Planet p,ChartData chart,{required bool day,bool usePtolemy=true,TriplicityProfile profile=TriplicityProfile.dorotheus,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
+CombinedDignity combinedDignity(Planet p,ChartData chart,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
  return CombinedDignity(essentialDignityItems(p,day:day,usePtolemy:usePtolemy,profile:profile),summarizeAccidental(p,chart,stars:stars,cuspOrb:cuspOrb,starOrbs:starOrbs));
 }
 
@@ -34,7 +34,7 @@ class MutualReceptionEvidence {
  final Reception outgoing,incoming;
  const MutualReceptionEvidence(this.outgoing,this.incoming);
 }
-List<MutualReceptionEvidence> mutualReceptionEvidence(Planet p,List<Planet> planets,{required bool day,bool usePtolemy=true,TriplicityProfile profile=TriplicityProfile.dorotheus,ReceptionAspectPolicy policy=ReceptionAspectPolicy.unrestricted}){
+List<MutualReceptionEvidence> mutualReceptionEvidence(Planet p,List<Planet> planets,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus,ReceptionAspectPolicy policy=ReceptionAspectPolicy.unrestricted}){
  final rows=qualifiedReceptions(planets,day:day,usePtolemy:usePtolemy,profile:profile,policy:policy);
  return [for(final a in rows.where((r)=>r.guest==p.name))
  for(final b in rows.where((r)=>r.guest==a.host&&r.host==a.guest))
