@@ -32,6 +32,20 @@ class DynamicReport {
     double lon(DateTime t)=>at(t).planets[i].longitude;
     double speed(DateTime t)=>at(t).planets[i].speed;
     if((p.speed<0)!=(cb.planets[i].speed<0)||(a==start&&p.speed==0&&cb.planets[i].speed!=0))crossing(a,b,speed,'${p.name}: ${cb.planets[i].speed<0?'Retro başlangıcı':'Direkt hareket'}');
+    // Split angular searches at a detected station, preserving both crossings.
+    final cuts=<DateTime>[a];
+    if((speed(a)<0)!=(speed(b)<0)){
+     var lo=a,hi=b;
+     final negative=speed(a)<0;
+     while(hi.difference(lo).inMilliseconds>1000){
+      final mid=lo.add(Duration(milliseconds:hi.difference(lo).inMilliseconds~/2));
+      if((speed(mid)<0)==negative){lo=mid;}else{hi=mid;}
+     }
+     if(hi.isAfter(a)&&hi.isBefore(b))cuts.add(hi);
+    }
+    cuts.add(b);
+    for(var segment=0;segment<cuts.length-1;segment++){
+    final a=cuts[segment],b=cuts[segment+1];
     for(var k=0;k<12;k++){final boundary=k*30.0;crossing(a,b,(t)=>signedAngle(lon(t)-boundary),'${p.name}: burç sınırı ${k*30}°');
      if(k<natal.houses.length)crossing(a,b,(t)=>signedAngle(lon(t)-natal.houses[k]),'${p.name}: natal ev ${k+1} sınırı');}
     for(final n in natal.planets){for(final entry in orbs.entries){final angle=entry.key;final orb=entry.value;if(orb<0||orb>15||angle<0||angle>180)continue;
@@ -41,6 +55,7 @@ class DynamicReport {
       if(orb>0){for(final edge in [-orb,orb]){double fn(DateTime t)=>signedAngle(lon(t)-target-edge);final entering=edge<0?fn(b)>0:fn(b)<0;crossing(a,b,fn,'$label: ${entering?'orb girişi':'orb çıkışı'}');}}
      }
     }}
+    }
    }
    a=b;cache.clear();
   }
