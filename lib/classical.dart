@@ -8,9 +8,14 @@ const ptolemy=['5:6 3:14 2:21 4:26 6:30','3:8 2:15 5:22 6:24 4:30','2:7 5:13 3:2
 String boundRuler(double longitude,{bool usePtolemy=false}){final l=norm(longitude);for(final item in (usePtolemy?ptolemy:egyptian)[l~/30].split(' ')){final p=item.split(':');if(l%30<int.parse(p[1]))return classicalNames[int.parse(p[0])];}throw StateError('Sınır bulunamadı');}
 String faceRuler(double longitude)=>classicalNames[[4,0,3,2,1,6,5][norm(longitude)~/10%7]];
 List<String> triplicity(double longitude)=>[[0,5,6],[3,1,4],[6,2,5],[3,4,1]][signOf(longitude)%4].map((i)=>classicalNames[i]).toList();
+enum TriplicityProfile { dorotheus, lilly }
+String triplicityRuler(double longitude,{required bool day,TriplicityProfile profile=TriplicityProfile.dorotheus}){
+ if(profile==TriplicityProfile.lilly&&signOf(longitude)%4==3)return 'Mars';
+ return triplicity(longitude)[day?0:1];
+}
 double antiscia(double longitude)=>norm(180-longitude);
 double contraAntiscia(double longitude)=>norm(360-longitude);
-Map<String,int> essentialScores(double longitude,{required bool day,bool usePtolemy=false}){final s=signOf(longitude);final scores={for(final n in classicalNames)n:0};void add(String? n,int v){if(n!=null)scores[n]=scores[n]!+v;}add(rulers[s],5);add(exaltations[s],4);add(triplicity(longitude)[day?0:1],3);add(boundRuler(longitude,usePtolemy:usePtolemy),2);add(faceRuler(longitude),1);return scores;}
+Map<String,int> essentialScores(double longitude,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus}){final s=signOf(longitude);final scores={for(final n in classicalNames)n:0};void add(String? n,int v){if(n!=null)scores[n]=scores[n]!+v;}add(rulers[s],5);add(exaltations[s],4);add(triplicityRuler(longitude,day:day,profile:profile),3);add(boundRuler(longitude,usePtolemy:usePtolemy),2);add(faceRuler(longitude),1);return scores;}
 List<String> mutualDomicile(List<Planet> planets){final p=planets.where((x)=>classicalNames.contains(x.name)).toList();return [for(var i=0;i<p.length;i++)for(var j=i+1;j<p.length;j++)if(rulers[signOf(p[i].longitude)]==p[j].name&&rulers[signOf(p[j].longitude)]==p[i].name)'${p[i].name} ↔ ${p[j].name}'];}
 
 enum ReceptionDignity { domicile, exaltation, triplicity, bound, face }
@@ -20,7 +25,7 @@ class Reception {
  const Reception(this.guest,this.host,this.dignities);
 }
 /// Dignity-based reception candidates; an aspect is not required by this function.
-List<Reception> receptionCandidates(List<Planet> planets,{required bool day,bool usePtolemy=false}){
+List<Reception> receptionCandidates(List<Planet> planets,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus}){
  final p=planets.where((x)=>classicalNames.contains(x.name)).toList();
  final result=<Reception>[];
  for(final guest in p){
@@ -28,7 +33,7 @@ List<Reception> receptionCandidates(List<Planet> planets,{required bool day,bool
   final owners=<ReceptionDignity,String?>{
    ReceptionDignity.domicile:rulers[signOf(l)],
    ReceptionDignity.exaltation:exaltations[signOf(l)],
-   ReceptionDignity.triplicity:triplicity(l)[day?0:1],
+   ReceptionDignity.triplicity:triplicityRuler(l,day:day,profile:profile),
    ReceptionDignity.bound:boundRuler(l,usePtolemy:usePtolemy),
    ReceptionDignity.face:faceRuler(l),
   };
@@ -50,8 +55,8 @@ List<Aspect> receptionAspects(Reception r,List<Planet> planets,{Map<int,double> 
  if(pair.length!=2)return [];
  return aspects(pair,{for(final e in orbs.entries)if(receptionOrbs.containsKey(e.key))e.key:e.value});
 }
-List<Reception> qualifiedReceptions(List<Planet> planets,{required bool day,bool usePtolemy=false,ReceptionAspectPolicy policy=ReceptionAspectPolicy.applyingOrExact,Map<int,double> orbs=receptionOrbs}){
- final rows=receptionCandidates(planets,day:day,usePtolemy:usePtolemy);
+List<Reception> qualifiedReceptions(List<Planet> planets,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus,ReceptionAspectPolicy policy=ReceptionAspectPolicy.applyingOrExact,Map<int,double> orbs=receptionOrbs}){
+ final rows=receptionCandidates(planets,day:day,usePtolemy:usePtolemy,profile:profile);
  if(policy==ReceptionAspectPolicy.unrestricted)return rows;
  return rows.where((r)=>receptionAspects(r,planets,orbs:orbs).any((a)=>policy==ReceptionAspectPolicy.any||a.phase=='Yaklaşan'||a.phase=='Kesin')).toList();
 }
