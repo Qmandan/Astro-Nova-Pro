@@ -7,7 +7,7 @@ const meanSpeeds=[3548/3600,47436/3600,3548/3600,3548/3600,1887/3600,299/3600,12
 const accidentalHouses=[5,3,1,4,3,-2,4,-2,2,5,4,-5];
 class AccidentalItem {final String key,label;final int score;const AccidentalItem(this.key,this.label,this.score);}
 String solarCondition(double distance)=>distance<=17/60?'cazimi':distance<8.5?'combust':distance<17?'beams':'free';
-List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weights=accidentalWeights,List<int> houses=accidentalHouses,Map<String,double> stars=const {},double cuspOrb=0}){
+List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weights=accidentalWeights,List<int> houses=accidentalHouses,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
  final sun=chart.planets.firstWhere((x)=>x.name=='Güneş');final out=<AccidentalItem>[];void add(String k,String label)=>out.add(AccidentalItem(k,label,weights[k]??0));
  final h=accidentalHouse(p.longitude,chart.houses,cuspOrb:cuspOrb);out.add(AccidentalItem('house','Ev $h',houses[h-1]));
  final i=classicalNames.indexOf(p.name);if(i<0)return out;
@@ -15,7 +15,7 @@ List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weight
  if(p.speed.abs()>=0.0001){final fast=p.speed.abs()>meanSpeeds[i];add(fast?'fast':'slow',fast?'Ortalamanın üzerinde hız':'Ortalamanın altında/eşit hız');}
  if(i!=0){final d=separation(p.longitude,sun.longitude);final raw=solarCondition(d);final k=raw=='combust'&&norm(p.longitude)~/30!=norm(sun.longitude)~/30?'beams':raw;add(k,{'cazimi':'Cazimi','combust':'Yanık','beams':'Güneş ışınları altında','free':'Işınlardan uzak'}[k]!);out.addAll(solarPhaseDignity(p,sun,weights:weights));}
  out.addAll(accidentalContacts(p,chart.planets,weights:weights));
- out.addAll(accidentalStars(p,stars,weights:weights));
+ out.addAll(accidentalStars(p,stars,weights:weights,orbs:starOrbs));
  return out;
 }
 
@@ -41,14 +41,18 @@ List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weight
  return out;
  }
 
-List<AccidentalItem> accidentalStars(Planet p,Map<String,double> stars,{Map<String,int> weights=accidentalWeights,double orb=1}){
- if(!orb.isFinite||orb<0||orb>5)throw ArgumentError('Geçersiz yıldız orb değeri');
+const lillyStarOrbs=<String,double>{'regulus':6,'spica':5,'algol':5};
+const narrowStarOrbs=<String,double>{'regulus':1,'spica':1,'algol':1};
+List<AccidentalItem> accidentalStars(Planet p,Map<String,double> stars,{Map<String,int> weights=accidentalWeights,double orb=1,Map<String,double>? orbs}){
+ if(!orb.isFinite||orb<0||orb>6)throw ArgumentError('Geçersiz yıldız orb değeri');
  final out=<AccidentalItem>[];
  for(final e in const {'regulus':'Regulus','spica':'Spica','algol':'Algol'}.entries){
  final l=stars[e.key];
  if(l==null)continue;
  if(!l.isFinite)throw ArgumentError('Geçersiz yıldız konumu');
- if(separation(p.longitude,l)<=orb)out.add(AccidentalItem(e.key,'${e.value} kavuşumu',weights[e.key]??0));
+ final limit=orbs?[e.key]??orb;
+ if(!limit.isFinite||limit<0||limit>6)throw ArgumentError('Geçersiz yıldız orb değeri');
+ if(separation(p.longitude,l)<=limit)out.add(AccidentalItem(e.key,'${e.value} kavuşumu',weights[e.key]??0));
  }
  return out;
 }
