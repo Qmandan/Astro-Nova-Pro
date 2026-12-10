@@ -14,6 +14,7 @@ void main(){
   final settings=EngineSettings(mode:EphemerisMode.swiss,path:path);
   final engine=Ephemeris();
   final c=settings.calculate(engine,date,51+29/60,0,'P');
+  print('AUDIT-02H native Swiss version=${engine.version()}');
   final jd=2451545.0;
   final sid=engine.lib.lookupFunction<ffi.Double Function(ffi.Double),double Function(double)>('swe_sidtime')(jd);
   final dt=engine.lib.lookupFunction<ffi.Double Function(ffi.Double),double Function(double)>('swe_deltat')(jd)*86400;
