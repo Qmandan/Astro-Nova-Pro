@@ -9,6 +9,11 @@ const supportedHouseSystems = <String,String>{
  'A':'Equal (ASC)','V':'Vehlow','X':'Meridian','H':'Horizontal',
  'U':'Krusinski','F':'Carter','N':'Equal (Aries)',
 };
+enum Ayanamsa {
+ faganBradley(0), lahiri(1), raman(3), krishnamurti(5), yukteshwar(7);
+ final int nativeId;
+ const Ayanamsa(this.nativeId);
+}
 enum LunarNodeMode { trueNode, meanNode }
 int lunarNodeId(LunarNodeMode mode)=>mode==LunarNodeMode.trueNode?11:10;
 int engineFlag(EphemerisMode mode) => switch(mode) {EphemerisMode.swiss=>2, EphemerisMode.moshier=>4, EphemerisMode.jpl=>1};
@@ -28,9 +33,10 @@ void validateJplFile(String path,String name){
 class EngineSettings {
  final EphemerisMode mode;
  final LunarNodeMode nodeMode;
+ final Ayanamsa? ayanamsa;
  final String path, jplFile;
- const EngineSettings({this.mode=EphemerisMode.moshier,this.nodeMode=LunarNodeMode.trueNode,this.path='',this.jplFile='de431.eph'});
- ChartData calculate(Ephemeris engine,DateTime utc,double lat,double lon,String system)=>engine.calculate(utc,lat,lon,system,mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode);
+ const EngineSettings({this.mode=EphemerisMode.moshier,this.ayanamsa,this.nodeMode=LunarNodeMode.trueNode,this.path='',this.jplFile='de431.eph'});
+ ChartData calculate(Ephemeris engine,DateTime utc,double lat,double lon,String system)=>engine.calculate(utc,lat,lon,system,mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa);
 }
 class Planet {
  final String name; final double longitude, speed; final double? latitude;
@@ -106,7 +112,7 @@ class Ephemeris {
    if(!output[1].isFinite)throw StateError('Ay ufuk yüksekliği hesaplanamadı');return output[1]>=0;
   }finally{calloc.free(geo);calloc.free(input);calloc.free(output);}
  }
- ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode}) {
+ ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode,Ayanamsa? ayanamsa}) {
   if(!lat.isFinite || !lon.isFinite || lat.abs()>=90 || lon.abs()>180 || !supportedHouseSystems.containsKey(system)) throw ArgumentError('Konum veya ev sistemi geçersiz');
   final jd=2440587.5+utc.millisecondsSinceEpoch/86400000.0;
   final calc=lib.lookupFunction<CalcN,CalcD>('swe_calc_ut');
@@ -122,18 +128,23 @@ class Ephemeris {
      final j=jplFile.toNativeUtf8();try{lib.lookupFunction<f.Void Function(f.Pointer<f.Char>),void Function(f.Pointer<f.Char>)>('swe_set_jpl_file')(j.cast<f.Char>());}finally{calloc.free(j);}
     }
    }
+   if(ayanamsa!=null){
+    lib.lookupFunction<f.Void Function(f.Int32,f.Double,f.Double),void Function(int,double,double)>('swe_set_sid_mode')(ayanamsa.nativeId,0,0);
+   }
+   final zodiacFlag=ayanamsa==null?0:65536;
    final planets=<Planet>[];
    const names=['Güneş','Ay','Merkür','Venüs','Mars','Jüpiter','Satürn','Uranüs','Neptün','Plüton','Kuzey Ay Düğümü'];
    for(var i=0;i<names.length;i++) {
     err[0]=0;
-    final result=calc(jd,i==10?lunarNodeId(nodeMode):i,engineFlag(mode)|256,xx,err);
+    final result=calc(jd,i==10?lunarNodeId(nodeMode):i,engineFlag(mode)|256|zodiacFlag,xx,err);
     if(!engineMatches(result,mode)) {throw StateError('Efemeris hesaplama hatası: ${err.cast<Utf8>().toDartString()}');}
     if(!xx[0].isFinite || !xx[1].isFinite || !xx[3].isFinite) throw StateError('Geçersiz gezegen koordinatı');
     planets.add(Planet(names[i],xx[0],xx[3],latitude:xx[1]));
    }
-   if(house(jd,lat,lon,system.codeUnitAt(0),cusps,angles)<0) {throw StateError('Seçilen ev sistemi bu konumda hesaplanamadı.');}
+   final houseResult=ayanamsa==null?house(jd,lat,lon,system.codeUnitAt(0),cusps,angles):lib.lookupFunction<f.Int32 Function(f.Double,f.Int32,f.Double,f.Double,f.Int32,f.Pointer<f.Double>,f.Pointer<f.Double>),int Function(double,int,double,double,int,f.Pointer<f.Double>,f.Pointer<f.Double>)>('swe_houses_ex')(jd,zodiacFlag,lat,lon,system.codeUnitAt(0),cusps,angles);
+   if(houseResult<0) {throw StateError('Seçilen ev sistemi bu konumda hesaplanamadı.');}
    if(!List.generate(12,(i)=>cusps[i+1]).every((x)=>x.isFinite)||!angles[0].isFinite||!angles[1].isFinite)throw StateError('Geçersiz ev koordinatı');
-   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode));
+   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa));
   } finally {calloc.free(xx);calloc.free(err);calloc.free(cusps);calloc.free(angles);}
  }
 }
