@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:ffi' as ffi;
+import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../lib/ephemeris.dart';
 import '../lib/extra_points.dart';
@@ -10,13 +12,28 @@ void main(){
   final date=DateTime.utc(2000,1,1,12);
   final path=env['ASTRO_EPHE_PATH']!;
   final settings=EngineSettings(mode:EphemerisMode.swiss,path:path);
-  final c=settings.calculate(Ephemeris(),date,51+29/60,0,'P');
+  final engine=Ephemeris();
+  final c=settings.calculate(engine,date,51+29/60,0,'P');
+  final jd=2451545.0;
+  final sid=engine.lib.lookupFunction<ffi.Double Function(ffi.Double),double Function(double)>('swe_sidtime')(jd);
+  final dt=engine.lib.lookupFunction<ffi.Double Function(ffi.Double),double Function(double)>('swe_deltat')(jd)*86400;
+  print('AUDIT-02H sidereal_seconds=${sid*3600} solar_fire_seconds=67311 delta_t_seconds=$dt');
+  final house=engine.lib.lookupFunction<HouseN,HouseD>('swe_houses');
+  final cusps=calloc<ffi.Double>(13),angles=calloc<ffi.Double>(10);
+  try{
+   for(final lat in [51+28/60,51+29/60,51.4779]){
+    for(final lon in [0.0,-0.0015,0.0015]){
+     house(jd,lat,lon,80,cusps,angles);
+     print('AUDIT-02H diagnostic lat=$lat lon=$lon ASC=${angles[0]} MC=${angles[1]} ARMC=${angles[2]} Vertex=${angles[3]}');
+    }
+   }
+  }finally{calloc.free(cusps);calloc.free(angles);}
   final extra=calculateExtra(date,path,settings:settings);
   var count=0;
   final failures=<String>[];
   void check(String name,double actual,double expected){
    final residual=((actual-expected+180)%360-180).abs()*3600;
-   print('AUDIT-02H Solar Fire $name residual_arcsec=$residual');
+   print('AUDIT-02H Solar Fire $name actual=$actual expected=$expected residual_arcsec=$residual');
    if(residual>=5)failures.add('$name: $residual arcsec');
    count++;
   }
