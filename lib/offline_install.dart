@@ -64,7 +64,7 @@ Future<String> _installEphemerisFiles(Directory root,AssetBundle bundle,{bool re
  return '$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu, $repaired onarıldı (yedekli).';
 }
 
-Future<int> cleanInterruptedOfflineStages(Directory root) async {
+Future<int> cleanInterruptedOfflineStages(Directory root,{DateTime? now}) async {
  if(!await root.exists())return 0;
  var removed=0;
  final parents=<Directory>[root];
@@ -76,7 +76,7 @@ Future<int> cleanInterruptedOfflineStages(Directory root) async {
    final name=entry.path.split(Platform.pathSeparator).last;
    if(entry is Directory&&(name.startsWith('.offline-')||name.startsWith('.import-'))){
     // Only remove abandoned stages, not potentially active external operations.
-    final age=DateTime.now().difference((await entry.stat()).modified);
+    final age=(now??DateTime.now()).difference((await entry.stat()).modified);
     if(age.inHours>=24){await entry.delete(recursive:true);removed++;}
    }
   }
