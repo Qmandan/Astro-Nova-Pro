@@ -44,12 +44,12 @@ class _HomeState extends State<Home>{
  if(!mounted||installing)return;
  setState(()=>installing=true);
  try{
- final result=await installOfflineEphemeris();
- if(result.contains('J2000) başarılı.')){
+ final result=await installOfflineEphemerisResult();
+ if(result.nativeVerified){
  final p=await SharedPreferences.getInstance();
  await p.setBool('offlinePrepared',true);
  }
- if(mounted)setState(()=>message=result);
+ if(mounted)setState(()=>message=result.message);
  }catch(e){if(mounted)setState(()=>message='Efemeris kurulum hatası: $e');}
  finally{if(mounted)setState(()=>installing=false);}
  }
