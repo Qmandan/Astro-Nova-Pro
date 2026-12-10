@@ -3,7 +3,7 @@ import 'classical.dart';
 import 'ephemeris.dart';
 import 'pro_analysis.dart';
 
-List<AccidentalItem> essentialDignityItems(Planet p,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus}){
+List<AccidentalItem> essentialDignityItems(Planet p,{required bool day,bool usePtolemy=false,BoundProfile? boundProfile,TriplicityProfile profile=TriplicityProfile.dorotheus}){
  if(!classicalNames.contains(p.name))throw ArgumentError('Klasik gezegen gerekli');
  final s=signOf(p.longitude);
  final out=<AccidentalItem>[];
@@ -11,7 +11,7 @@ List<AccidentalItem> essentialDignityItems(Planet p,{required bool day,bool useP
  if(rulers[s]==p.name)add('domicile','Yöneticilik',5);
  if(exaltations[s]==p.name)add('exaltation','Yücelim',4);
  if(triplicityRuler(p.longitude,day:day,profile:profile)==p.name)add('triplicity','Üçlü yöneticilik',3);
- if(boundRuler(p.longitude,usePtolemy:usePtolemy)==p.name)add('bound','Term',2);
+ if(boundRuler(p.longitude,usePtolemy:usePtolemy,boundProfile:boundProfile)==p.name)add('bound','Term',2);
  if(faceRuler(p.longitude)==p.name)add('face','Dekan',1);
  if(out.isEmpty)add('peregrine','Peregrin',-5);
  if(rulers[(s+6)%12]==p.name)add('detriment','Zararda',-5);
@@ -26,16 +26,16 @@ class CombinedDignity {
  int get net=>essentialNet+accidental.net;
  bool get starsComplete=>accidental.starsComplete;
 }
-CombinedDignity combinedDignity(Planet p,ChartData chart,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
- return CombinedDignity(essentialDignityItems(p,day:day,usePtolemy:usePtolemy,profile:profile),summarizeAccidental(p,chart,stars:stars,cuspOrb:cuspOrb,starOrbs:starOrbs));
+CombinedDignity combinedDignity(Planet p,ChartData chart,{required bool day,bool usePtolemy=false,BoundProfile? boundProfile,TriplicityProfile profile=TriplicityProfile.dorotheus,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
+ return CombinedDignity(essentialDignityItems(p,day:day,usePtolemy:usePtolemy,boundProfile:boundProfile,profile:profile),summarizeAccidental(p,chart,stars:stars,cuspOrb:cuspOrb,starOrbs:starOrbs));
 }
 
 class MutualReceptionEvidence {
  final Reception outgoing,incoming;
  const MutualReceptionEvidence(this.outgoing,this.incoming);
 }
-List<MutualReceptionEvidence> mutualReceptionEvidence(Planet p,List<Planet> planets,{required bool day,bool usePtolemy=false,TriplicityProfile profile=TriplicityProfile.dorotheus,ReceptionAspectPolicy policy=ReceptionAspectPolicy.unrestricted}){
- final rows=qualifiedReceptions(planets,day:day,usePtolemy:usePtolemy,profile:profile,policy:policy);
+List<MutualReceptionEvidence> mutualReceptionEvidence(Planet p,List<Planet> planets,{required bool day,bool usePtolemy=false,BoundProfile? boundProfile,TriplicityProfile profile=TriplicityProfile.dorotheus,ReceptionAspectPolicy policy=ReceptionAspectPolicy.unrestricted}){
+ final rows=qualifiedReceptions(planets,day:day,usePtolemy:usePtolemy,boundProfile:boundProfile,profile:profile,policy:policy);
  return [for(final a in rows.where((r)=>r.guest==p.name))
  for(final b in rows.where((r)=>r.guest==a.host&&r.host==a.guest))
  MutualReceptionEvidence(a,b)];
