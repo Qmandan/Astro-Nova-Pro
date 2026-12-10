@@ -62,6 +62,14 @@ jobs:
         run: |
           "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_planet_reference.py "$ASTRO_EPHE_PATH" ci-reports/planet_reference.json
           echo "ASTRO_PLANET_REFERENCE=$GITHUB_WORKSPACE/ci-reports/planet_reference.json" >> "$GITHUB_ENV"
+      - name: Download and verify DE440 reference data
+        run: |
+          mkdir -p "$RUNNER_TEMP/jpl"
+          base="https://github.com/Qmandan/Astro-Nova-Pro/releases/download/ephemeris-de440-v1"
+          curl --fail --location --retry 3 "$base/linux_p1550p2650.440" -o "$RUNNER_TEMP/jpl/de440.eph" || curl --fail --location --retry 3 "$base/de440.eph" -o "$RUNNER_TEMP/jpl/de440.eph"
+          echo "29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062  $RUNNER_TEMP/jpl/de440.eph" | sha256sum -c -
+          echo "ASTRO_JPL_PATH=$RUNNER_TEMP/jpl" >> "$GITHUB_ENV"
+          echo "ASTRO_JPL_FILE=de440.eph" >> "$GITHUB_ENV"
       - name: Run Dart and native reference tests
         run: |
           set -o pipefail
