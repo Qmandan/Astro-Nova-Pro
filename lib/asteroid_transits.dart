@@ -32,5 +32,5 @@ List<TransitEvent> catalogTransits(DateTime start,DateTime end,String path,Chart
  if(entries.isEmpty||entries.length>12)throw ArgumentError('1–12 asteroid seçin');
  final keys=entries.map((e)=>e.key).toSet(); final engine=Ephemeris();
  final targets=[...natal.planets,...report.positions.where((p)=>p.entry.number!=null).map((p)=>Planet(p.entry.key,p.longitude,p.speed))];
- return scanAsteroids(start,end,(t){final r=calculateCatalog(t,path,entries);if(r.errors.isNotEmpty)throw StateError(r.errors.values.join('\n'));return [...natal.settings.calculate(engine,t,lat,lon,system).planets,...r.positions.map((p)=>Planet(p.entry.key,p.longitude,p.speed))];},targets,keys);
+ return scanAsteroids(start,end,(t){final r=calculateCatalog(t,path,entries,ayanamsa:natal.settings.ayanamsa);if(r.errors.isNotEmpty)throw StateError(r.errors.values.join('\n'));return [...natal.settings.calculate(engine,t,lat,lon,system).planets,...r.positions.map((p)=>Planet(p.entry.key,p.longitude,p.speed))];},targets,keys);
 }
