@@ -2,6 +2,13 @@ import 'dart:ffi' as f;
 import 'dart:io';
 import 'package:ffi/ffi.dart';
 enum EphemerisMode { swiss, moshier, jpl }
+const supportedHouseSystems = <String,String>{
+ 'P':'Placidus','K':'Koch','W':'Whole Sign','E':'Equal',
+ 'R':'Regiomontanus','C':'Campanus','O':'Porphyry',
+ 'B':'Alcabitius','T':'Polich-Page','M':'Morinus',
+ 'A':'Equal (ASC)','V':'Vehlow','X':'Meridian','H':'Horizontal',
+ 'U':'Krusinski','F':'Carter','N':'Equal (Aries)',
+};
 enum LunarNodeMode { trueNode, meanNode }
 int lunarNodeId(LunarNodeMode mode)=>mode==LunarNodeMode.trueNode?11:10;
 int engineFlag(EphemerisMode mode) => switch(mode) {EphemerisMode.swiss=>2, EphemerisMode.moshier=>4, EphemerisMode.jpl=>1};
@@ -100,7 +107,7 @@ class Ephemeris {
   }finally{calloc.free(geo);calloc.free(input);calloc.free(output);}
  }
  ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode}) {
-  if(!lat.isFinite || !lon.isFinite || lat.abs()>=90 || lon.abs()>180 || !['P','K','W','E'].contains(system)) throw ArgumentError('Konum veya ev sistemi geçersiz');
+  if(!lat.isFinite || !lon.isFinite || lat.abs()>=90 || lon.abs()>180 || !supportedHouseSystems.containsKey(system)) throw ArgumentError('Konum veya ev sistemi geçersiz');
   final jd=2440587.5+utc.millisecondsSinceEpoch/86400000.0;
   final calc=lib.lookupFunction<CalcN,CalcD>('swe_calc_ut');
   final house=lib.lookupFunction<HouseN,HouseD>('swe_houses');
