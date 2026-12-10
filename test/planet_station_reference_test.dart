@@ -39,4 +39,44 @@ void main(){
    }
   }
  },skip:env['ASTRO_NATIVE_TEST']!='1');
+
+ test('AUDIT-02F additional planetary station brackets',(){
+  final engine=Ephemeris();
+  final modes=[
+   EngineSettings(mode:EphemerisMode.swiss,path:env['ASTRO_EPHE_PATH']!),
+   const EngineSettings(mode:EphemerisMode.moshier),
+   EngineSettings(mode:EphemerisMode.jpl,path:env['ASTRO_JPL_PATH']!,jplFile:env['ASTRO_JPL_FILE']??'de440.eph'),
+  ];
+  final cases=[
+   (3,DateTime.utc(2023,7,21),DateTime.utc(2023,7,24),true),
+   (3,DateTime.utc(2023,9,2),DateTime.utc(2023,9,5),false),
+   (4,DateTime.utc(2024,12,5),DateTime.utc(2024,12,9),true),
+   (4,DateTime.utc(2025,2,22),DateTime.utc(2025,2,26),false),
+   (5,DateTime.utc(2024,10,8),DateTime.utc(2024,10,11),true),
+   (6,DateTime.utc(2024,6,28),DateTime.utc(2024,7,1),true),
+   (7,DateTime.utc(2024,8,31),DateTime.utc(2024,9,3),true),
+   (8,DateTime.utc(2024,7,1),DateTime.utc(2024,7,4),true),
+   (9,DateTime.utc(2024,5,1),DateTime.utc(2024,5,4),true),
+  ];
+  for(final (index,start,end,initialDirect) in cases){
+   final results=<DateTime>[];
+   for(final mode in modes){
+    Planet p(DateTime t)=>mode.calculate(engine,t,0,0,'W').planets[index];
+    var lo=start,hi=end;
+    expect(p(lo).speed>0,initialDirect);
+    expect(p(hi).speed>0,!initialDirect);
+    while(hi.difference(lo).inMilliseconds>1000){
+     final mid=lo.add(Duration(milliseconds:hi.difference(lo).inMilliseconds~/2));
+     if((p(mid).speed>0)==initialDirect){lo=mid;}else{hi=mid;}
+    }
+    results.add(hi);
+    print('AUDIT-02F ${p(hi).name} ${mode.mode.name} station=$hi');
+   }
+   for(var a=0;a<results.length;a++){
+    for(var b=a+1;b<results.length;b++){
+     expect(results[a].difference(results[b]).inSeconds.abs(),lessThan(600));
+    }
+   }
+  }
+ },skip:env['ASTRO_NATIVE_TEST']!='1');
 }
