@@ -28,8 +28,12 @@ void main(){
    }
    check(chart.asc,(r['asc'] as num).toDouble(),'$r ASC');
    check(chart.mc,(r['mc'] as num).toDouble(),'$r MC');
+   expect(chart.vertex,isNotNull);
+   final vertex=(r['vertex'] as num).toDouble();
+   check(chart.vertex!,vertex,'$r Vertex');
+   check(chart.antiVertex!,(vertex+180)%360,'$r Anti-Vertex');
   }
-  expect(checks,71400);
+  expect(checks,81600);
   stdout.writeln('AUDIT-02C charts=${rows.length} checks=$checks max_arcsec=${maxDelta*3600}');
  },skip:env['ASTRO_NATIVE_TEST']!='1');
 }
