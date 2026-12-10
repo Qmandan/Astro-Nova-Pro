@@ -25,6 +25,7 @@ List<AccidentalItem> accidental(Planet p,ChartData chart,{Map<String,int> weight
  for(final q in planets){
  if(q.name==p.name)continue;
  final d=separation(degree.toDouble(),norm(q.longitude).floorToDouble());
+ if(q.name=='Kuzey Ay Düğümü'){if(d==0)add('northNode','Kuzey Ay Düğümü partil kavuşum');if(d==180)add('southNode','Güney Ay Düğümü partil kavuşum');continue;}
  final benefic=['Venüs','Jüpiter'].contains(q.name);
  final malefic=['Mars','Satürn'].contains(q.name);
  final k=benefic?{0:'beneficConjunction',120:'beneficTrine',60:'beneficSextile'}[d.toInt()]:malefic?{0:'maleficConjunction',180:'maleficOpposition',90:'maleficSquare'}[d.toInt()]:null;
