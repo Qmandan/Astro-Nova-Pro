@@ -29,3 +29,14 @@ class CombinedDignity {
 CombinedDignity combinedDignity(Planet p,ChartData chart,{required bool day,bool usePtolemy=true,Map<String,double> stars=const {},double cuspOrb=0,Map<String,double> starOrbs=lillyStarOrbs}){
  return CombinedDignity(essentialDignityItems(p,day:day,usePtolemy:usePtolemy),summarizeAccidental(p,chart,stars:stars,cuspOrb:cuspOrb,starOrbs:starOrbs));
 }
+
+class MutualReceptionEvidence {
+ final Reception outgoing,incoming;
+ const MutualReceptionEvidence(this.outgoing,this.incoming);
+}
+List<MutualReceptionEvidence> mutualReceptionEvidence(Planet p,List<Planet> planets,{required bool day,bool usePtolemy=true,ReceptionAspectPolicy policy=ReceptionAspectPolicy.unrestricted}){
+ final rows=qualifiedReceptions(planets,day:day,usePtolemy:usePtolemy,policy:policy);
+ return [for(final a in rows.where((r)=>r.guest==p.name))
+ for(final b in rows.where((r)=>r.guest==a.host&&r.host==a.guest))
+ MutualReceptionEvidence(a,b)];
+}
