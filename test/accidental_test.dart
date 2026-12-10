@@ -16,7 +16,7 @@ void main(){test('solar boundaries',(){expect(solarCondition(17/60),'cazimi');ex
 test('Partile benefic and malefic contacts',(){
  final p=Planet('Merkür',10.2,1);
  final rows=accidentalContacts(p,[p,Planet('Venüs',70.9,1),Planet('Jüpiter',130.1,0.1),Planet('Satürn',100.5,0.03),Planet('Mars',190.9,0.5)]);
- expect(rows.map((r)=>r.score),[3,4,-4,-4]);
+ expect(rows.map((r)=>r.score),[3,4,-3,-4]);
  expect(accidentalContacts(p,[Planet('Venüs',71.0,1)]),isEmpty);
 });
 test('True node and opposite south node',(){
@@ -28,6 +28,7 @@ test('Same sign bodily besiegement',(){
  final p=Planet('Ay',15,13);
  final rows=accidentalContacts(p,[Planet('Mars',10,0.5),Planet('Satürn',20,0.03)]);
  expect(rows.single.key,'besieged');
+ expect(rows.single.score,-5);
 });
 
 test('Optional cusp rule across all houses including Aries wrap',(){
@@ -44,7 +45,7 @@ test('Fixed star orb and zodiac wrap',(){
  final p=Planet('Ay',359.5,13);
  expect(accidentalStars(p,{'regulus':0.5}).single.score,6);
  expect(accidentalStars(p,{'spica':0.501}),isEmpty);
- expect(accidentalStars(p,{'algol':359.5}).single.score,-4);
+ expect(accidentalStars(p,{'algol':359.5}).single.score,-5);
  expect(accidentalStars(p,{}),isEmpty);
 });
 }
