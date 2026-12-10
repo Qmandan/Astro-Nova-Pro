@@ -5,7 +5,8 @@ const classicalNames=['Güneş','Ay','Merkür','Venüs','Mars','Jüpiter','Satü
 // Traditional Egyptian bounds, expressed as cumulative endpoints.
 const egyptian=['5:6 3:12 2:20 4:25 6:30','3:8 2:14 5:22 6:27 4:30','2:6 5:12 3:17 4:24 6:30','4:7 3:13 2:19 5:26 6:30','5:6 3:11 6:18 2:24 4:30','2:7 3:17 5:21 4:28 6:30','6:6 2:14 5:21 3:28 4:30','4:7 3:11 2:19 5:24 6:30','5:12 3:17 2:21 6:26 4:30','2:7 5:14 3:22 6:26 4:30','2:7 3:13 5:20 4:25 6:30','3:12 5:16 2:19 4:28 6:30'];
 const ptolemy=['5:6 3:14 2:21 4:26 6:30','3:8 2:15 5:22 6:24 4:30','2:7 5:13 3:20 4:26 6:30','4:6 5:13 2:20 3:27 6:30','5:6 2:13 6:19 3:25 4:30','2:7 3:13 5:18 6:24 4:30','6:6 3:11 2:16 5:24 4:30','4:6 3:13 5:21 2:27 6:30','5:8 3:14 2:19 6:25 4:30','3:6 2:12 5:19 6:25 4:30','6:6 2:12 3:20 5:25 4:30','3:8 5:14 2:20 4:25 6:30'];
-String boundRuler(double longitude,{bool usePtolemy=false}){final l=norm(longitude);for(final item in (usePtolemy?ptolemy:egyptian)[l~/30].split(' ')){final p=item.split(':');if(l%30<int.parse(p[1]))return classicalNames[int.parse(p[0])];}throw StateError('Sınır bulunamadı');}
+enum BoundProfile { egyptian, legacyPtolemy }
+String boundRuler(double longitude,{bool usePtolemy=false,BoundProfile? boundProfile}){final l=norm(longitude);final profile=boundProfile??(usePtolemy?BoundProfile.legacyPtolemy:BoundProfile.egyptian);for(final item in (profile==BoundProfile.legacyPtolemy?ptolemy:egyptian)[l~/30].split(' ')){final p=item.split(':');if(l%30<int.parse(p[1]))return classicalNames[int.parse(p[0])];}throw StateError('Sınır bulunamadı');}
 String faceRuler(double longitude)=>classicalNames[[4,0,3,2,1,6,5][norm(longitude)~/10%7]];
 List<String> triplicity(double longitude)=>[[0,5,6],[3,1,4],[6,2,5],[3,4,1]][signOf(longitude)%4].map((i)=>classicalNames[i]).toList();
 enum TriplicityProfile { dorotheus, lilly }
