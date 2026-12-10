@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 
 String? ephemerisRelativePath(String name) {
  final lower=name.toLowerCase();
+ if(lower=='linux_p1550p2650.440')return 'de440.eph';
  if(RegExp(r'^de[0-9]+\.eph$').hasMatch(lower)) return lower;
  if(lower=='sefstars.txt'||lower=='seasnam.txt'||lower=='seorbel.txt'||lower=='seleapsec.txt') return lower;
  final asteroid=RegExp(r'^s(e|[0-9])([0-9]+)s?\.se1$').firstMatch(lower);
@@ -18,7 +19,7 @@ String? ephemerisRelativePath(String name) {
  return null;
 }
 Future<void> validateImportedEphemeris(File file,String relative,Map<String,String> trustedHashes) async {
- final expected=trustedHashes[relative];
+ final expected=trustedHashes[relative]??(relative=='de440.eph'?'29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062':null);
  if(expected==null)throw StateError('Dosya için doğrulanmış paket referansı yok: $relative');
  final actual=(await sha256.bind(file.openRead()).first).toString();
  if(actual!=expected)throw StateError('Efemeris dosyası paket referansıyla uyuşmuyor: $relative');
@@ -53,7 +54,13 @@ class EphemerisStore {
      final temp=await source.copy('${staging.path}/payload');
      if(await temp.length()!=item.size)throw StateError('Aktarılan dosya boyutu uyuşmuyor');
      await validateImportedEphemeris(temp,relative,hashes);
-     await temp.rename(target.path);
+     if(await target.exists()){
+      final previous=(await sha256.bind(target.openRead()).first).toString();
+      final incoming=(await sha256.bind(temp.openRead()).first).toString();
+      if(previous!=incoming)throw StateError('Farklı mevcut dosya korunuyor: $relative');
+     }else{
+      await temp.rename(target.path);
+     }
     } finally {await staging.delete(recursive:true);}
     messages.add('$relative: aktarıldı');
    } catch(e){messages.add('${item.name}: $e');}
