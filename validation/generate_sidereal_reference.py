@@ -16,6 +16,6 @@ for year in (1900, 2000, 2025, 2050):
                 assert returned & 7 == swe.FLG_SWIEPH
                 planets.append([values[0],values[1],values[3]])
             houses, angles = swe.houses_ex(jd,38.46,27.1,system.encode(),swe.FLG_SIDEREAL)
-            rows.append(dict(year=year,mode=mode,system=system,planets=planets,houses=houses,asc=angles[0],mc=angles[1]))
+            rows.append(dict(year=year,mode=mode,system=system,planets=planets,houses=houses,asc=angles[0],mc=angles[1],vertex=angles[3]))
 with open(sys.argv[2],"w") as f:
     json.dump(rows,f)
