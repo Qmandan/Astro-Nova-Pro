@@ -44,8 +44,11 @@ Future<String> installEphemerisFiles(Directory root,AssetBundle bundle,{bool rep
   final bytes=data.buffer.asUint8List(data.offsetInBytes,data.lengthInBytes);
   if(bytes.length!=row['size']||sha256.convert(bytes).toString()!=hash)throw StateError('$path: veri doğrulanamadı');
   await file.parent.create(recursive:true);
-  final temp=File('${file.path}.offline.part');
+  final staging=await file.parent.createTemp('.offline-');
+  final temp=File('${staging.path}/payload');
+  try{
   await temp.writeAsBytes(bytes,flush:true);
+  if((await sha256.bind(temp.openRead()).first).toString()!=hash)throw StateError('Geçici dosya doğrulanamadı: $path');
   if(await file.exists()){
    if(!repair||previousHash==null||(await sha256.bind(file.openRead()).first).toString()!=previousHash){await temp.delete();conflicts++;continue;}
    final backup=File('${file.path}.backup.$previousHash');
@@ -53,6 +56,7 @@ Future<String> installEphemerisFiles(Directory root,AssetBundle bundle,{bool rep
    if((await sha256.bind(backup.openRead()).first).toString()!=previousHash){await temp.delete();throw StateError('Yedek doğrulanamadı: $path');}
    await temp.rename(file.path);repaired++;
   }else{await temp.rename(file.path);installed++;}
+  }finally{await staging.delete(recursive:true);}
  }
  return '$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu, $repaired onarıldı (yedekli).';
 }
