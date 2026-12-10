@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'ephemeris_store.dart';
+import 'ephemeris.dart';
+import 'ephemeris_probe.dart';
 
 Future<String> installOfflineEphemeris() async {
  final root=await EphemerisStore.directory();
@@ -25,5 +27,11 @@ Future<String> installOfflineEphemeris() async {
   if(await file.exists()){await temp.delete();conflicts++;continue;}
   await temp.rename(file.path);installed++;
  }
- return '$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu.';
+ final summary='$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu.';
+ try {
+  probeEphemeris(Ephemeris(),EngineSettings(mode:EphemerisMode.swiss,path:root.path),DateTime.utc(2000,1,1,12));
+  return '$summary Swiss hesaplama kontrolü (J2000) başarılı.';
+ } catch(e) {
+  return '$summary Swiss hesaplama kontrolü başarısız: $e';
+ }
 }
