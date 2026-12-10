@@ -1,8 +1,14 @@
 name: Astro Nova Pro - Android CI
 on:
   workflow_dispatch:
+    inputs:
+      build_apk:
+        description: Build Android APK after tests
+        type: boolean
+        default: true
   push:
     branches: [main, master]
+    tags: ['v*']
 permissions:
   contents: read
 jobs:
@@ -19,14 +25,23 @@ jobs:
         with:
           flutter-version: '3.29.3'
           channel: stable
+          cache: true
       - name: Prepare Android project
         run: bash scripts/prepare_ci_android.sh
       - name: Resolve dependencies
         run: flutter pub get
+      - uses: actions/cache@v4
+        id: sweph-cache
+        with:
+          path: ${{ runner.temp }}/sweph-build
+          key: sweph-linux-${{ runner.os }}-${{ runner.arch }}-v1-${{ hashFiles('vendor/sweph/native/**') }}
       - name: Build Linux native Swiss Ephemeris for tests
+        if: steps.sweph-cache.outputs.cache-hit != 'true'
         run: |
           cmake -S vendor/sweph/native -B "$RUNNER_TEMP/sweph-build" -DCMAKE_BUILD_TYPE=Release
           cmake --build "$RUNNER_TEMP/sweph-build" --parallel 2
+      - name: Configure native test environment
+        run: |
           echo "LD_LIBRARY_PATH=$RUNNER_TEMP/sweph-build" >> "$GITHUB_ENV"
           echo "ASTRO_NATIVE_TEST=1" >> "$GITHUB_ENV"
           echo "ASTRO_EPHE_PATH=$GITHUB_WORKSPACE/assets/ephemeris" >> "$GITHUB_ENV"
@@ -48,10 +63,12 @@ jobs:
           set -o pipefail
           flutter test --concurrency=1 --reporter expanded 2>&1 | tee ci-reports/tests.txt
       - name: Build debug APK
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_apk)
         run: |
           set -o pipefail
           flutter build apk --debug 2>&1 | tee ci-reports/build.txt
       - name: Verify native libraries in APK
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_apk)
         run: |
           python3 - <<'PY'
           import zipfile
@@ -60,8 +77,9 @@ jobs:
                   assert f'lib/{abi}/libsweph.so' in z.namelist(), f'Missing native library: {abi}'
           PY
       - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_apk)
         with:
-          name: Astro-Nova-Pro-R6-APK
+          name: Astro-Nova-Pro-APK
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
