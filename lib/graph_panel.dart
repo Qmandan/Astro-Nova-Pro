@@ -16,7 +16,7 @@ class _GraphPanelState extends State<GraphPanel>{
  @override void dispose(){start.dispose();end.dispose();super.dispose();}
  Future<void> run()async{setState((){busy=true;message='';samples=[];spans=[];hits=[];});try{
  final a=DateTime.parse(start.text),b=DateTime.parse(end.text),selected=Set<String>.of(names);final natal=widget.natal,lat=widget.lat,lon=widget.lon,system=widget.system,orbs=Map<int,double>.of(widget.orbs);
- final result=await Isolate.run((){final ep=Ephemeris();ChartData at(DateTime t)=>natal.settings.calculate(ep,t,lat,lon,system);final points=GraphEphemeris(at).scan(a,b,selected);final events=DynamicReport(at).scan(a,b,natal,orbs,selected);return (points,timeSpans(events,a,b),events.where((e)=>e.label.endsWith(': kesin açı')).toList());});
+ final result=await _runGraphWorker(a,b,natal,lat,lon,system,orbs,selected);
  if(mounted)setState((){samples=result.$1;spans=result.$2;hits=result.$3;plotted=selected.toList();message='${samples.length} örnek • ${spans.length} gözlenen orb aralığı • UTC';});
  }catch(e){if(mounted)setState(()=>message=e.toString());}finally{if(mounted)setState(()=>busy=false);}}
  @override Widget build(BuildContext context)=>ExpansionTile(title:const Text('Grafik efemeris / Time Maps'),children:[
@@ -38,3 +38,5 @@ class GraphPainter extends CustomPainter{
  }
  @override bool shouldRepaint(covariant GraphPainter old)=>true;
 }
+
+Future<(List<GraphSample>,List<TimeSpan>,List<DynamicEvent>)> _runGraphWorker(DateTime a,DateTime b,ChartData natal,double lat,double lon,String system,Map<int,double> orbs,Set<String> selected) => Isolate.run((){final ep=Ephemeris();ChartData at(DateTime t)=>natal.settings.calculate(ep,t,lat,lon,system);final points=GraphEphemeris(at).scan(a,b,selected);final events=DynamicReport(at).scan(a,b,natal,orbs,selected);return (points,timeSpans(events,a,b),events.where((e)=>e.label.endsWith(': kesin açı')).toList());});
