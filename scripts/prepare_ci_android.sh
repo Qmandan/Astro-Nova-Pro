@@ -13,6 +13,11 @@ p.write_text(s.replace('android:label="astro_nova_pro"','android:label="Astro No
 # Align the old vendored plugin with the generated Flutter Android toolchain.
 p=Path('vendor/sweph/android/build.gradle'); s=p.read_text(); import re
 s=re.sub(r'buildscript\s*\{.*?\n\}', '', s, count=1, flags=re.S)
-s=s.replace('compileSdkVersion 31','compileSdkVersion 35').replace('ndkVersion "21.1.6352462"','ndkVersion "27.0.12077973"').replace('minSdkVersion 16','minSdkVersion 21')
+s=s.replace('compileSdkVersion 31','compileSdkVersion 35').replace('ndkVersion "21.1.6352462"','ndkVersion "27.0.12077973"').replace('minSdkVersion 16','minSdkVersion 24')
+p.write_text(s)
+# API 24 provides the 32-bit large-file stdio functions required by Swiss Ephemeris.
+p=next(Path('android/app').glob('build.gradle*')); s=p.read_text()
+s,n=re.subn(r'minSdk(?:Version)?\s*(?:=\s*)?(?:flutter\.minSdkVersion|\d+)', 'minSdk = 24' if p.suffix=='.kts' else 'minSdkVersion 24', s, count=1)
+assert n==1, 'Could not set Android minimum SDK'
 p.write_text(s)
 PY
