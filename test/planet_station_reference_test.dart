@@ -17,7 +17,7 @@ void main(){
    DateTime station(DateTime lo,DateTime hi,bool initialDirect){
     expect(mercury(lo).speed>0,initialDirect);
     expect(mercury(hi).speed>0,!initialDirect);
-    while(hi.difference(lo).inSeconds>1){
+    while(hi.difference(lo).inMilliseconds>1000){
      final mid=lo.add(Duration(milliseconds:hi.difference(lo).inMilliseconds~/2));
      if((mercury(mid).speed>0)==initialDirect){lo=mid;}else{hi=mid;}
     }
@@ -34,7 +34,7 @@ void main(){
   for(var a=0;a<results.length;a++){
    for(var b=a+1;b<results.length;b++){
     for(var i=0;i<2;i++){
-     expect(results[a][i].difference(results[b][i]).inSeconds.abs(),lessThan(600));
+     expect(results[a][i].difference(results[b][i]).inMilliseconds.abs(),lessThan(60000));
     }
    }
   }
@@ -57,6 +57,11 @@ void main(){
    (7,DateTime.utc(2024,8,31),DateTime.utc(2024,9,3),true),
    (8,DateTime.utc(2024,7,1),DateTime.utc(2024,7,4),true),
    (9,DateTime.utc(2024,5,1),DateTime.utc(2024,5,4),true),
+   (5,DateTime.utc(2025,2,3),DateTime.utc(2025,2,6),false),
+   (6,DateTime.utc(2024,11,14),DateTime.utc(2024,11,17),false),
+   (7,DateTime.utc(2025,1,29),DateTime.utc(2025,2,2),false),
+   (8,DateTime.utc(2024,12,6),DateTime.utc(2024,12,9),false),
+   (9,DateTime.utc(2024,10,10),DateTime.utc(2024,10,14),false),
   ];
   for(final (index,start,end,initialDirect) in cases){
    final results=<DateTime>[];
@@ -74,7 +79,7 @@ void main(){
    }
    for(var a=0;a<results.length;a++){
     for(var b=a+1;b<results.length;b++){
-     expect(results[a].difference(results[b]).inSeconds.abs(),lessThan(600));
+     expect(results[a].difference(results[b]).inMilliseconds.abs(),lessThan(60000));
     }
    }
   }
