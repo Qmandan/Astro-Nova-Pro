@@ -29,4 +29,22 @@ test('Same sign bodily besiegement',(){
  final rows=accidentalContacts(p,[Planet('Mars',10,0.5),Planet('Satürn',20,0.03)]);
  expect(rows.single.key,'besieged');
 });
+
+test('Optional cusp rule across all houses including Aries wrap',(){
+ final cusps=List.generate(12,(i)=>i*30.0);
+ for(var i=0;i<12;i++){
+ final c=cusps[i];
+ expect(accidentalHouse(c-5,cusps,cuspOrb:5),i+1);
+ expect(accidentalHouse(c-5.001,cusps,cuspOrb:5),(i+11)%12+1);
+ expect(accidentalHouse(c-1,cusps),(i+11)%12+1);
+ expect(accidentalHouse(c,cusps,cuspOrb:5),i+1);
+ }
+});
+test('Fixed star orb and zodiac wrap',(){
+ final p=Planet('Ay',359.5,13);
+ expect(accidentalStars(p,{'regulus':0.5}).single.score,6);
+ expect(accidentalStars(p,{'spica':0.501}),isEmpty);
+ expect(accidentalStars(p,{'algol':359.5}).single.score,-4);
+ expect(accidentalStars(p,{}),isEmpty);
+});
 }
