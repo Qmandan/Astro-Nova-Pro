@@ -6,17 +6,20 @@ import 'ephemeris_store.dart';
 import 'ephemeris.dart';
 import 'ephemeris_probe.dart';
 
-Future<String> installOfflineEphemeris() async {
+Future<String> installOfflineEphemeris({bool repair=false}) async {
  final root=await EphemerisStore.directory();
  final rows=jsonDecode(await rootBundle.loadString('assets/ephemeris/manifest.json')) as List;
- var installed=0, existing=0, conflicts=0;
+ var installed=0, existing=0, conflicts=0, repaired=0;
  for(final row in rows){
   final path=row['path'] as String;
   if(!RegExp(r'^(ast[0-9]+/)?[a-zA-Z0-9_.]+$').hasMatch(path)||path.contains('..'))throw FormatException('Geçersiz dosya yolu');
   final file=File('${root.path}/$path');
   final hash=row['sha256'] as String;
+  String? previousHash;
   if(await file.exists()){
-   if((await sha256.bind(file.openRead()).first).toString()==hash){existing++;}else{conflicts++;}continue;
+   previousHash=(await sha256.bind(file.openRead()).first).toString();
+   if(previousHash==hash){existing++;continue;}
+   if(!repair){conflicts++;continue;}
   }
   final data=await rootBundle.load('assets/ephemeris/$path');
   final bytes=data.buffer.asUint8List(data.offsetInBytes,data.lengthInBytes);
@@ -24,10 +27,15 @@ Future<String> installOfflineEphemeris() async {
   await file.parent.create(recursive:true);
   final temp=File('${file.path}.offline.part');
   await temp.writeAsBytes(bytes,flush:true);
-  if(await file.exists()){await temp.delete();conflicts++;continue;}
-  await temp.rename(file.path);installed++;
+  if(await file.exists()){
+   if(!repair||previousHash==null||(await sha256.bind(file.openRead()).first).toString()!=previousHash){await temp.delete();conflicts++;continue;}
+   final backup=File('${file.path}.backup.$previousHash');
+   if(!await backup.exists())await file.copy(backup.path);
+   if((await sha256.bind(backup.openRead()).first).toString()!=previousHash){await temp.delete();throw StateError('Yedek doğrulanamadı: $path');}
+   await temp.rename(file.path);repaired++;
+  }else{await temp.rename(file.path);installed++;}
  }
- final summary='$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu.';
+ final summary='$installed kuruldu, $existing doğrulandı, $conflicts farklı mevcut dosya korundu, $repaired onarıldı (yedekli).';
  try {
   probeEphemeris(Ephemeris(),EngineSettings(mode:EphemerisMode.swiss,path:root.path),DateTime.utc(2000,1,1,12));
   return '$summary Swiss hesaplama kontrolü (J2000) başarılı.';
