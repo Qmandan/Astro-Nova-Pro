@@ -36,6 +36,15 @@ class CustomLotsPanel extends StatefulWidget {
 class _CustomLotsPanelState extends State<CustomLotsPanel>{
  final _items=<Map<String,dynamic>>[];
  bool _ready=false;
+ String _query=''; bool _onlyFavorites=false;
+ final _favorites=<String>{};
+ static const _builtins=<String,LotFormula>{'Şans Noktası':LotFormula('ASC','Ay','Güneş'),'Ruh Noktası':LotFormula('ASC','Güneş','Ay')};
+ bool _matches(String name)=>name.toLowerCase().contains(_query.toLowerCase());
+ Future<void> _favorite(String name) async{
+  final next=Set<String>.of(_favorites); if(!next.add(name))next.remove(name);
+  try{final p=await SharedPreferences.getInstance();if(!await p.setStringList('lot_favorites_v1',next.toList()))throw StateError('Kayıt başarısız');if(mounted)setState(()=>_favorites..clear()..addAll(next));}catch(e){if(mounted)setState(()=>_error=e.toString());}
+ }
+ Widget _star(String name)=>IconButton(tooltip:'Favori',onPressed:_ready?()=>_favorite(name):null,icon:Icon(_favorites.contains(name)?Icons.star:Icons.star_border));
  String _error='';
  static const _key='custom_lots_v1';
  @override void initState(){super.initState();_load();}
@@ -44,7 +53,7 @@ class _CustomLotsPanelState extends State<CustomLotsPanel>{
    final prefs=await SharedPreferences.getInstance();
    final raw=prefs.getString(_key);
    final loaded=raw==null?<Map<String,dynamic>>[]:(jsonDecode(raw) as List).map((x)=>Map<String,dynamic>.from(x as Map)).toList();
-   if(mounted)setState((){_items.addAll(loaded);_ready=true;});
+   if(mounted)setState((){_items.addAll(loaded);_favorites.addAll(prefs.getStringList('lot_favorites_v1')??[]);_ready=true;});
   }catch(e){if(mounted)setState(()=>_error='Formüller okunamadı: $e');}
  }
  Future<void> _save(List<Map<String,dynamic>> next) async{
@@ -58,7 +67,7 @@ class _CustomLotsPanelState extends State<CustomLotsPanel>{
  }
  Future<void> _edit([int? index]) async{
   final old=index==null?null:_items[index];
-  final keys=lotComponents(widget.chart).keys.toList();
+  final keys=<String>{...lotComponents(widget.chart).keys,if(old!=null)...[old['a'] as String,old['b'] as String,old['c'] as String]}.toList();
   if(keys.isEmpty)return;
   String name=old?['name'] as String? ?? '';
   String pick(String key,String fallback){
@@ -75,7 +84,7 @@ class _CustomLotsPanelState extends State<CustomLotsPanel>{
     SwitchListTile(title:const Text('Gece formülünü tersine çevir'),value:reverse,onChanged:(v)=>change(()=>reverse=v)),
     Text('Gündüz: $a + $b − $c'),
     Text('Gece: $a + ${reverse?c:b} − ${reverse?b:c}'),
-   ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('İptal')),FilledButton(onPressed:name.trim().isEmpty?null:()=>Navigator.pop(ctx,{'name':name.trim(),'a':a,'b':b,'c':c,'reverse':reverse}),child:const Text('Kaydet'))]);
+   ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('İptal')),FilledButton(onPressed:name.trim().isEmpty||_builtins.containsKey(name.trim())||_items.asMap().entries.any((e)=>e.key!=index&&e.value['name']==name.trim())?null:()=>Navigator.pop(ctx,{'name':name.trim(),'a':a,'b':b,'c':c,'reverse':reverse}),child:const Text('Kaydet'))]);
   }));
   if(item==null||!mounted)return;
   final next=List<Map<String,dynamic>>.of(_items);
@@ -90,6 +99,7 @@ class _CustomLotsPanelState extends State<CustomLotsPanel>{
    output='${degree(value)} • Ev ${houseOf(value,widget.chart.houses)}';
   }catch(e){output='Hesaplanamadı: $e';}
   return ListTile(title:Text(item['name'] as String),subtitle:Text("$output\n${item['a']} + ${item['b']} − ${item['c']}"),trailing:Row(mainAxisSize:MainAxisSize.min,children:[
+   _star(item['name'] as String),
    IconButton(tooltip:'Düzenle',onPressed:_ready?()=>_edit(i):null,icon:const Icon(Icons.edit)),
    IconButton(tooltip:'Sil',onPressed:_ready?() async{
     final yes=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Formül silinsin mi?'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('İptal')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Sil'))]));
@@ -97,9 +107,19 @@ class _CustomLotsPanelState extends State<CustomLotsPanel>{
    }:null,icon:const Icon(Icons.delete_outline)),
   ]));
  }
+ Widget _builtin(String name,LotFormula formula){
+  String output;
+  try{final v=formula.calculate(widget.chart,day:widget.day);output='${degree(v)} • Ev ${houseOf(v,widget.chart.houses)}';}catch(e){output='Hesaplanamadı: $e';}
+  return ListTile(title:Text(name),subtitle:Text(output),trailing:_star(name));
+ }
  @override Widget build(BuildContext context)=>ExpansionTile(title:const Text('Özel Arap noktaları'),children:[
   if(_error.isNotEmpty)Text(_error),
   FilledButton(onPressed:_ready?()=>_edit():null,child:const Text('Yeni formül oluştur')),
-  for(var i=0;i<_items.length;i++)_tile(i),
+  TextField(decoration:const InputDecoration(labelText:'Arap noktası ara'),onChanged:(v)=>setState(()=>_query=v)),
+  SwitchListTile(title:const Text('Yalnızca favoriler'),value:_onlyFavorites,onChanged:(v)=>setState(()=>_onlyFavorites=v)),
+  const ListTile(title:Text('Hazır noktalar')),
+  for(final e in _builtins.entries)if(_matches(e.key)&&(!_onlyFavorites||_favorites.contains(e.key)))_builtin(e.key,e.value),
+  const ListTile(title:Text('Özel noktalar')),
+  for(var i=0;i<_items.length;i++)if(_matches(_items[i]['name'] as String)&&(!_onlyFavorites||_favorites.contains(_items[i]['name'])))_tile(i),
  ]);
 }
