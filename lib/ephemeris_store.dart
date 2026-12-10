@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:convert';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:file_picker/file_picker.dart';
 
@@ -13,6 +16,12 @@ String? ephemerisRelativePath(String name) {
  }
  if(RegExp(r'^se(pl|mo|as)_m?[0-9]+\.se1$').hasMatch(lower)) return lower;
  return null;
+}
+Future<void> validateImportedEphemeris(File file,String relative,Map<String,String> trustedHashes) async {
+ final expected=trustedHashes[relative];
+ if(expected==null)throw StateError('Dosya için doğrulanmış paket referansı yok: $relative');
+ final actual=(await sha256.bind(file.openRead()).first).toString();
+ if(actual!=expected)throw StateError('Efemeris dosyası paket referansıyla uyuşmuyor: $relative');
 }
 class EphemerisStore {
  static Future<Directory> directory() async {
@@ -34,6 +43,8 @@ class EphemerisStore {
    if(relative==null||item.path==null||item.size==0){messages.add('${item.name}: reddedildi');continue;}
    final target=File('${dir.path}/$relative');
    try {
+    final rows=jsonDecode(await rootBundle.loadString('assets/ephemeris/manifest.json')) as List;
+    final hashes=<String,String>{for(final row in rows) row['path'] as String:row['sha256'] as String};
     await target.parent.create(recursive:true);
     final source=File(item.path!);
     if(await source.length()!=item.size)throw StateError('Kaynak dosya boyutu uyuşmuyor');
@@ -41,6 +52,7 @@ class EphemerisStore {
     try {
      final temp=await source.copy('${staging.path}/payload');
      if(await temp.length()!=item.size)throw StateError('Aktarılan dosya boyutu uyuşmuyor');
+     await validateImportedEphemeris(temp,relative,hashes);
      await temp.rename(target.path);
     } finally {await staging.delete(recursive:true);}
     messages.add('$relative: aktarıldı');
