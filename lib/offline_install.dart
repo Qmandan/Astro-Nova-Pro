@@ -6,14 +6,23 @@ import 'ephemeris_store.dart';
 import 'ephemeris.dart';
 import 'ephemeris_probe.dart';
 
-Future<String> installOfflineEphemeris({bool repair=false}) async {
+class OfflineInstallResult {
+ final String message;
+ final bool nativeVerified;
+ const OfflineInstallResult(this.message,this.nativeVerified);
+}
+
+Future<String> installOfflineEphemeris({bool repair=false}) async =>
+ (await installOfflineEphemerisResult(repair:repair)).message;
+
+Future<OfflineInstallResult> installOfflineEphemerisResult({bool repair=false}) async {
  final root=await EphemerisStore.directory();
  final summary=await installEphemerisFiles(root,rootBundle,repair:repair);
  try {
   probeEphemeris(Ephemeris(),EngineSettings(mode:EphemerisMode.swiss,path:root.path),DateTime.utc(2000,1,1,12));
-  return '$summary Swiss hesaplama kontrolü (J2000) başarılı.';
+  return OfflineInstallResult('$summary Swiss hesaplama kontrolü (J2000) başarılı.',true);
  } catch(e) {
-  return '$summary Swiss hesaplama kontrolü başarısız: $e';
+  return OfflineInstallResult('$summary Swiss hesaplama kontrolü başarısız: $e',false);
  }
 }
 
