@@ -50,7 +50,9 @@ class ChartData {
  Planet get southNode=>southLunarNode(planets.firstWhere((p)=>p.name=='Kuzey Ay Düğümü'));
  final List<Planet> planets; final List<double> houses; final double asc,mc;
  final EngineSettings settings;
- ChartData(this.planets,this.houses,this.asc,this.mc,{this.settings=const EngineSettings()});
+ final double? vertex;
+ double? get antiVertex=>vertex==null?null:(vertex!+180)%360;
+ ChartData(this.planets,this.houses,this.asc,this.mc,{this.settings=const EngineSettings(),this.vertex});
 }
 typedef CalcN = f.Int32 Function(f.Double,f.Int32,f.Int32,f.Pointer<f.Double>,f.Pointer<f.Char>);
 typedef CalcD = int Function(double,int,int,f.Pointer<f.Double>,f.Pointer<f.Char>);
@@ -144,7 +146,7 @@ class Ephemeris {
    final houseResult=ayanamsa==null?house(jd,lat,lon,system.codeUnitAt(0),cusps,angles):lib.lookupFunction<f.Int32 Function(f.Double,f.Int32,f.Double,f.Double,f.Int32,f.Pointer<f.Double>,f.Pointer<f.Double>),int Function(double,int,double,double,int,f.Pointer<f.Double>,f.Pointer<f.Double>)>('swe_houses_ex')(jd,zodiacFlag,lat,lon,system.codeUnitAt(0),cusps,angles);
    if(houseResult<0) {throw StateError('Seçilen ev sistemi bu konumda hesaplanamadı.');}
    if(!List.generate(12,(i)=>cusps[i+1]).every((x)=>x.isFinite)||!angles[0].isFinite||!angles[1].isFinite)throw StateError('Geçersiz ev koordinatı');
-   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa));
+   return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],vertex:angles[3].isFinite?angles[3]:null,settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa));
   } finally {calloc.free(xx);calloc.free(err);calloc.free(cusps);calloc.free(angles);}
  }
 }
