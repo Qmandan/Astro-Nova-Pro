@@ -1,11 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
 import 'custom_bounds.dart';
+import 'package:path_provider/path_provider.dart';
 
 /// Caller supplies a file in the application's private data directory.
 class CustomBoundsStore {
  final File file;
  CustomBoundsStore(this.file);
+ Future<void> _pending=Future<void>.value();
+ static Future<CustomBoundsStore> openPrivate() async {
+  final dir=await getApplicationSupportDirectory();
+  return CustomBoundsStore(File('${dir.path}/custom_bounds.json'));
+ }
 
  Future<List<CustomBounds>> load() async {
   if(!await file.exists())return const [];
@@ -28,11 +34,16 @@ class CustomBoundsStore {
   }
  }
 
- /// Writes a complete snapshot. Callers must serialize concurrent saves.
+ /// Serializes saves on this instance in invocation order.
  Future<void> save(Iterable<CustomBounds> tables) async {
   final snapshot=tables.toList();
   _validate(snapshot);
   final data=jsonEncode({'version':1,'tables':snapshot.map((t)=>t.toJson()).toList()});
+  final operation=_pending.then((_)=>_write(data));
+  _pending=operation.then<void>((_){},onError:(Object error,StackTrace stack){});
+  await operation;
+ }
+ Future<void> _write(String data) async {
   await file.parent.create(recursive:true);
   final staging=await file.parent.createTemp('.bounds-');
   try{
