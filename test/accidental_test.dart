@@ -59,4 +59,16 @@ test('Lilly chapter XXVIII daily motion example',(){
  expect(accidental(planets[i],chart).where((r)=>r.key=='fast'||r.key=='slow').single.key,expected[i],reason:names[i]);
  }
 });
+
+test('Solar phase dignity by planet and zodiac wrap',(){
+ final sun=Planet('Güneş',5,1);
+ for(final name in ['Merkür','Venüs','Mars','Jüpiter','Satürn','Ay']){
+ final inner=['Merkür','Venüs','Ay'].contains(name);
+ expect(solarPhaseDignity(Planet(name,355,1),sun).single.score,inner?-2:2);
+ expect(solarPhaseDignity(Planet(name,15,1),sun).single.score,inner?2:-2);
+ expect(solarPhaseDignity(Planet(name,5,1),sun),isEmpty);
+ expect(solarPhaseDignity(Planet(name,185,1),sun),isEmpty);
+ }
+ expect(solarPhaseDignity(sun,sun),isEmpty);
+});
 }
