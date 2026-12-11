@@ -22,7 +22,8 @@ void main(){
       final a=chart(target.subtract(half)),b=chart(target.add(half));
       final north=signed(b.planets.last.longitude-a.planets.last.longitude)*1440/minutes;
       final south=signed(b.southNode.longitude-a.southNode.longitude)*1440/minutes;
-      expect(north,isFinite);
+      expect(north.isFinite,isTrue);
+      expect(south.isFinite,isTrue);
       expect(south,closeTo(north,1e-8));
       estimates[minutes]=north;
       print('NODE_AUDIT mode=${mode.name} layer=${layer.name} date=$target minutes=$minutes native=$speed numerical=$north error=${(north-speed).abs()}');
