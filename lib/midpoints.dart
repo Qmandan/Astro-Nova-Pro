@@ -23,3 +23,24 @@ List<MidpointHit> midpointHits(List<Planet> points,List<Midpoint> pairs,{double 
  if(d<=orb)hits.add(MidpointHit(p,m,d));}}
  hits.sort((a,b)=>a.orb.compareTo(b.orb));return hits;
 }
+
+// Compare midpoint axes, including their antipodes. Shared factors are retained.
+class MidpointPairHit {
+ final Midpoint first,second;
+ final double orb;
+ MidpointPairHit(this.first,this.second,this.orb);
+}
+Iterable<MidpointPairHit> midpointPairHits(List<Midpoint> pairs,{double dial=90,double orb=1}) sync* {
+ if(![22.5,45,90,180,360].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
+ if(pairs.any((p)=>!p.longitude.isFinite))throw ArgumentError('Geçersiz boylam');
+ for(var i=0;i<pairs.length;i++){
+  for(var j=i+1;j<pairs.length;j++){
+   final a=pairs[i],b=pairs[j];
+   if((identical(a.a,b.a)&&identical(a.b,b.b))||(identical(a.a,b.b)&&identical(a.b,b.a)))continue;
+   final direct=dialDistance(a.longitude,b.longitude,dial);
+   final opposite=dialDistance(a.longitude,b.opposite,dial);
+   final distance=direct<opposite?direct:opposite;
+   if(distance<=orb)yield MidpointPairHit(a,b,distance);
+  }
+ }
+}
