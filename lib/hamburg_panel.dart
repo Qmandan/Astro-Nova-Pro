@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'ephemeris.dart';
 import 'ephemeris_store.dart';
 import 'hamburg.dart';
@@ -12,6 +13,12 @@ class _HamburgPanelState extends State<HamburgPanel>{
  HamburgResult? result; String message=''; double dial=90,orb=1; int target=0;
  int generation=0;
  final selectedHamburg=hamburgNames.toSet();
+ bool selectionReady=false;
+ Future<void> pendingSave=Future<void>.value();
+ @override void initState(){super.initState();restoreSelection();}
+ Future<void> restoreSelection() async {try{final prefs=await SharedPreferences.getInstance();final saved=prefs.getStringList('uranian.hamburg.selection.v1');if(!mounted)return;setState((){if(saved!=null){selectedHamburg.clear();selectedHamburg.addAll(saved.where(hamburgNames.contains));}selectionReady=true;target=0;});}catch(e){if(mounted)setState(()=>message='Gösterge seçimi okunamadı: $e');}}
+ void changeSelection(void Function() change){setState((){change();target=0;});final snapshot=hamburgNames.where(selectedHamburg.contains).toList();pendingSave=pendingSave.then((_) async {try{final prefs=await SharedPreferences.getInstance();if(!await prefs.setStringList('uranian.hamburg.selection.v1',snapshot))throw StateError('Kayıt başarısız');}catch(e){if(mounted)setState(()=>message='Gösterge seçimi kaydedilemedi: $e');}});}
+
  @override void didUpdateWidget(covariant HamburgPanel oldWidget){
   super.didUpdateWidget(oldWidget);
   if(oldWidget.utc!=widget.utc||oldWidget.chart!=widget.chart){generation++;result=null;target=0;message='';}
@@ -19,9 +26,10 @@ class _HamburgPanelState extends State<HamburgPanel>{
  Future<void> load() async {final request=++generation;final utc=widget.utc;try{final dir=await EphemerisStore.directory();final r=hamburgPoints(utc,dir.path);if(mounted&&request==generation)setState((){result=r;target=0;message='';});}catch(e){if(mounted&&request==generation)setState(()=>message='$e');}}
  @override Widget build(BuildContext context){
  if(widget.chart.settings.ayanamsa!=null)return const ExpansionTile(title:Text('Hamburg astrolojisi'),children:[ListTile(title:Text('Tropikal harita gerekli'),subtitle:Text('Sidereal Hamburg faktörleri ve Aries referansı doğrulanana kadar bu hesaplama kapalıdır. Koordinat sistemleri karıştırılmaz.'))]);
+ if(!selectionReady)return ExpansionTile(title:const Text('Hamburg astrolojisi'),children:[Text(message.isEmpty?'Gösterge seçimleri yükleniyor…':message),if(message.isNotEmpty)TextButton(onPressed:restoreSelection,child:const Text('Tekrar dene'))]);
  final points=[...widget.chart.planets,Planet('Aries',0,0),Planet('ASC',widget.chart.asc,0),Planet('MC',widget.chart.mc,0),...?(result?.points.where((p)=>selectedHamburg.contains(p.name)))];
  final t=points[target];
  final hits=matchingPlanetPictures(points,t,dial,orb);
- return ExpansionTile(title:const Text('Hamburg astrolojisi'),children:[const Text('Varsayımsal göstergeler • Moshier tabanlı ayrı hesaplama • bilimsel gök cismi değildir.'),OutlinedButton(onPressed:load,child:const Text('Sekiz Hamburg göstergesini hesapla')),Text(message),for(final name in hamburgNames)CheckboxListTile(title:Text(name),value:selectedHamburg.contains(name),onChanged:(v)=>setState((){if(v==true){selectedHamburg.add(name);}else{selectedHamburg.remove(name);}target=0;})),Wrap(children:[TextButton(onPressed:()=>setState((){selectedHamburg.addAll(hamburgNames);target=0;}),child:const Text('Varsayılana dön')),TextButton(onPressed:()=>setState((){selectedHamburg.clear();target=0;}),child:const Text('Tümünü kaldır'))]),for(final p in result?.points??<Planet>[])ListTile(title:Text(p.name),trailing:Text('${p.longitude.toStringAsFixed(4)}°')),for(final e in result?.errors.entries??<MapEntry<String,String>>[])Text('${e.key}: ${e.value}'),DropdownButton<double>(value:dial,items:[22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),DropdownButton<int>(value:target,items:List.generate(points.length,(i)=>DropdownMenuItem(value:i,child:Text(points[i].name))),onChanged:(i)=>setState(()=>target=i!)),Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),Text('${hits.length} gezegen resmi (ilk 100)'),for(final p in hits.take(100))ListTile(title:Text('${t.name} = ${p.a.name} + ${p.b.name} − ${p.c.name}'),trailing:Text('${dialDistance(t.longitude,p.longitude,dial).toStringAsFixed(3)}°'))]);
+ return ExpansionTile(title:const Text('Hamburg astrolojisi'),children:[const Text('Varsayımsal göstergeler • Moshier tabanlı ayrı hesaplama • bilimsel gök cismi değildir.'),OutlinedButton(onPressed:load,child:const Text('Sekiz Hamburg göstergesini hesapla')),Text(message),for(final name in hamburgNames)CheckboxListTile(title:Text(name),value:selectedHamburg.contains(name),onChanged:(v)=>changeSelection((){if(v==true){selectedHamburg.add(name);}else{selectedHamburg.remove(name);}})),Wrap(children:[TextButton(onPressed:()=>changeSelection(()=>selectedHamburg.addAll(hamburgNames)),child:const Text('Varsayılana dön')),TextButton(onPressed:()=>changeSelection(()=>selectedHamburg.clear()),child:const Text('Tümünü kaldır'))]),for(final p in result?.points??<Planet>[])ListTile(title:Text(p.name),trailing:Text('${p.longitude.toStringAsFixed(4)}°')),for(final e in result?.errors.entries??<MapEntry<String,String>>[])Text('${e.key}: ${e.value}'),DropdownButton<double>(value:dial,items:[22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),DropdownButton<int>(value:target,items:List.generate(points.length,(i)=>DropdownMenuItem(value:i,child:Text(points[i].name))),onChanged:(i)=>setState(()=>target=i!)),Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),Text('${hits.length} gezegen resmi (ilk 100)'),for(final p in hits.take(100))ListTile(title:Text('${t.name} = ${p.a.name} + ${p.b.name} − ${p.c.name}'),trailing:Text('${dialDistance(t.longitude,p.longitude,dial).toStringAsFixed(3)}°'))]);
  }
 }
