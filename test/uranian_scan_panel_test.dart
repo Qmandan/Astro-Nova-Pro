@@ -42,4 +42,40 @@ void main(){
   await tester.tap(find.text('Kapat'));
   await tester.pumpAndSettle();
  });
+
+ testWidgets('Custom scan selects target and rejects invalid bounds',(tester) async {
+  SharedPreferences.setMockInitialValues({});
+  var calls=0;
+  await tester.pumpWidget(MaterialApp(home:Scaffold(body:SingleChildScrollView(child:UranianFormulaPanel(
+   positions:const {'a':10,'b':20},
+   scan:(start,end,formula,target,speed,acceleration) async {
+    calls++;
+    expect(target,'b');
+    expect(formula.canonicalTerms,{'a':1});
+    return const AutomaticUranianContacts([],[],[]);
+   },
+  )))));
+  await tester.tap(find.text('Özel Uranyen formül'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Gösterge ekle'));
+  await tester.pumpAndSettle();
+  final scan=find.text('b ile tarih aralığında tara');
+  await tester.ensureVisible(scan);
+  await tester.tap(scan);
+  await tester.pumpAndSettle();
+  await tester.enterText(find.widgetWithText(TextFormField,'Denklem hız sınırı (°/gün)'),'-1');
+  await tester.tap(find.text('Tara'));
+  await tester.pumpAndSettle();
+  expect(calls,0);
+  expect(find.textContaining('Tarama başarısız'),findsOneWidget);
+  await tester.ensureVisible(scan);
+  await tester.tap(scan);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Tara'));
+  await tester.pumpAndSettle();
+  expect(calls,1);
+  expect(find.text('0 temas'),findsOneWidget);
+  await tester.tap(find.text('Kapat'));
+  await tester.pumpAndSettle();
+ });
 }
