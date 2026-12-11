@@ -32,6 +32,26 @@ class UranianFormulaStore {
   if(records.map((r)=>r.id).toSet().length!=records.length)throw FormatException('Tekrarlanan kayıt kimliği');
   return records;
  }
+ /// Merge is non-destructive. Identical records are skipped; conflicting
+ /// identities receive new IDs without changing their mathematical settings.
+ static List<SavedUranianFormula> merge(List<SavedUranianFormula> existing,String backup){
+  encode(existing);
+  final incoming=decode(backup);
+  final out=[...existing];
+  final used={for(final r in existing)r.id:r};
+  final reserved={...used.keys,...incoming.map((r)=>r.id)};
+  for(final r in incoming){
+   final old=used[r.id];
+   if(old==null){out.add(r);used[r.id]=r;continue;}
+   if(jsonEncode(old.toJson())==jsonEncode(r.toJson()))continue;
+   var suffix=1;
+   var id='${r.id}-import-$suffix';
+   while(reserved.contains(id)){suffix++;id='${r.id}-import-$suffix';}
+   final copy=SavedUranianFormula.fromJson({...r.toJson(),'id':id});
+   reserved.add(id);used[id]=copy;out.add(copy);
+  }
+  return out;
+ }
  static Future<List<SavedUranianFormula>> load() async {
   final prefs=await SharedPreferences.getInstance();
   final raw=prefs.getString(key);
