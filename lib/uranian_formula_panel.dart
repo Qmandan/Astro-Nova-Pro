@@ -123,7 +123,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
    if(!mounted)return;
    await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:Text('${result.contacts.length} temas'),content:SizedBox(width:400,height:400,child:ListView(children:[
     Text('Eksiksizlik doğrulanmadı. Belirsiz bölge: ${result.uncertaintyRegions.length}'),
-    for(final c in result.contacts)ListTile(title:Text(c.utc.toIso8601String()),subtitle:Text(const {UranianContactKind.exact:'Kesin açı',UranianContactKind.ingress:'Orb giriş',UranianContactKind.egress:'Orb çıkış',UranianContactKind.tangent:'Teğet',UranianContactKind.boundary:'Tarama sınırı'}[c.kind]!)),
+    for(final c in result.contacts)ListTile(title:Text(c.utc.toIso8601String()),subtitle:Text(const {UranianContactKind.exact:'Kesin açı',UranianContactKind.ingress:'Orb giriş',UranianContactKind.egress:'Orb çıkış',UranianContactKind.tangent:'Teğet',UranianContactKind.boundary:'Tarama sınırı'}[c.kind]!),trailing:Text('${(((c.level+formula.dial/2)%formula.dial)-formula.dial/2).abs().toStringAsFixed(4)}°')),
     for(final r in result.uncertaintyRegions)Text('${r.$1} – ${r.$2}')
    ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Kapat'))]));
   }catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Tarama başarısız: $e')));}
