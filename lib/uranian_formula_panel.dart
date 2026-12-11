@@ -6,7 +6,8 @@ import 'uranian_formula_store.dart';
 
 class UranianFormulaPanel extends StatefulWidget {
  final Map<String,double> positions;
- const UranianFormulaPanel({super.key,required this.positions});
+ final Map<String,String> factorLabels,legacyIds;
+ const UranianFormulaPanel({super.key,required this.positions,this.factorLabels=const {},this.legacyIds=const {}});
  @override State<UranianFormulaPanel> createState()=>_UranianFormulaPanelState();
 }
 class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
@@ -45,7 +46,9 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
    await persist(next,selected:id);
   }catch(e){if(mounted)setState(()=>storageError='Geçersiz formül: $e');}
  }
- void openRecord(SavedUranianFormula r){setState((){editingId=r.id;name=r.name;nameController.text=name;groupController.text=r.group;dial=r.dial;orb=r.orb;preset=r.preset;terms..clear()..addAll(r.terms);presetIds..clear()..addAll(r.factors);});}
+ String label(String id)=>widget.factorLabels[id]??id;
+ String migrate(String id)=>widget.legacyIds[id]??id;
+ void openRecord(SavedUranianFormula r){setState((){editingId=r.id;name=r.name;nameController.text=name;groupController.text=r.group;dial=r.dial;orb=r.orb;preset=r.preset;terms..clear()..addAll(r.terms.map((t)=>FormulaTerm(migrate(t.factorId),t.coefficient)));presetIds..clear()..addAll(r.factors.map(migrate));});}
  Future<void> exportLibrary() async {
   final raw=UranianFormulaStore.encode(saved);
   await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Formül yedeği'),content:SingleChildScrollView(child:SelectableText(raw)),actions:[
@@ -104,7 +107,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
     TextField(controller:nameController,decoration:const InputDecoration(labelText:'Formül adı'),onChanged:(v)=>setState(()=>name=v)),
     TextButton(onPressed:()=>setState(()=>preset=null),child:const Text('Özel formüle dön')),
     DropdownButton<UranianPreset>(value:preset,items:UranianPreset.values.map((p)=>DropdownMenuItem(value:p,child:Text(labels[p]!))).toList(),onChanged:ids.isEmpty?null:(p)=>setState((){preset=p; presetIds..clear()..addAll(List.generate(arity(p!),(i)=>ids[i%ids.length]));})),
-    for(var i=0;i<presetIds.length;i++)ListTile(title:Text(String.fromCharCode(65+i)),trailing:DropdownButton<String>(value:ids.contains(presetIds[i])?presetIds[i]:null,hint:Text(presetIds[i]),items:ids.map((id)=>DropdownMenuItem(value:id,child:Text(id))).toList(),onChanged:(v)=>setState(()=>presetIds[i]=v!))),
+    for(var i=0;i<presetIds.length;i++)ListTile(title:Text(String.fromCharCode(65+i)),trailing:DropdownButton<String>(value:ids.contains(presetIds[i])?presetIds[i]:null,hint:Text(label(presetIds[i])),items:ids.map((id)=>DropdownMenuItem(value:id,child:Text(label(id)))).toList(),onChanged:(v)=>setState(()=>presetIds[i]=v!))),
     DropdownButton<double>(value:dial,items:[22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),
     Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),
     Text(status)
@@ -115,14 +118,14 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
   try{
    formula=UranianFormula(name,terms,dial:dial,orb:orb);
    result='Hassas nokta: ${formula.longitude(widget.positions).toStringAsFixed(6)}°';
-  }catch(e){result=terms.isEmpty?'Gösterge ekleyin.':'$e';}
+  }catch(e){formula=null;result=terms.isEmpty?'Gösterge ekleyin.':'$e';}
   return ExpansionTile(title:const Text('Özel Uranyen formül'),children:[
    TextButton(onPressed:ids.isEmpty?null:()=>setState((){preset=UranianPreset.contact;presetIds..clear()..addAll([ids.first,ids.length>1?ids[1]:ids.first]);}),child:const Text('Hazır formüller')),
    library(),
    TextField(controller:nameController,decoration:const InputDecoration(labelText:'Formül adı'),onChanged:(v)=>setState(()=>name=v)),
    for(var i=0;i<terms.length;i++)Row(children:[
-    DropdownButton<int>(value:terms[i].coefficient,items:[-3,-2,-1,1,2,3].map((n)=>DropdownMenuItem(value:n,child:Text(n>0?'+$n':'$n'))).toList(),onChanged:(v)=>setState(()=>terms[i]=FormulaTerm(terms[i].factorId,v!))),
-    Expanded(child:DropdownButton<String>(isExpanded:true,value:ids.contains(terms[i].factorId)?terms[i].factorId:null,hint:Text(terms[i].factorId),items:ids.map((id)=>DropdownMenuItem(value:id,child:Text(id))).toList(),onChanged:(v)=>setState(()=>terms[i]=FormulaTerm(v!,terms[i].coefficient)))),
+    DropdownButton<int>(value:terms[i].coefficient,items:[for(var n=-100;n<=100;n++)if(n!=0)n].map((n)=>DropdownMenuItem(value:n,child:Text(n>0?'+$n':'$n'))).toList(),onChanged:(v)=>setState(()=>terms[i]=FormulaTerm(terms[i].factorId,v!))),
+    Expanded(child:DropdownButton<String>(isExpanded:true,value:ids.contains(terms[i].factorId)?terms[i].factorId:null,hint:Text(label(terms[i].factorId)),items:ids.map((id)=>DropdownMenuItem(value:id,child:Text(label(id)))).toList(),onChanged:(v)=>setState(()=>terms[i]=FormulaTerm(v!,terms[i].coefficient)))),
     IconButton(tooltip:'Terimi kaldır',onPressed:()=>setState(()=>terms.removeAt(i)),icon:const Icon(Icons.remove_circle_outline))
    ]),
    TextButton(onPressed:ids.isEmpty?null:()=>setState(()=>terms.add(FormulaTerm(ids.first,1))),child:const Text('Gösterge ekle')),
@@ -131,8 +134,8 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
    Text(result),
    if(formula!=null&&terms.every((t)=>widget.positions.containsKey(t.factorId)))...[
     const Text('Seçili göstergelerle temaslar'),
-    for(final id in ids.where((id)=>!formula!.canonicalTerms.containsKey(id)))
-     if(formula!.matches(widget.positions,widget.positions[id]!))ListTile(title:Text(id),trailing:Text('${formula.distance(widget.positions,widget.positions[id]!).toStringAsFixed(4)}°'))
+    for(final id in ids.where((id)=>widget.positions[id]!.isFinite&&!formula!.canonicalTerms.containsKey(id)))
+     if(formula!.matches(widget.positions,widget.positions[id]!))ListTile(title:Text(label(id)),trailing:Text('${formula.distance(widget.positions,widget.positions[id]!).toStringAsFixed(4)}°'))
    ]
   ]);
  }
