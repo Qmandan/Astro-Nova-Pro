@@ -22,6 +22,9 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
  final selected={UranianLayer.natal,UranianLayer.transit};
  final date=TextEditingController(text:DateTime.now().toUtc().toIso8601String().substring(0,16));
  final hamburg=hamburgNames.toSet();
+ final excluded=<String>{};
+ String search='';
+ String baseKey(UranianLayer l,UranianFactorKind k,String n)=>UranianFactorId(l,k,n).key;
  final asteroids=<int>{};
  final asteroidInput=TextEditingController();
  bool ready=false,busy=false;
@@ -35,16 +38,17 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
     final h=p.getStringList('uranian.layers.hamburg.v1');
     if(h!=null){hamburg.clear();hamburg.addAll(h.where(hamburgNames.contains));}
     asteroids.addAll((p.getStringList('uranian.layers.asteroids.v1')??[]).map(int.tryParse).whereType<int>().where((n)=>n>=1&&n<=1999990000));
+    excluded.addAll(p.getStringList('uranian.layers.excluded.v1')??<String>[]);
     ready=true;
    });
   }catch(e){if(mounted)setState(()=>error='$e');}
  }
  void change(void Function() action){
   setState((){action();factors=null;error='';});
-  final h=hamburg.toList(),a=asteroids.map((n)=>'$n').toList();
+  final h=hamburg.toList(),a=asteroids.map((n)=>'$n').toList(),e=excluded.toList();
   saves=saves.then((_) async {
    try{final p=await SharedPreferences.getInstance();
-    if(!await p.setStringList('uranian.layers.hamburg.v1',h)||!await p.setStringList('uranian.layers.asteroids.v1',a))throw StateError('Seçimler kaydedilemedi');
+    if(!await p.setStringList('uranian.layers.hamburg.v1',h)||!await p.setStringList('uranian.layers.asteroids.v1',a)||!await p.setStringList('uranian.layers.excluded.v1',e))throw StateError('Seçimler kaydedilemedi');
    }catch(e){if(mounted)setState(()=>error='$e');}
   });
  }
@@ -63,8 +67,10 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
     final dir=await EphemerisStore.directory();
     if(!mounted)return;
     final result=[...calculateUranianLayers(engine,widget.birth.toUtc(),target,layers),...calculateUranianCatalogLayers(engine,widget.birth.toUtc(),target,layers,dir.path,hamburg:h,asteroids:a)];
-    uranianFactorPositions(result);
-    setState(()=>factors=result);
+    final filtered=result.where((f)=>!excluded.contains(f.id.key)).toList();
+    if(filtered.isEmpty)throw StateError('En az bir gösterge seçin');
+    uranianFactorPositions(filtered);
+    setState(()=>factors=filtered);
    }catch(e){if(mounted)setState(()=>error='$e');}
    finally{if(mounted)setState(()=>busy=false);}
  }
@@ -75,13 +81,20 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
    TextField(enabled:!busy,controller:date,decoration:const InputDecoration(labelText:'Hedef UTC (YYYY-MM-DDTHH:mm)'),onChanged:(_)=>setState(()=>factors=null)),
    for(final entry in const {UranianLayer.natal:'Natal',UranianLayer.transit:'Transit',UranianLayer.solarArc:'Solar Arc',UranianLayer.progressed:'Sekonder progres'}.entries)
     CheckboxListTile(title:Text(entry.value),value:selected.contains(entry.key),onChanged:busy?null:(v)=>setState((){if(v==true){selected.add(entry.key);}else{selected.remove(entry.key);}factors=null;})),
+   ExpansionTile(title:const Text('Katmana göre gezegen ve kişisel nokta seçimi'),children:[
+    for(final layer in selected)ExpansionTile(title:Text(layer.name),children:[
+     for(final entry in [(forbidden: false, kind:UranianFactorKind.personalPoint,name:'ASC'),(forbidden:false,kind:UranianFactorKind.personalPoint,name:'MC'),(forbidden:false,kind:UranianFactorKind.personalPoint,name:'Aries'),for(final p in widget.natal.planets)(forbidden:false,kind:UranianFactorKind.planet,name:p.name)])
+      CheckboxListTile(title:Text(entry.name),value:!excluded.contains(baseKey(layer,entry.kind,entry.name)),onChanged:!ready||busy?null:(v)=>change((){final key=baseKey(layer,entry.kind,entry.name);if(v==true){excluded.remove(key);}else{excluded.add(key);}}))
+    ])
+   ]),
    ExpansionTile(title:Text('Hamburg (${hamburg.length})'),children:[
     for(final n in hamburgNames)CheckboxListTile(title:Text(n),value:hamburg.contains(n),onChanged:!ready||busy?null:(v)=>change((){if(v==true){hamburg.add(n);}else{hamburg.remove(n);}}))
    ]),
    ExpansionTile(title:Text('Asteroitler (${asteroids.length})'),children:[
     TextField(enabled:ready&&!busy,controller:asteroidInput,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Asteroit numarası')),
     OutlinedButton(onPressed:!ready||busy?null:(){final n=int.tryParse(asteroidInput.text.trim());if(n==null||n<1||n>1999990000){setState(()=>error='Geçersiz asteroit numarası');return;}change(()=>asteroids.add(n));asteroidInput.clear();},child:const Text('Ekle')),
-    for(final n in {...asteroidNames.keys,...asteroids})CheckboxListTile(title:Text('${asteroid(n).name} ($n)'),value:asteroids.contains(n),onChanged:!ready||busy?null:(v)=>change((){if(v==true){asteroids.add(n);}else{asteroids.remove(n);}}))
+    TextField(decoration:const InputDecoration(labelText:'Asteroit ismi veya numarası ara'),onChanged:(v)=>setState(()=>search=v.trim().toLowerCase())),
+    for(final n in {...asteroidNames.keys,...asteroids}.where((n)=>'$n'.contains(search)||asteroid(n).name.toLowerCase().contains(search)))CheckboxListTile(title:Text('${asteroid(n).name} ($n)'),value:asteroids.contains(n),onChanged:!ready||busy?null:(v)=>change((){if(v==true){asteroids.add(n);}else{asteroids.remove(n);}}))
    ]),
    OutlinedButton(onPressed:!ready||busy||selected.isEmpty?null:calculate,child:const Text('Katmanları hesapla')),
    if(error.isNotEmpty)Text(error),
