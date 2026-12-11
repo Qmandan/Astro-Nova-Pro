@@ -41,7 +41,8 @@ void main(){
     }
     expected.sort();
     final r=scanNativeUranianFormula(engine,birth,a,b,'',UranianFormula('Mixed Sun',[FormulaTerm(id(UranianLayer.transit),1)],dial:dial,orb:0.5),id(layer),speedBound:2,accelerationBound:1);
-    expect(expected,isNotEmpty);
+    // A finite interval may contain no contact at a wider dial.
+    // Exact count equality also checks that no false contacts are emitted.
     expect(r.contacts.length,expected.length);
     for(var i=0;i<expected.length;i++){
      expect(r.contacts[i].utc.difference(expected[i]).inMicroseconds.abs(),lessThanOrEqualTo(1000000));
