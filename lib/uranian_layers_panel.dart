@@ -43,6 +43,18 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
    });
   }catch(e){if(mounted)setState(()=>error='$e');}
  }
+ Future<void> importAsteroids() async {
+  String raw='';bool replace=false;
+  final ok=await showDialog<bool>(context:context,builder:(ctx)=>StatefulBuilder(builder:(ctx,refresh)=>AlertDialog(title:const Text('Asteroit seçim listesi aktar'),content:Column(mainAxisSize:MainAxisSize.min,children:[
+   TextField(maxLines:4,onChanged:(v)=>raw=v,decoration:const InputDecoration(hintText:'1, 16, 433, 1181')),
+   CheckboxListTile(title:const Text('Mevcut seçimi değiştir'),value:replace,onChanged:(v)=>refresh(()=>replace=v==true))
+  ]),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('İptal')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Aktar'))])));
+  if(!mounted||ok!=true)return;
+  final tokens=raw.trim().split(RegExp(r'[,;\s]+'));
+  final numbers=tokens.map(int.tryParse).toList();
+  if(numbers.any((n)=>n==null||n<1||n>1999990000)){setState(()=>error='Geçersiz liste; seçim değiştirilmedi');return;}
+  change((){if(replace)asteroids.clear();asteroids.addAll(numbers.whereType<int>());});
+ }
  void change(void Function() action){
   setState((){action();factors=null;error='';});
   final h=hamburg.toList(),a=asteroids.map((n)=>'$n').toList(),e=excluded.toList();
@@ -91,6 +103,11 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
     for(final n in hamburgNames)CheckboxListTile(title:Text(n),value:hamburg.contains(n),onChanged:!ready||busy?null:(v)=>change((){if(v==true){hamburg.add(n);}else{hamburg.remove(n);}}))
    ]),
    ExpansionTile(title:Text('Asteroitler (${asteroids.length})'),children:[
+    Wrap(children:[
+     OutlinedButton(onPressed:!ready||busy?null:importAsteroids,child:const Text('Liste aktar')),
+     OutlinedButton(onPressed:!ready||busy?null:()=>change(()=>asteroids.clear()),child:const Text('Tüm seçimi kaldır')),
+     OutlinedButton(onPressed:!ready||busy?null:()=>showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Seçili asteroit numaraları'),content:SingleChildScrollView(child:SelectableText(asteroids.join(', '))),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Kapat'))])),child:const Text('Listeyi göster'))
+    ]),
     TextField(enabled:ready&&!busy,controller:asteroidInput,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Asteroit numarası')),
     OutlinedButton(onPressed:!ready||busy?null:(){final n=int.tryParse(asteroidInput.text.trim());if(n==null||n<1||n>1999990000){setState(()=>error='Geçersiz asteroit numarası');return;}change(()=>asteroids.add(n));asteroidInput.clear();},child:const Text('Ekle')),
     TextField(decoration:const InputDecoration(labelText:'Asteroit ismi veya numarası ara'),onChanged:(v)=>setState(()=>search=v.trim().toLowerCase())),
