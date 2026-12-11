@@ -10,7 +10,17 @@ import 'uranian_factor.dart';
 import 'uranian_layers.dart';
 import 'uranian_formula_panel.dart';
 import 'uranian_native_contacts.dart';
+import 'uranian_formula.dart';
+import 'uranian_automatic_contacts.dart';
 import 'package:flutter/foundation.dart';
+
+// Top-level worker avoids capturing a State or native library handle.
+Future<AutomaticUranianContacts> runUranianScanWorker(DateTime birth,DateTime start,DateTime end,double lat,double lon,String system,EngineSettings settings,String path,UranianFormula formula,String? target,double speed,double acceleration){
+ return compute((_) {
+  final engine=Predictive(Ephemeris(),lat,lon,system,settings:settings);
+  return scanNativeUranianFormula(engine,birth,start,end,path,formula,target,speedBound:speed,accelerationBound:acceleration,budget:20000);
+ },0);
+}
 
 class UranianLayersPanel extends StatefulWidget {
  final ChartData natal;
@@ -125,10 +135,7 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
      final birth=widget.birth.toUtc(),lat=widget.lat,lon=widget.lon,system=widget.system,settings=widget.natal.settings;
      final dir=await EphemerisStore.directory();
      final path=dir.path;
-     return compute((_) {
-      final engine=Predictive(Ephemeris(),lat,lon,system,settings:settings);
-      return scanNativeUranianFormula(engine,birth,start,end,path,formula,target,speedBound:speed,accelerationBound:acceleration,budget:20000);
-     },0);
+     return runUranianScanWorker(birth,start,end,lat,lon,system,settings,path,formula,target,speed,acceleration);
     }),
    ]
   ]);
