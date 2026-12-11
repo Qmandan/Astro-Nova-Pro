@@ -7,7 +7,7 @@ import '../lib/uranian_contacts.dart';
 void main(){
  test('Real Mercury retrograde loop contacts agree with dense reference',(){
   final engine=Predictive(Ephemeris(),38.42,27.14,'P');
-  final start=DateTime.utc(2024,4,1),end=DateTime.utc(2024,5,1);
+  final start=DateTime.utc(2024,3,15),end=DateTime.utc(2024,5,15);
   double longitude(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name=='Merkür').longitude;
   double speed(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name=='Merkür').speed;
   final origin=longitude(start);
@@ -27,6 +27,7 @@ void main(){
   }
   expect(stations.length,greaterThanOrEqualTo(2));
   final target=longitude(stations.first)-2;
+  print('REAL_LOOP start=${longitude(start)} end=${longitude(end)} target=$target stations=${stations.map((t)=>'$t:${longitude(t)}').join(",")}');
   double residual(DateTime t)=>signed(longitude(t)-origin)+origin-target;
   for(final dial in [11.25,22.5,45.0,90.0,180.0,360.0]){
    final actual=uranianContacts(start,end,residual,dial:dial,stations:stations);
@@ -49,6 +50,7 @@ void main(){
     left=right;v=w;
    }
    final expected=reference.toSet().toList()..sort();
+   print('REAL_REFERENCE dial=$dial count=${expected.length} actual=${actual.length}');
    expect(expected.length,greaterThanOrEqualTo(2));
    expect(actual.length,expected.length,reason:'dial $dial');
    for(var i=0;i<expected.length;i++){
