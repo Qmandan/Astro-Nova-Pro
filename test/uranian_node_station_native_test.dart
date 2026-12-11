@@ -14,6 +14,17 @@ void main(){
    double speed(DateTime t)=>engine.at(t).planets.last.speed;
    double reference(DateTime t)=>signed(longitude(t.add(const Duration(minutes:15)))-longitude(t.subtract(const Duration(minutes:15))))*48;
    final scan=scanEquationStations(start,end,speed,accelerationBound:10,resolution:const Duration(minutes:1));
+   for(final candidate in scan.stations){
+    final values=<String>[];
+    for(final minutes in [1,5,15,30,60,180]){
+     final h=Duration(minutes:minutes);
+     final a=candidate.subtract(h),b=candidate.add(h);
+     final left=signed(longitude(candidate)-longitude(a))*1440/minutes;
+     final right=signed(longitude(b)-longitude(candidate))*1440/minutes;
+     values.add('$minutes:$left/$right');
+    }
+    print('NODE_CANDIDATE mode=$mode utc=$candidate native=${speed(candidate)} slopes=${values.join(",")}');
+   }
    var previous=start;
    var value=reference(previous);
    var crossings=0;
@@ -21,6 +32,7 @@ void main(){
     final next=reference(t);
     if(value*next<0){
      crossings++;
+     print('NODE_REFERENCE mode=$mode from=$previous to=$t left=$value right=$next');
      final lo=previous.subtract(const Duration(hours:1));
      final hi=t.add(const Duration(hours:1));
      expect(scan.unresolved.any((r)=>!r.$2.isBefore(lo)&&!r.$1.isAfter(hi)),isTrue,reason:'Missing reference reversal $mode $t');
