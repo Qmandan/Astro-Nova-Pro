@@ -14,12 +14,16 @@ StationScan scanEquationStations(DateTime start,DateTime end,double Function(Dat
  final unresolved=<(DateTime,DateTime)>[];
  double at(DateTime t)=>cache.putIfAbsent(t,(){final v=speed(t);if(!v.isFinite)throw StateError('Geçersiz denklem hızı');return v;});
  void scan(DateTime a,DateTime b){
-  if(cache.length>=budget){unresolved.add((a,b));return;}
+  final needed=(cache.containsKey(a)?0:1)+(cache.containsKey(b)?0:1);
+  if(cache.length+needed>budget){unresolved.add((a,b));return;}
   final x=at(a),y=at(b);
   final dt=b.difference(a).inMicroseconds;
   final bound=accelerationBound*dt/86400000000;
   if((x-y).abs()>bound+1e-12)throw StateError('İvme sınırı ihlal edildi');
   if(x.abs()>bound||y.abs()>bound)return;
+  // Opposite endpoint signs require subdivision. Same-sign endpoints
+  // can exclude zero when their combined distance exceeds the bound.
+  if((x>0&&y>0||x<0&&y<0)&&x.abs()+y.abs()>bound)return;
   if(x==0)roots.add(a);
   if(y==0)roots.add(b);
   if(dt<=resolution.inMicroseconds){
