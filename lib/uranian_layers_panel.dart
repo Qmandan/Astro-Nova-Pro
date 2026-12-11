@@ -9,6 +9,8 @@ import 'predictive.dart';
 import 'uranian_factor.dart';
 import 'uranian_layers.dart';
 import 'uranian_formula_panel.dart';
+import 'uranian_native_contacts.dart';
+import 'package:flutter/foundation.dart';
 
 class UranianLayersPanel extends StatefulWidget {
  final ChartData natal;
@@ -117,7 +119,17 @@ class _UranianLayersPanelState extends State<UranianLayersPanel>{
    if(error.isNotEmpty)Text(error),
    if(current!=null)...[
     Text('${current.length} gösterge'),
-    UranianFormulaPanel(positions:uranianFactorPositions(current),factorLabels:{for(final f in current)f.id.key:f.label}),
+    UranianFormulaPanel(positions:uranianFactorPositions(current),factorLabels:{for(final f in current)f.id.key:f.label},scan:(start,end,formula,target,speed,acceleration) async {
+     final available=uranianFactorPositions(current);
+     if(formula.canonicalTerms.keys.any((id)=>!available.containsKey(id))||(target!=null&&!available.containsKey(target)))throw StateError('Seçili olmayan gösterge');
+     final birth=widget.birth.toUtc(),lat=widget.lat,lon=widget.lon,system=widget.system,settings=widget.natal.settings;
+     final dir=await EphemerisStore.directory();
+     final path=dir.path;
+     return compute((_) {
+      final engine=Predictive(Ephemeris(),lat,lon,system,settings:settings);
+      return scanNativeUranianFormula(engine,birth,start,end,path,formula,target,speedBound:speed,accelerationBound:acceleration,budget:20000);
+     },0);
+    }),
    ]
   ]);
  }
