@@ -29,3 +29,18 @@ List<PlanetPicture> planetPictures(List<Planet> points){
  final result=<PlanetPicture>[];
  for(var i=0;i<points.length;i++){for(var j=i+1;j<points.length;j++){for(var k=0;k<points.length;k++){if(k!=i&&k!=j)result.add(PlanetPicture(points[i],points[j],points[k]));}}}return result;
 }
+
+// Target-specific search: do not allocate the complete cubic picture list.
+List<PlanetPicture> matchingPlanetPictures(List<Planet> points,Planet target,double dial,double orb){
+ if(!const [22.5,45.0,90.0,180.0,360.0].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
+ if(!target.longitude.isFinite||points.any((p)=>!p.longitude.isFinite))throw ArgumentError('Geçersiz boylam');
+ final candidates=points.where((p)=>!identical(p,target)).toList();
+ final hits=<PlanetPicture>[];
+ for(var i=0;i<candidates.length;i++){for(var j=i+1;j<candidates.length;j++){for(var k=0;k<candidates.length;k++){
+ if(k==i||k==j)continue;
+ final a=candidates[i],b=candidates[j],c=candidates[k];
+ if(dialDistance(target.longitude,normalize(a.longitude+b.longitude-c.longitude,360),dial)<=orb)hits.add(PlanetPicture(a,b,c));
+ }}}
+ hits.sort((a,b)=>dialDistance(target.longitude,a.longitude,dial).compareTo(dialDistance(target.longitude,b.longitude,dial)));
+ return hits;
+}
