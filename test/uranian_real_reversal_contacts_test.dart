@@ -30,7 +30,9 @@ void main(){
   }
   expect(stations.length,greaterThanOrEqualTo(2));
   // Empirical bounds for this test window only, not certified ephemeris bounds.
+  final estimatedByBound=<double,List<DateTime>>{};
   for(final bound in [1.0,2.0,5.0]){
+   final estimates=estimatedByBound[bound]=<DateTime>[];
    final scan=scanEquationStations(start,end,speed,accelerationBound:bound,speedErrorBound:0.00001,resolution:const Duration(seconds:1));
    final regions=stationRegions(scan.unresolved);
    for(final (a,b) in regions){print('MERCURY_REGION bound=$bound start=$a end=$b seconds=${b.difference(a).inMicroseconds/1000000} left=${speed(a)} right=${speed(b)}');}
@@ -40,6 +42,7 @@ void main(){
     final estimate=estimateStation(lo,hi,speed);
     expect(estimate,isNotNull);
     expect(estimate!.difference(stations[i]).inMicroseconds.abs(),lessThanOrEqualTo(1000000));
+    estimates.add(estimate!);
     print('MERCURY_ESTIMATE bound=$bound utc=$estimate');
    }
    for(final station in stations){
@@ -76,6 +79,14 @@ void main(){
    expect(actual.length,expected.length,reason:'dial $dial');
    for(var i=0;i<expected.length;i++){
     expect(actual[i].utc.difference(expected[i]).inMicroseconds.abs(),lessThanOrEqualTo(1000000));
+   }
+   for(final entry in estimatedByBound.entries){
+    final automatic=uranianContacts(start,end,residual,dial:dial,stations:entry.value);
+    expect(automatic.length,expected.length,reason:'automatic dial $dial bound ${entry.key}');
+    for(var i=0;i<expected.length;i++){
+     expect(automatic[i].utc.difference(expected[i]).inMicroseconds.abs(),lessThanOrEqualTo(1000000));
+    }
+    print('AUTO_CONTACT dial=$dial bound=${entry.key} contacts=${automatic.length}');
    }
    print('REAL_CONTACT dial=$dial stations=${stations.length} contacts=${actual.length}');
   }
