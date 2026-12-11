@@ -21,7 +21,7 @@ void main(){
     expect(formula.dial,90);
     expect(speed,100);
     expect(acceleration,100);
-    return AutomaticUranianContacts([UranianContact(start,0,kind:UranianContactKind.ingress)],[],[(start,end)]);
+    return AutomaticUranianContacts([UranianContact(start,89,kind:UranianContactKind.ingress),UranianContact(start.add(const Duration(hours:1)),90),UranianContact(start.add(const Duration(hours:2)),91,kind:UranianContactKind.egress)],[],[(start,end)]);
    },
   )))));
   await tester.tap(find.text('Özel Uranyen formül'));
@@ -36,7 +36,10 @@ void main(){
   await tester.tap(find.text('Tara'));
   await tester.pumpAndSettle();
   expect(calls,1);
-  expect(find.text('1 temas'),findsOneWidget);
+  expect(find.text('3 temas'),findsOneWidget);
+  expect(find.text('1.0000°'),findsNWidgets(2));
+  expect(find.text('0.0000°'),findsOneWidget);
+  expect(find.text('Orb çıkış'),findsOneWidget);
   expect(find.text('Orb giriş'),findsOneWidget);
   expect(find.text('Eksiksizlik doğrulanmadı. Belirsiz bölge: 1'),findsOneWidget);
   await tester.tap(find.text('Kapat'));
