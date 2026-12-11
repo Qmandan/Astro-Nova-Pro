@@ -7,9 +7,9 @@ import 'uranian_native_speed.dart';
 import 'uranian_formula_contacts.dart';
 import 'uranian_automatic_contacts.dart';
 
-AutomaticUranianContacts scanNativeUranianFormula(Predictive engine,DateTime birth,DateTime start,DateTime end,String path,UranianFormula formula,String targetFactorId,{required double speedBound,required double accelerationBound,double speedErrorBound=0.00001,int budget=200000}){
+AutomaticUranianContacts scanNativeUranianFormula(Predictive engine,DateTime birth,DateTime start,DateTime end,String path,UranianFormula formula,String? targetFactorId,{required double speedBound,required double accelerationBound,double speedErrorBound=0.00001,int budget=200000}){
  final terms=formula.canonicalTerms;
- terms.update(targetFactorId,(v)=>v-1,ifAbsent:()=>-1);
+ if(targetFactorId!=null)terms.update(targetFactorId,(v)=>v-1,ifAbsent:()=>-1);
  terms.removeWhere((k,v)=>v==0);
  if(terms.isEmpty)throw ArgumentError('Identity equation');
  final ids=terms.keys.map(UranianFactorId.parse).toList();

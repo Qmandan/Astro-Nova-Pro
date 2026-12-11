@@ -5,13 +5,13 @@ import 'uranian_automatic_contacts.dart';
 
 /// Bounds apply to the entire equation, not individual factors.
 AutomaticUranianContacts scanUranianFormula(DateTime start,DateTime end,
- UranianFormula formula,String targetFactorId,
+ UranianFormula formula,String? targetFactorId,
  Map<String,double> Function(DateTime) positions,
  Map<String,double> Function(DateTime) speeds,
  {required double speedBound,required double accelerationBound,double speedErrorBound=0.00001,int budget=200000}){
  formula.equationKey(targetFactorId:targetFactorId);
  final terms=formula.canonicalTerms;
- terms.update(targetFactorId,(v)=>v-1,ifAbsent:()=>-1);
+ if(targetFactorId!=null)terms.update(targetFactorId,(v)=>v-1,ifAbsent:()=>-1);
  terms.removeWhere((k,v)=>v==0);
  final lift=ContinuousLongitude(start,end,(t){
   final p=positions(t);
