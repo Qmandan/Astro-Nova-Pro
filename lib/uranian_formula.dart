@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'midpoints.dart';
 
 /// Stable factor IDs must include the chart layer and body identity.
@@ -39,4 +40,20 @@ class UranianFormula {
   return dialDistance(longitude(positions),target,dial);
  }
  bool matches(Map<String,double> positions,double target)=>distance(positions,target)<=orb;
+
+ /// Canonical zero-residual equation identity. A global sign reversal
+ /// preserves circular distance; coefficient scaling does not.
+ String equationKey({String? targetFactorId}){
+  final c=canonicalTerms;
+  if(targetFactorId!=null){
+   if(targetFactorId.trim().isEmpty)throw ArgumentError('Geçersiz hedef kimliği');
+   c.update(targetFactorId,(v)=>v-1,ifAbsent:()=>-1);
+   c.removeWhere((k,v)=>v==0);
+  }
+  if(c.isEmpty)throw ArgumentError('Özdeşlik denklemi');
+  final keys=c.keys.toList()..sort();
+  final sign=c[keys.first]!<0?-1:1;
+  return jsonEncode([dial,orb,for(final k in keys)[k,c[k]!*sign]]);
+ }
+
 }
