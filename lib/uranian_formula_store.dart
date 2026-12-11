@@ -4,19 +4,19 @@ import 'uranian_formula.dart';
 import 'uranian_presets.dart';
 
 class SavedUranianFormula {
- final String id,name;
+ final String id,name,group;
  final double dial,orb;
  final UranianPreset? preset;
  final List<String> factors;
  final List<FormulaTerm> terms;
- SavedUranianFormula({required this.id,required this.name,required this.dial,required this.orb,this.preset,List<String> factors=const [],List<FormulaTerm> terms=const []}):factors=List.unmodifiable(factors),terms=List.unmodifiable(terms){
-  if(id.trim().isEmpty||name.trim().isEmpty)throw ArgumentError('Geçersiz kayıt');
+ SavedUranianFormula({required this.id,required this.name,required this.dial,required this.orb,this.group='Genel',this.preset,List<String> factors=const [],List<FormulaTerm> terms=const []}):factors=List.unmodifiable(factors),terms=List.unmodifiable(terms){
+  if(id.trim().isEmpty||name.trim().isEmpty||group.trim().isEmpty)throw ArgumentError('Geçersiz kayıt');
   if(preset==null&&this.factors.isNotEmpty||preset!=null&&this.terms.isNotEmpty)throw ArgumentError('Karışık formül türü');
   build();
  }
  UranianFormula build()=>preset==null?UranianFormula(name,terms,dial:dial,orb:orb):buildUranianPreset(preset!,factors,dial:dial,orb:orb);
- Map<String,dynamic> toJson()=>{'id':id,'name':name,'dial':dial,'orb':orb,'preset':preset?.name,'factors':factors,'terms':[for(final t in terms){'id':t.factorId,'coefficient':t.coefficient}]};
- factory SavedUranianFormula.fromJson(Map<String,dynamic> j)=>SavedUranianFormula(id:j['id'] as String,name:j['name'] as String,dial:(j['dial'] as num).toDouble(),orb:(j['orb'] as num).toDouble(),preset:j['preset']==null?null:UranianPreset.values.byName(j['preset'] as String),factors:List<String>.from(j['factors'] as List),terms:[for(final t in j['terms'] as List)FormulaTerm(t['id'] as String,t['coefficient'] as int)]);
+ Map<String,dynamic> toJson()=>{'id':id,'name':name,'group':group,'dial':dial,'orb':orb,'preset':preset?.name,'factors':factors,'terms':[for(final t in terms){'id':t.factorId,'coefficient':t.coefficient}]};
+ factory SavedUranianFormula.fromJson(Map<String,dynamic> j)=>SavedUranianFormula(id:j['id'] as String,name:j['name'] as String,group:(j['group'] as String?)??'Genel',dial:(j['dial'] as num).toDouble(),orb:(j['orb'] as num).toDouble(),preset:j['preset']==null?null:UranianPreset.values.byName(j['preset'] as String),factors:List<String>.from(j['factors'] as List),terms:[for(final t in j['terms'] as List)FormulaTerm(t['id'] as String,t['coefficient'] as int)]);
 }
 
 class UranianFormulaStore {
