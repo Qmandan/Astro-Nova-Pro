@@ -90,7 +90,9 @@ void main(){
    }
    final expected=reference.toSet().toList()..sort();
    print('REAL_REFERENCE dial=$dial count=${expected.length} actual=${actual.length}');
-   expect(expected.length,greaterThanOrEqualTo(2));
+   // A moving relative equation need not cross the chosen level twice
+   // within the observation window. Compare the complete reference count.
+   expect(expected,isNotEmpty);
    expect(actual.length,expected.length,reason:'dial $dial');
    for(var i=0;i<expected.length;i++){
     expect(actual[i].utc.difference(expected[i]).inMicroseconds.abs(),lessThanOrEqualTo(1000000));
