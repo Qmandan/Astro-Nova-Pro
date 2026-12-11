@@ -19,8 +19,10 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
  bool ready=false,busy=false;
  String storageError='';
  final nameController=TextEditingController(text:'Özel formül');
+ final groupController=TextEditingController(text:'Genel');
+ String? groupFilter;
  @override void initState(){super.initState();loadLibrary();}
- @override void dispose(){nameController.dispose();super.dispose();}
+ @override void dispose(){nameController.dispose();groupController.dispose();super.dispose();}
  Future<void> loadLibrary() async {
   try{final records=await UranianFormulaStore.load();if(mounted)setState((){saved=records;ready=true;storageError='';});}
   catch(e){if(mounted)setState(()=>storageError='Kayıt okunamadı: $e');}
@@ -28,7 +30,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
  Future<void> persist(List<SavedUranianFormula> next,{String? selected}) async {
   if(!ready||busy)return;
   setState(()=>busy=true);
-  try{await UranianFormulaStore.save(next);if(mounted)setState((){saved=next;editingId=selected;storageError='';});}
+  try{await UranianFormulaStore.save(next);if(mounted)setState((){saved=next;if(!saved.any((r)=>r.group==groupFilter))groupFilter=null;editingId=selected;storageError='';});}
   catch(e){if(mounted)setState(()=>storageError='Kayıt başarısız: $e');}
   finally{if(mounted)setState(()=>busy=false);}
  }
@@ -37,21 +39,24 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
   try{
    var id=editingId;
    if(copy||id==null){var n=DateTime.now().microsecondsSinceEpoch;while(saved.any((r)=>r.id=='$n')){n++;}id='$n';}
-   final record=SavedUranianFormula(id:id!,name:name,dial:dial,orb:orb,preset:preset,factors:preset==null?[]:presetIds,terms:preset==null?terms:[]);
+   final record=SavedUranianFormula(id:id!,name:name,group:groupController.text.trim(),dial:dial,orb:orb,preset:preset,factors:preset==null?[]:presetIds,terms:preset==null?terms:[]);
    final next=[...saved.where((r)=>r.id!=id),record];
    await persist(next,selected:id);
   }catch(e){if(mounted)setState(()=>storageError='Geçersiz formül: $e');}
  }
- void openRecord(SavedUranianFormula r){setState((){editingId=r.id;name=r.name;nameController.text=name;dial=r.dial;orb=r.orb;preset=r.preset;terms..clear()..addAll(r.terms);presetIds..clear()..addAll(r.factors);});}
+ void openRecord(SavedUranianFormula r){setState((){editingId=r.id;name=r.name;nameController.text=name;groupController.text=r.group;dial=r.dial;orb=r.orb;preset=r.preset;terms..clear()..addAll(r.terms);presetIds..clear()..addAll(r.factors);});}
  Widget library()=>ExpansionTile(title:Text('Kayıtlı formüller (${saved.length})'),children:[
   if(storageError.isNotEmpty)Text(storageError),
   if(!ready)TextButton(onPressed:loadLibrary,child:const Text('Kayıtları yükle')),
+  if(ready)TextField(controller:groupController,decoration:const InputDecoration(labelText:'Formül grubu (yeni veya mevcut)')),
+  if(ready)DropdownButton<String>(isExpanded:true,value:groupFilter,hint:const Text('Tüm gruplar'),items:(saved.map((r)=>r.group).toSet().toList()..sort()).map((g)=>DropdownMenuItem(value:g,child:Text(g))).toList(),onChanged:(g)=>setState(()=>groupFilter=g)),
+  if(groupFilter!=null)TextButton(onPressed:()=>setState(()=>groupFilter=null),child:const Text('Tüm grupları göster')),
   if(ready)Wrap(children:[
    TextButton(onPressed:busy?null:()=>saveCurrent(),child:const Text('Kaydet')),
    TextButton(onPressed:busy?null:()=>saveCurrent(copy:true),child:const Text('Yeni kopya kaydet')),
    TextButton(onPressed:busy?null:()=>setState(()=>editingId=null),child:const Text('Yeni kayıt olarak düzenle'))
   ]),
-  for(final r in saved)ListTile(title:Text(r.name),subtitle:Text('${r.dial}° • orb ${r.orb}°'),selected:editingId==r.id,onTap:busy?null:()=>openRecord(r),trailing:IconButton(icon:const Icon(Icons.delete_outline),tooltip:'Sil',onPressed:busy?null:() async {
+  for(final r in saved.where((r)=>groupFilter==null||r.group==groupFilter))ListTile(title:Text(r.name),subtitle:Text('${r.group} • ${r.dial}° • orb ${r.orb}°'),selected:editingId==r.id,onTap:busy?null:()=>openRecord(r),trailing:IconButton(icon:const Icon(Icons.delete_outline),tooltip:'Sil',onPressed:busy?null:() async {
    final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:Text('${r.name} silinsin mi?'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('İptal')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Sil'))]));
    if(mounted&&ok==true)await persist(saved.where((x)=>x.id!=r.id).toList(),selected:editingId==r.id?null:editingId);
   }))
