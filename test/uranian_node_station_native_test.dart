@@ -25,6 +25,18 @@ void main(){
     }
     print('NODE_CANDIDATE mode=$mode utc=$candidate native=${speed(candidate)} slopes=${values.join(",")}');
    }
+   // Independent centered longitude derivatives at several baselines.
+   for(final minutes in [5,15,30,60,180]){
+    double derivative(DateTime t)=>signed(longitude(t.add(Duration(minutes:minutes)))-longitude(t.subtract(Duration(minutes:minutes))))*720/minutes;
+    var a=start;var x=derivative(a);var count=0;
+    for(var b=start.add(const Duration(minutes:5));!b.isAfter(end);b=b.add(const Duration(minutes:5))){
+     final y=derivative(b);
+     if(x*y<0){count++;print('NODE_DENSE mode=$mode halfMinutes=$minutes from=$a to=$b');}
+     a=b;x=y;
+    }
+    print('NODE_DENSE_TOTAL mode=$mode halfMinutes=$minutes crossings=$count');
+    if(mode==LunarNodeMode.meanNode)expect(count,0);
+   }
    var previous=start;
    var value=reference(previous);
    var crossings=0;
