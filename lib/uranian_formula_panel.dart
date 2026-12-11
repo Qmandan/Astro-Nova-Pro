@@ -3,11 +3,14 @@ import 'package:flutter/services.dart';
 import 'uranian_formula.dart';
 import 'uranian_presets.dart';
 import 'uranian_formula_store.dart';
+import 'uranian_automatic_contacts.dart';
+import 'uranian_contacts.dart';
 
 class UranianFormulaPanel extends StatefulWidget {
  final Map<String,double> positions;
+ final Future<AutomaticUranianContacts> Function(DateTime,DateTime,UranianFormula,String?,double,double)? scan;
  final Map<String,String> factorLabels,legacyIds;
- const UranianFormulaPanel({super.key,required this.positions,this.factorLabels=const {},this.legacyIds=const {}});
+ const UranianFormulaPanel({super.key,required this.positions,this.factorLabels=const {},this.legacyIds=const {},this.scan});
  @override State<UranianFormulaPanel> createState()=>_UranianFormulaPanelState();
 }
 class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
@@ -89,6 +92,42 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
   }))
  ]);
 
+
+ Future<void> scanDates(UranianFormula formula,String? target) async {
+  final run=widget.scan;
+  if(run==null)return;
+  var start=DateTime.now().toUtc(),end=start.add(const Duration(days:1));
+  String speed='100',acceleration='100';
+  final ok=await showDialog<bool>(context:context,builder:(ctx)=>StatefulBuilder(builder:(ctx,refresh)=>AlertDialog(
+   title:const Text('Temas tarih aralığı (UTC)'),
+   content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
+    for(final isStart in [true,false]) TextButton(onPressed:() async {
+     final old=isStart?start:end;
+     final d=await showDatePicker(context:ctx,initialDate:old,firstDate:DateTime(1800),lastDate:DateTime(2200));
+     if(d==null||!ctx.mounted)return;
+     refresh((){final utc=DateTime.utc(d.year,d.month,d.day);if(isStart){start=utc;}else{end=utc;}});
+    },child:Text('${isStart?"Başlangıç":"Bitiş"}: ${(isStart?start:end).toIso8601String().substring(0,10)}')),
+    TextFormField(initialValue:speed,onChanged:(v)=>speed=v,decoration:const InputDecoration(labelText:'Denklem hız sınırı (°/gün)')),
+    TextFormField(initialValue:acceleration,onChanged:(v)=>acceleration=v,decoration:const InputDecoration(labelText:'Denklem ivme sınırı (°/gün²)')),
+    const Text('Deneysel sayısal tarama; sınırlar doğrulanmış değildir. Sonuçların eksiksizliği garanti edilmez.')
+   ])),
+   actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('İptal')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Tara'))]
+  )));
+  if(!mounted||ok!=true)return;
+  setState(()=>busy=true);
+  try{
+   final v=double.parse(speed),a=double.parse(acceleration);
+   if(!v.isFinite||!a.isFinite||v<=0||a<=0||!end.isAfter(start))throw ArgumentError('Geçersiz tarama ayarları');
+   final result=await run(start,end,formula,target,v,a);
+   if(!mounted)return;
+   await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:Text('${result.contacts.length} temas'),content:SizedBox(width:400,height:400,child:ListView(children:[
+    Text('Eksiksizlik doğrulanmadı. Belirsiz bölge: ${result.uncertaintyRegions.length}'),
+    for(final c in result.contacts)ListTile(title:Text(c.utc.toIso8601String()),subtitle:Text(const {UranianContactKind.exact:'Kesin açı',UranianContactKind.ingress:'Orb giriş',UranianContactKind.egress:'Orb çıkış',UranianContactKind.tangent:'Teğet',UranianContactKind.boundary:'Tarama sınırı'}[c.kind]!)),
+    for(final r in result.uncertaintyRegions)Text('${r.$1} – ${r.$2}')
+   ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Kapat'))]));
+  }catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Tarama başarısız: $e')));}
+  finally{if(mounted)setState(()=>busy=false);}
+ }
  static const labels={UranianPreset.contact:'A = B',UranianPreset.midpointContact:'A = B/C',UranianPreset.midpointPair:'A/B = C/D',UranianPreset.equalSums:'A + B = C + D',UranianPreset.equalDifferences:'A − B = C − D',UranianPreset.planetPicture:'A + B − C = D',UranianPreset.reflection:'2A − B = C'};
  int arity(UranianPreset p)=>p==UranianPreset.contact?2:p==UranianPreset.midpointContact||p==UranianPreset.reflection?3:4;
  @override Widget build(BuildContext context){
@@ -110,7 +149,8 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
     for(var i=0;i<presetIds.length;i++)ListTile(title:Text(String.fromCharCode(65+i)),trailing:DropdownButton<String>(value:ids.contains(presetIds[i])?presetIds[i]:null,hint:Text(label(presetIds[i])),items:ids.map((id)=>DropdownMenuItem(value:id,child:Text(label(id)))).toList(),onChanged:(v)=>setState(()=>presetIds[i]=v!))),
     DropdownButton<double>(value:dial,items:[11.25,22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),
     Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),
-    Text(status)
+    Text(status),
+    if(widget.scan!=null)OutlinedButton(onPressed:busy?null:() async {try{await scanDates(buildUranianPreset(preset!,presetIds,dial:dial,orb:orb),null);}catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}},child:const Text('Tarih aralığında tara'))
    ]);
   }
   UranianFormula? formula;
@@ -134,6 +174,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
    Text(result),
    if(formula!=null&&terms.every((t)=>widget.positions.containsKey(t.factorId)))...[
     const Text('Seçili göstergelerle temaslar'),
+    if(widget.scan!=null)for(final id in ids.where((id)=>!formula!.canonicalTerms.containsKey(id)))TextButton(onPressed:busy?null:()=>scanDates(formula!,id),child:Text('${label(id)} ile tarih aralığında tara')),
     for(final id in ids.where((id)=>widget.positions[id]!.isFinite&&!formula!.canonicalTerms.containsKey(id)))
      if(formula!.matches(widget.positions,widget.positions[id]!))ListTile(title:Text(label(id)),trailing:Text('${formula.distance(widget.positions,widget.positions[id]!).toStringAsFixed(4)}°'))
    ]
