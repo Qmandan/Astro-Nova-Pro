@@ -2,7 +2,9 @@
 
 Approved 2026-12-11. Existing audit identifiers and historical results remain unchanged.
 
-Active sequence: AUDIT-10 (Uranian), AUDIT-11 (fixed stars and asteroids), AUDIT-16 (rectification), AUDIT-12, AUDIT-13, AUDIT-14, AUDIT-15, AUDIT-17 through AUDIT-26. Revisit unresolved earlier calculation dependencies before accepting rectification results.
+First release audit sequence (revised by user 2026-12-11): AUDIT-01–09 retain existing results and unresolved checks; continue AUDIT-10 (Uranian), AUDIT-11 (fixed stars and asteroids), AUDIT-16 (rectification), AUDIT-12 (horary and electional), AUDIT-19–22 (visuals and UI), AUDIT-23–25 (reference comparison, Android and release). Revisit unresolved earlier calculation dependencies before accepting rectification results. First release scope: 20 audit identifiers.
+
+After first release: AUDIT-13–15, AUDIT-17–18 and AUDIT-26. Preserve all existing code and historical audit identifiers. Deferral does not certify deferred features; distinguish their verification status in release acceptance. No weakening of Uranian calculation acceptance criteria.
 
 ## Acceptance constraints
 
