@@ -96,7 +96,8 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
  Future<void> scanDates(UranianFormula formula,String? target) async {
   final run=widget.scan;
   if(run==null)return;
-  var start=DateTime.now().toUtc(),end=start.add(const Duration(days:1));
+  final now=DateTime.now().toUtc();
+  var start=DateTime.utc(now.year,now.month,now.day),end=start.add(const Duration(days:1));
   String speed='100',acceleration='100';
   final ok=await showDialog<bool>(context:context,builder:(ctx)=>StatefulBuilder(builder:(ctx,refresh)=>AlertDialog(
    title:const Text('Temas tarih aralığı (UTC)'),
@@ -117,7 +118,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
   setState(()=>busy=true);
   try{
    final v=double.parse(speed),a=double.parse(acceleration);
-   if(!v.isFinite||!a.isFinite||v<=0||a<=0||!end.isAfter(start))throw ArgumentError('Geçersiz tarama ayarları');
+   if(!v.isFinite||!a.isFinite||v<=0||a<=0||!end.isAfter(start)||end.difference(start)>const Duration(days:366))throw ArgumentError('Geçersiz tarama ayarları (en fazla 366 gün)');
    final result=await run(start,end,formula,target,v,a);
    if(!mounted)return;
    await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:Text('${result.contacts.length} temas'),content:SizedBox(width:400,height:400,child:ListView(children:[
