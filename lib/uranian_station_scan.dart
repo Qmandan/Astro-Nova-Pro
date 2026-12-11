@@ -7,8 +7,8 @@ class StationScan {
  StationScan(this.stations,this.unresolved);
  bool get certified=>unresolved.isEmpty;
 }
-StationScan scanEquationStations(DateTime start,DateTime end,double Function(DateTime) speed,{required double accelerationBound,Duration resolution=const Duration(seconds:1),int budget=200000}){
- if(!start.isUtc||!end.isUtc||!end.isAfter(start)||end.difference(start)>const Duration(days:366)||!accelerationBound.isFinite||accelerationBound<=0||resolution.inMicroseconds<1||budget<2)throw ArgumentError('Geçersiz tarama sınırı');
+StationScan scanEquationStations(DateTime start,DateTime end,double Function(DateTime) speed,{required double accelerationBound,Duration resolution=const Duration(seconds:1),int budget=200000,double speedErrorBound=0}){
+ if(!start.isUtc||!end.isUtc||!end.isAfter(start)||end.difference(start)>const Duration(days:366)||!accelerationBound.isFinite||accelerationBound<=0||resolution.inMicroseconds<1||budget<2||!speedErrorBound.isFinite||speedErrorBound<0)throw ArgumentError('Geçersiz tarama sınırı');
  final cache=<DateTime,double>{};
  final roots=<DateTime>{};
  final unresolved=<(DateTime,DateTime)>[];
@@ -19,15 +19,15 @@ StationScan scanEquationStations(DateTime start,DateTime end,double Function(Dat
   final x=at(a),y=at(b);
   final dt=b.difference(a).inMicroseconds;
   final bound=accelerationBound*dt/86400000000;
-  if((x-y).abs()>bound+1e-12)throw StateError('İvme sınırı ihlal edildi');
-  if(x.abs()>bound||y.abs()>bound)return;
+  if((x-y).abs()>bound+2*speedErrorBound+1e-12)throw StateError('İvme sınırı ihlal edildi');
+  if(x.abs()>bound+speedErrorBound||y.abs()>bound+speedErrorBound)return;
   // Opposite endpoint signs require subdivision. Same-sign endpoints
   // can exclude zero when their combined distance exceeds the bound.
-  if((x>0&&y>0||x<0&&y<0)&&x.abs()+y.abs()>bound)return;
-  if(x==0)roots.add(a);
-  if(y==0)roots.add(b);
+  if((x>speedErrorBound&&y>speedErrorBound||x< -speedErrorBound&&y< -speedErrorBound)&&x.abs()+y.abs()>bound+2*speedErrorBound)return;
+  if(speedErrorBound==0&&x==0)roots.add(a);
+  if(speedErrorBound==0&&y==0)roots.add(b);
   if(dt<=resolution.inMicroseconds){
-   if(x*y<0)roots.add(a.add(Duration(microseconds:dt~/2)));
+   if((x>speedErrorBound&&y< -speedErrorBound)||(x< -speedErrorBound&&y>speedErrorBound))roots.add(a.add(Duration(microseconds:dt~/2)));
    // Even a sign change cannot prove uniqueness with only a Lipschitz bound.
    unresolved.add((a,b));return;
   }
