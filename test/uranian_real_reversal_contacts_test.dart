@@ -5,6 +5,7 @@ import '../lib/predictive.dart';
 import '../lib/uranian_contacts.dart';
 import '../lib/uranian_station_scan.dart';
 import '../lib/uranian_station_regions.dart';
+import '../lib/uranian_station_refinement.dart';
 
 void main(){
  test('Real Mercury retrograde loop contacts agree with dense reference',(){
@@ -33,6 +34,14 @@ void main(){
    final scan=scanEquationStations(start,end,speed,accelerationBound:bound,speedErrorBound:0.00001,resolution:const Duration(seconds:1));
    final regions=stationRegions(scan.unresolved);
    for(final (a,b) in regions){print('MERCURY_REGION bound=$bound start=$a end=$b seconds=${b.difference(a).inMicroseconds/1000000} left=${speed(a)} right=${speed(b)}');}
+   expect(regions.length,stations.length);
+   for(var i=0;i<regions.length;i++){
+    final (lo,hi)=regions[i];
+    final estimate=estimateStation(lo,hi,speed);
+    expect(estimate,isNotNull);
+    expect(estimate!.difference(stations[i]).inMicroseconds.abs(),lessThanOrEqualTo(1000000));
+    print('MERCURY_ESTIMATE bound=$bound utc=$estimate');
+   }
    for(final station in stations){
     expect(scan.unresolved.any((r)=>!r.$2.isBefore(station.subtract(const Duration(seconds:2)))&&!r.$1.isAfter(station.add(const Duration(seconds:2)))),isTrue,reason:'Uncovered Mercury reversal $station bound=$bound');
    }
