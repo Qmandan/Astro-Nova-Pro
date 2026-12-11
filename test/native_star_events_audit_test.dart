@@ -14,10 +14,10 @@ void main(){
    for(final date in [DateTime.utc(1980,1,1),DateTime.utc(2000,1,1),DateTime.utc(2025,7,1)]){
     final motion=starMotion(entry,date,path);
     for(final ra in [motion.j2000Ra,motion.dateRa]){
-     expect(ra,isFinite);expect(ra,inInclusiveRange(0,360));
+     expect(ra.isFinite,isTrue);expect(ra,inInclusiveRange(0,360));
     }
     for(final dec in [motion.j2000Dec,motion.dateDec]){
-     expect(dec,isFinite);expect(dec,inInclusiveRange(-90,90));
+     expect(dec.isFinite,isTrue);expect(dec,inInclusiveRange(-90,90));
     }
     for(final loc in [(38.4,27.1),(-33.86,151.2),(51.48,0.0)]){
      for(final refraction in [true,false]){
