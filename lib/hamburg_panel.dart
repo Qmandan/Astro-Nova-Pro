@@ -17,6 +17,7 @@ class _HamburgPanelState extends State<HamburgPanel>{
  }
  Future<void> load() async {final request=++generation;final utc=widget.utc;try{final dir=await EphemerisStore.directory();final r=hamburgPoints(utc,dir.path);if(mounted&&request==generation)setState((){result=r;target=0;message='';});}catch(e){if(mounted&&request==generation)setState(()=>message='$e');}}
  @override Widget build(BuildContext context){
+ if(widget.chart.settings.ayanamsa!=null)return const ExpansionTile(title:Text('Hamburg astrolojisi'),children:[ListTile(title:Text('Tropikal harita gerekli'),subtitle:Text('Sidereal Hamburg faktörleri ve Aries referansı doğrulanana kadar bu hesaplama kapalıdır. Koordinat sistemleri karıştırılmaz.'))]);
  final points=[...widget.chart.planets,Planet('Aries',0,0),Planet('ASC',widget.chart.asc,0),Planet('MC',widget.chart.mc,0),...?result?.points];
  final t=points[target];
  final hits=matchingPlanetPictures(points,t,dial,orb);
