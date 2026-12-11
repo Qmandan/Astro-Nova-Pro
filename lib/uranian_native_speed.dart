@@ -28,7 +28,7 @@ Map<String,double> nativeUranianSpeeds(Predictive engine,DateTime birth,DateTime
    if(id.kind==UranianFactorKind.hamburg&&!hamburgNames.contains(id.catalogId))throw ArgumentError('Bilinmeyen Hamburg noktası');
    double v;
    if(id.kind==UranianFactorKind.personalPoint&&id.catalogId=='Aries'){v=0;}
-   else if(arc){v=chart!.planets.singleWhere((p)=>p.name=='Sun').speed;}
+   else if(arc){v=chart!.planets.singleWhere((p)=>p.name=='Güneş').speed;}
    else if(!moving){v=0;}
    else if(id.kind==UranianFactorKind.planet){v=chart!.planets.singleWhere((p)=>p.name==id.catalogId).speed;}
    else if(id.kind==UranianFactorKind.hamburg){if(h!.errors.containsKey(id.catalogId))throw StateError('Hamburg hızı hesaplanamadı');v=h.points.singleWhere((p)=>p.name==id.catalogId).speed;}
