@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../lib/uranian_formula_panel.dart';
+import '../lib/uranian_formula_store.dart';
+
+void main(){
+ testWidgets('Save, reopen, copy and delete custom formula',(tester) async {
+  SharedPreferences.setMockInitialValues({});
+  await tester.binding.setSurfaceSize(const Size(1000,1600));
+  addTearDown(()=>tester.binding.setSurfaceSize(null));
+  Widget app()=>const MaterialApp(home:Scaffold(body:SingleChildScrollView(child:UranianFormulaPanel(positions:{'A':10,'B':20,'C':30}))));
+  await tester.pumpWidget(app());
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Özel Uranyen formül'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Gösterge ekle'));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextField).first,'Test formülü');
+  await tester.tap(find.text('Kayıtlı formüller (0)'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Kaydet'));
+  await tester.pumpAndSettle();
+  var records=await UranianFormulaStore.load();
+  expect(records.length,1);
+  expect(records.single.name,'Test formülü');
+  expect(records.single.terms.single.factorId,'A');
+  await tester.pumpWidget(const SizedBox());
+  await tester.pumpAndSettle();
+  await tester.pumpWidget(app());
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Özel Uranyen formül'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Kayıtlı formüller (1)'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Test formülü'));
+  await tester.pumpAndSettle();
+  expect(find.text('Hassas nokta: 10.000000°'),findsOneWidget);
+  await tester.tap(find.text('Yeni kopya kaydet'));
+  await tester.pumpAndSettle();
+  records=await UranianFormulaStore.load();
+  expect(records.length,2);
+  expect(records.map((r)=>r.id).toSet().length,2);
+  await tester.tap(find.byTooltip('Sil').first);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Sil'));
+  await tester.pumpAndSettle();
+  expect((await UranianFormulaStore.load()).length,1);
+  expect(tester.takeException(),isNull);
+ });
+}
