@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../lib/ephemeris.dart';
 import '../lib/predictive.dart';
 import '../lib/uranian_contacts.dart';
+import '../lib/uranian_station_scan.dart';
 
 void main(){
  test('Real Mercury retrograde loop contacts agree with dense reference',(){
@@ -26,6 +27,14 @@ void main(){
    a=b;x=y;
   }
   expect(stations.length,greaterThanOrEqualTo(2));
+  // Empirical bounds for this test window only, not certified ephemeris bounds.
+  for(final bound in [1.0,2.0,5.0]){
+   final scan=scanEquationStations(start,end,speed,accelerationBound:bound,speedErrorBound:0.00001,resolution:const Duration(seconds:1));
+   for(final station in stations){
+    expect(scan.unresolved.any((r)=>!r.$2.isBefore(station.subtract(const Duration(seconds:2)))&&!r.$1.isAfter(station.add(const Duration(seconds:2)))),isTrue,reason:'Uncovered Mercury reversal $station bound=$bound');
+   }
+   print('MERCURY_ADAPTIVE bound=$bound candidates=${scan.stations.length} unresolved=${scan.unresolved.length} certified=${scan.certified}');
+  }
   final target=longitude(stations.first)-2;
   print('REAL_LOOP start=${longitude(start)} end=${longitude(end)} target=$target stations=${stations.map((t)=>'$t:${longitude(t)}').join(",")}');
   double residual(DateTime t)=>signed(longitude(t)-origin)+origin-target;
