@@ -16,7 +16,7 @@ class UranianFormula {
  final double dial,orb;
  UranianFormula(this.name,List<FormulaTerm> terms,{this.dial=90,this.orb=1}):terms=List.unmodifiable(terms){
   if(name.trim().isEmpty||terms.isEmpty||terms.any((t)=>t.factorId.trim().isEmpty||t.coefficient==0||t.coefficient.abs()>100))throw ArgumentError('Geçersiz formül');
-  if(!const [22.5,45.0,90.0,180.0,360.0].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
+  if(!const [11.25,22.5,45.0,90.0,180.0,360.0].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
   if(canonicalTerms.isEmpty)throw ArgumentError('Özdeşlik formülü');
  }
  Map<String,int> get canonicalTerms {

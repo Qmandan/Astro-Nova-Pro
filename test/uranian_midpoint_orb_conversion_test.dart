@@ -7,7 +7,7 @@ import '../lib/uranian_formula.dart';
 void main(){
  test('Doubled midpoint residual uses min(360,2*dial)',(){
   final rng=Random(821);
-  for(final dial in [22.5,45.0,90.0,180.0,360.0]){
+  for(final dial in [11.25,22.5,45.0,90.0,180.0,360.0]){
    final period=min(360.0,2*dial);
    for(var i=0;i<1200;i++){
     final a=rng.nextInt(21600)/60,b=rng.nextInt(21600)/60,c=rng.nextInt(21600)/60;
@@ -25,7 +25,7 @@ void main(){
   }
  });
  test('Exact inclusive boundaries on both midpoint axes',(){
-  for(final dial in [22.5,45.0,90.0,180.0,360.0]){
+  for(final dial in [11.25,22.5,45.0,90.0,180.0,360.0]){
    final f=UranianFormula('midpoint',[const FormulaTerm('A',2),const FormulaTerm('B',-1),const FormulaTerm('C',-1)],dial:min(360.0,2*dial),orb:2);
    for(final a in [0.0,1.0,359.0,180.0,181.0,179.0]){
     expect(f.matches({'A':a,'B':350,'C':10},0),isTrue);

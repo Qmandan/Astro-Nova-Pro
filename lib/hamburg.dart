@@ -32,7 +32,7 @@ List<PlanetPicture> planetPictures(List<Planet> points){
 
 // Target-specific search: do not allocate the complete cubic picture list.
 List<PlanetPicture> matchingPlanetPictures(List<Planet> points,Planet target,double dial,double orb){
- if(!const [22.5,45.0,90.0,180.0,360.0].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
+ if(!const [11.25,22.5,45.0,90.0,180.0,360.0].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
  if(!target.longitude.isFinite||points.any((p)=>!p.longitude.isFinite))throw ArgumentError('Geçersiz boylam');
  final candidates=points.where((p)=>!identical(p,target)).toList();
  final hits=<PlanetPicture>[];

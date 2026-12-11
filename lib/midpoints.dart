@@ -16,7 +16,7 @@ List<Midpoint> midpoints(List<Planet> points){
 }
 class MidpointHit {final Planet point;final Midpoint midpoint;final double orb;MidpointHit(this.point,this.midpoint,this.orb);}
 List<MidpointHit> midpointHits(List<Planet> points,List<Midpoint> pairs,{double dial=90,double orb=1,bool excludeMembers=true}){
- if(![22.5,45,90,180,360].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
+ if(![11.25,22.5,45,90,180,360].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
  final hits=<MidpointHit>[];
  for(final p in points){for(final m in pairs){if(excludeMembers&&(identical(p,m.a)||identical(p,m.b)))continue;
  final a=dialDistance(p.longitude,m.longitude,dial),b=dialDistance(p.longitude,m.opposite,dial);final d=a<b?a:b;
@@ -31,7 +31,7 @@ class MidpointPairHit {
  MidpointPairHit(this.first,this.second,this.orb);
 }
 Iterable<MidpointPairHit> midpointPairHits(List<Midpoint> pairs,{double dial=90,double orb=1}) sync* {
- if(![22.5,45,90,180,360].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
+ if(![11.25,22.5,45,90,180,360].contains(dial)||!orb.isFinite||orb<0||orb>dial/2)throw ArgumentError('Geçersiz kadran veya orb');
  if(pairs.any((p)=>!p.longitude.isFinite))throw ArgumentError('Geçersiz boylam');
  for(var i=0;i<pairs.length;i++){
   for(var j=i+1;j<pairs.length;j++){

@@ -108,7 +108,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
     TextButton(onPressed:()=>setState(()=>preset=null),child:const Text('Özel formüle dön')),
     DropdownButton<UranianPreset>(value:preset,items:UranianPreset.values.map((p)=>DropdownMenuItem(value:p,child:Text(labels[p]!))).toList(),onChanged:ids.isEmpty?null:(p)=>setState((){preset=p; presetIds..clear()..addAll(List.generate(arity(p!),(i)=>ids[i%ids.length]));})),
     for(var i=0;i<presetIds.length;i++)ListTile(title:Text(String.fromCharCode(65+i)),trailing:DropdownButton<String>(value:ids.contains(presetIds[i])?presetIds[i]:null,hint:Text(label(presetIds[i])),items:ids.map((id)=>DropdownMenuItem(value:id,child:Text(label(id)))).toList(),onChanged:(v)=>setState(()=>presetIds[i]=v!))),
-    DropdownButton<double>(value:dial,items:[22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),
+    DropdownButton<double>(value:dial,items:[11.25,22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),
     Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),
     Text(status)
    ]);
@@ -129,7 +129,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
     IconButton(tooltip:'Terimi kaldır',onPressed:()=>setState(()=>terms.removeAt(i)),icon:const Icon(Icons.remove_circle_outline))
    ]),
    TextButton(onPressed:ids.isEmpty?null:()=>setState(()=>terms.add(FormulaTerm(ids.first,1))),child:const Text('Gösterge ekle')),
-   DropdownButton<double>(value:dial,items:[22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(v)=>setState(()=>dial=v!)),
+   DropdownButton<double>(value:dial,items:[11.25,22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(v)=>setState(()=>dial=v!)),
    Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),
    Text(result),
    if(formula!=null&&terms.every((t)=>widget.positions.containsKey(t.factorId)))...[

@@ -11,7 +11,7 @@ void main(){
    final points=List.generate(n,(i)=>Planet('P$i',rng.nextDouble()*360,0));
    final all=planetPictures(points);
    for(final target in points.take(4)){
-    for(final dial in [22.5,45.0,90.0,180.0,360.0]){
+    for(final dial in [11.25,22.5,45.0,90.0,180.0,360.0]){
      for(final orb in [0.0,0.5,1.0,2.0,3.0]){
       String key(PlanetPicture p)=>'${p.a.name}/${p.b.name}/${p.c.name}';
       final expected=all.where((p)=>!identical(p.a,target)&&!identical(p.b,target)&&!identical(p.c,target)&&dialDistance(target.longitude,p.longitude,dial)<=orb).map(key).toSet();
