@@ -8,11 +8,16 @@ import '../lib/uranian_station_regions.dart';
 import '../lib/uranian_station_refinement.dart';
 
 void main(){
- test('Real Mercury retrograde loop contacts agree with dense reference',(){
+ for(final scenario in [
+  ('Merkür',DateTime.utc(2024,3,15),DateTime.utc(2024,5,15)),
+  ('Venüs',DateTime.utc(2023,6,15),DateTime.utc(2023,10,15)),
+  ('Mars',DateTime.utc(2022,9,15),DateTime.utc(2023,3,15))
+ ]){
+ test('Real ${scenario.$1} retrograde loop contacts agree with dense reference',(){
   final engine=Predictive(Ephemeris(),38.42,27.14,'P');
-  final start=DateTime.utc(2024,3,15),end=DateTime.utc(2024,5,15);
-  double longitude(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name=='Merkür').longitude;
-  double speed(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name=='Merkür').speed;
+  final start=scenario.$2,end=scenario.$3;
+  double longitude(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name==scenario.$1).longitude;
+  double speed(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name==scenario.$1).speed;
   final origin=longitude(start);
   final stations=<DateTime>[];
   var a=start;var x=speed(a);
@@ -50,7 +55,7 @@ void main(){
    }
    print('MERCURY_ADAPTIVE bound=$bound candidates=${scan.stations.length} unresolved=${scan.unresolved.length} certified=${scan.certified}');
   }
-  final target=longitude(stations.first)-2;
+  final target=longitude(stations.first)-signed(longitude(stations.first)-longitude(stations.last))/2;
   print('REAL_LOOP start=${longitude(start)} end=${longitude(end)} target=$target stations=${stations.map((t)=>'$t:${longitude(t)}').join(",")}');
   double residual(DateTime t)=>signed(longitude(t)-origin)+origin-target;
   for(final dial in [11.25,22.5,45.0,90.0,180.0,360.0]){
@@ -90,5 +95,6 @@ void main(){
    }
    print('REAL_CONTACT dial=$dial stations=${stations.length} contacts=${actual.length}');
   }
- },skip:Platform.environment['ASTRO_NATIVE_TEST']!='1');
+ },skip:Platform.environment['ASTRO_NATIVE_TEST']!='1',timeout:const Timeout(Duration(minutes:10)));
+ }
 }
