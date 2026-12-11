@@ -1,0 +1,35 @@
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import '../lib/ephemeris.dart';
+import '../lib/predictive.dart';
+import '../lib/uranian_station_scan.dart';
+
+void main(){
+ test('Native node reversals remain covered by adaptive station scan',(){
+  final start=DateTime.utc(2024,1,1);
+  final end=start.add(const Duration(days:30));
+  for(final mode in LunarNodeMode.values){
+   final engine=Predictive(Ephemeris(),38.42,27.14,'P',settings:EngineSettings(nodeMode:mode));
+   double longitude(DateTime t)=>engine.at(t).planets.last.longitude;
+   double speed(DateTime t)=>engine.at(t).planets.last.speed;
+   double reference(DateTime t)=>signed(longitude(t.add(const Duration(minutes:15)))-longitude(t.subtract(const Duration(minutes:15))))*48;
+   final scan=scanEquationStations(start,end,speed,accelerationBound:10,resolution:const Duration(minutes:1));
+   var previous=start;
+   var value=reference(previous);
+   var crossings=0;
+   for(var t=start.add(const Duration(hours:1));!t.isAfter(end);t=t.add(const Duration(hours:1))){
+    final next=reference(t);
+    if(value*next<0){
+     crossings++;
+     final lo=previous.subtract(const Duration(hours:1));
+     final hi=t.add(const Duration(hours:1));
+     expect(scan.unresolved.any((r)=>!r.$2.isBefore(lo)&&!r.$1.isAfter(hi)),isTrue,reason:'Missing reference reversal $mode $t');
+    }
+    previous=t;value=next;
+   }
+   print('NODE_STATIONS mode=$mode reference=$crossings candidates=${scan.stations.length} unresolved=${scan.unresolved.length} certified=${scan.certified}');
+   if(mode==LunarNodeMode.trueNode)expect(crossings,greaterThan(0));
+   if(mode==LunarNodeMode.meanNode){expect(crossings,0);expect(scan.stations,isEmpty);}
+  }
+ },skip:Platform.environment['ASTRO_NATIVE_TEST']!='1');
+}
