@@ -23,10 +23,13 @@ void main(){
     final ids=factors(target).map((f)=>f.id).toList();
     final speeds=nativeUranianSpeeds(engine,birth,target,ids,path!);
     final before=uranianFactorPositions(factors(target.subtract(const Duration(seconds:30))));
+    final slowBefore=uranianFactorPositions(factors(target.subtract(const Duration(hours:3))));
+    final slowAfter=uranianFactorPositions(factors(target.add(const Duration(hours:3))));
     final after=uranianFactorPositions(factors(target.add(const Duration(seconds:30))));
     expect(speeds.length,ids.length);
     for(final id in ids){
-     final expected=signed(after[id.key]!-before[id.key]!)*1440;
+     final slow=id.layer==UranianLayer.progressed||id.layer==UranianLayer.solarArc;
+     final expected=slow?signed(slowAfter[id.key]!-slowBefore[id.key]!)*4:signed(after[id.key]!-before[id.key]!)*1440;
      final tolerance=id.kind==UranianFactorKind.personalPoint?0.05+expected.abs()*0.0002:0.001;
      expect(speeds[id.key],closeTo(expected,tolerance),reason:id.key);
     }
