@@ -11,13 +11,23 @@ void main(){
  for(final scenario in [
   ('Merkür',DateTime.utc(2024,3,15),DateTime.utc(2024,5,15)),
   ('Venüs',DateTime.utc(2023,6,15),DateTime.utc(2023,10,15)),
-  ('Mars',DateTime.utc(2022,9,15),DateTime.utc(2023,3,15))
+  ('Mars',DateTime.utc(2022,9,15),DateTime.utc(2023,3,15)),
+  ('Merkür-Güneş',DateTime.utc(2024,3,15),DateTime.utc(2024,5,15))
  ]){
  test('Real ${scenario.$1} retrograde loop contacts agree with dense reference',(){
   final engine=Predictive(Ephemeris(),38.42,27.14,'P');
   final start=scenario.$2,end=scenario.$3;
-  double longitude(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name==scenario.$1).longitude;
-  double speed(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name==scenario.$1).speed;
+  final mixed=scenario.$1=='Merkür-Güneş';
+  double longitude(DateTime t){
+   final p=engine.at(t).planets;
+   final x=p.singleWhere((p)=>p.name==(mixed?'Merkür':scenario.$1)).longitude;
+   return mixed?(x-p.singleWhere((p)=>p.name=='Güneş').longitude+360)%360:x;
+  }
+  double speed(DateTime t){
+   final p=engine.at(t).planets;
+   final x=p.singleWhere((p)=>p.name==(mixed?'Merkür':scenario.$1)).speed;
+   return mixed?x-p.singleWhere((p)=>p.name=='Güneş').speed:x;
+  }
   final origin=longitude(start);
   final stations=<DateTime>[];
   var a=start;var x=speed(a);
