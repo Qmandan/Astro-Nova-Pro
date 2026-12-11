@@ -1,0 +1,60 @@
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import '../lib/ephemeris.dart';
+import '../lib/predictive.dart';
+import '../lib/uranian_contacts.dart';
+
+void main(){
+ test('Real Mercury retrograde loop contacts agree with dense reference',(){
+  final engine=Predictive(Ephemeris(),38.42,27.14,'P');
+  final start=DateTime.utc(2024,4,1),end=DateTime.utc(2024,5,1);
+  double longitude(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name=='Merkür').longitude;
+  double speed(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name=='Merkür').speed;
+  final origin=longitude(start);
+  final stations=<DateTime>[];
+  var a=start;var x=speed(a);
+  for(var b=start.add(const Duration(minutes:30));!b.isAfter(end);b=b.add(const Duration(minutes:30))){
+   final y=speed(b);
+   if(x*y<0){
+    var lo=a,hi=b;
+    while(hi.difference(lo).inMicroseconds>1000000){
+     final m=lo.add(Duration(microseconds:hi.difference(lo).inMicroseconds~/2));
+     if((speed(m)>0)==(x>0)){lo=m;}else{hi=m;}
+    }
+    stations.add(hi);
+   }
+   a=b;x=y;
+  }
+  expect(stations.length,greaterThanOrEqualTo(2));
+  final target=longitude(stations.first)-2;
+  double residual(DateTime t)=>signed(longitude(t)-origin)+origin-target;
+  for(final dial in [11.25,22.5,45.0,90.0,180.0,360.0]){
+   final actual=uranianContacts(start,end,residual,dial:dial,stations:stations);
+   final reference=<DateTime>[];
+   var left=start;var v=residual(left);
+   for(var right=start.add(const Duration(minutes:5));!right.isAfter(end);right=right.add(const Duration(minutes:5))){
+    final w=residual(right);
+    final low=v<w?v:w,high=v<w?w:v;
+    for(var k=(low/dial).ceil();k<=(high/dial).floor();k++){
+     final level=k*dial;
+     if(v==level){reference.add(left);continue;}
+     if(w==level){reference.add(right);continue;}
+     var lo=left,hi=right;
+     while(hi.difference(lo).inMicroseconds>100000){
+      final m=lo.add(Duration(microseconds:hi.difference(lo).inMicroseconds~/2));
+      if((residual(m)<level)==(v<level)){lo=m;}else{hi=m;}
+     }
+     reference.add(hi);
+    }
+    left=right;v=w;
+   }
+   final expected=reference.toSet().toList()..sort();
+   expect(expected.length,greaterThanOrEqualTo(2));
+   expect(actual.length,expected.length,reason:'dial $dial');
+   for(var i=0;i<expected.length;i++){
+    expect(actual[i].utc.difference(expected[i]).inMicroseconds.abs(),lessThanOrEqualTo(1000000));
+   }
+   print('REAL_CONTACT dial=$dial stations=${stations.length} contacts=${actual.length}');
+  }
+ },skip:Platform.environment['ASTRO_NATIVE_TEST']!='1');
+}
