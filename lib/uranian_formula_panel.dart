@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'uranian_formula.dart';
 import 'uranian_presets.dart';
 import 'uranian_formula_store.dart';
@@ -45,6 +46,27 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
   }catch(e){if(mounted)setState(()=>storageError='Geçersiz formül: $e');}
  }
  void openRecord(SavedUranianFormula r){setState((){editingId=r.id;name=r.name;nameController.text=name;groupController.text=r.group;dial=r.dial;orb=r.orb;preset=r.preset;terms..clear()..addAll(r.terms);presetIds..clear()..addAll(r.factors);});}
+ Future<void> exportLibrary() async {
+  final raw=UranianFormulaStore.encode(saved);
+  await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Formül yedeği'),content:SingleChildScrollView(child:SelectableText(raw)),actions:[
+   TextButton(onPressed:() async {await Clipboard.setData(ClipboardData(text:raw));if(ctx.mounted)Navigator.pop(ctx);},child:const Text('Kopyala')),
+   TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Kapat'))
+  ]));
+ }
+ Future<void> importLibrary() async {
+  String raw='';
+  final input=await showDialog<String>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Formül yedeğini içe aktar'),content:TextField(maxLines:8,onChanged:(v)=>raw=v,decoration:const InputDecoration(hintText:'JSON yedeğini yapıştırın')),actions:[
+   TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('İptal')),
+   TextButton(onPressed:()=>Navigator.pop(ctx,raw),child:const Text('Kontrol et'))
+  ]));
+  if(!mounted||input==null||busy)return;
+  try{
+   final next=UranianFormulaStore.merge(saved,input);
+   final count=next.length-saved.length;
+   final ok=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:Text('$count yeni formül eklenecek'),content:const Text('Mevcut kayıtlar korunacak.'),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('İptal')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Birleştir'))]));
+   if(mounted&&ok==true)await persist(next,selected:editingId);
+  }catch(e){if(mounted)setState(()=>storageError='Yedek okunamadı: $e');}
+ }
  Widget library()=>ExpansionTile(title:Text('Kayıtlı formüller (${saved.length})'),children:[
   if(storageError.isNotEmpty)Text(storageError),
   if(!ready)TextButton(onPressed:loadLibrary,child:const Text('Kayıtları yükle')),
@@ -52,6 +74,8 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
   if(ready)DropdownButton<String>(isExpanded:true,value:groupFilter,hint:const Text('Tüm gruplar'),items:(saved.map((r)=>r.group).toSet().toList()..sort()).map((g)=>DropdownMenuItem(value:g,child:Text(g))).toList(),onChanged:(g)=>setState(()=>groupFilter=g)),
   if(groupFilter!=null)TextButton(onPressed:()=>setState(()=>groupFilter=null),child:const Text('Tüm grupları göster')),
   if(ready)Wrap(children:[
+   TextButton(onPressed:busy?null:exportLibrary,child:const Text('Yedekle')),
+   TextButton(onPressed:busy?null:importLibrary,child:const Text('İçe aktar')),
    TextButton(onPressed:busy?null:()=>saveCurrent(),child:const Text('Kaydet')),
    TextButton(onPressed:busy?null:()=>saveCurrent(copy:true),child:const Text('Yeni kopya kaydet')),
    TextButton(onPressed:busy?null:()=>setState(()=>editingId=null),child:const Text('Yeni kayıt olarak düzenle'))
