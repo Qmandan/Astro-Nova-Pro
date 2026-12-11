@@ -12,15 +12,22 @@ void main(){
  test('Native Hamburg asteroid and personal point contact equations',(){
   final engine=Predictive(Ephemeris(),38.42,27.14,'P');
   final birth=DateTime.utc(2000,4,10);
-  final a=DateTime.utc(2024,4,1),b=a.add(const Duration(days:2));
+  final epoch=DateTime.utc(2024,4,1);
   final path=Platform.environment['ASTRO_EPHE_PATH']??'';
   final target=UranianFactorId(UranianLayer.natal,UranianFactorKind.personalPoint,'Aries').key;
   final sun=UranianFactorId(UranianLayer.transit,UranianFactorKind.planet,'Güneş').key;
   for(final (kind,name) in [(UranianFactorKind.hamburg,'Cupido'),(UranianFactorKind.asteroid,'1'),(UranianFactorKind.personalPoint,'MC')]){
    final fixed=UranianFactorId(UranianLayer.natal,kind,name).key;
-   final factors=[...calculateUranianLayers(engine,birth,a,{UranianLayer.natal}),...calculateUranianCatalogLayers(engine,birth,a,{UranianLayer.natal},path,hamburg:kind==UranianFactorKind.hamburg?{name}:<String>{},asteroids:kind==UranianFactorKind.asteroid?{int.parse(name)}:<int>{})];
+   final factors=[...calculateUranianLayers(engine,birth,epoch,{UranianLayer.natal}),...calculateUranianCatalogLayers(engine,birth,epoch,{UranianLayer.natal},path,hamburg:kind==UranianFactorKind.hamburg?{name}:<String>{},asteroids:kind==UranianFactorKind.asteroid?{int.parse(name)}:<int>{})];
    final lon=uranianFactorPositions(factors)[fixed]!;
-   double raw(DateTime t)=>engine.at(t).planets.singleWhere((p)=>p.name=='Güneş').longitude-lon;
+   // Locate a real conjunction before testing every dial.
+   double raw(DateTime t)=>signed(engine.at(t).planets.singleWhere((p)=>p.name=='Güneş').longitude-lon);
+   var a=epoch;
+   while(!(raw(a)< -0.5&&raw(a.add(const Duration(days:3)))>0.5)){
+    a=a.add(const Duration(days:1));
+    if(a.difference(epoch).inDays>370)throw StateError('No reference conjunction');
+   }
+   final b=a.add(const Duration(days:3));
    for(final dial in [11.25,22.5,45.0,90.0,180.0,360.0]){
     final expected=<DateTime>[];
     final x=raw(a),y=raw(b);
@@ -36,6 +43,7 @@ void main(){
      }
     }
     expected.sort();
+    expect(expected.length,greaterThanOrEqualTo(3));
     final r=scanNativeUranianFormula(engine,birth,a,b,path,UranianFormula('Catalog equation',[FormulaTerm(sun,1),FormulaTerm(fixed,-1)],dial:dial,orb:0.5),target,speedBound:2,accelerationBound:1);
     expect(r.contacts.length,expected.length);
     for(var i=0;i<expected.length;i++){
