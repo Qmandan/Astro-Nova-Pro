@@ -129,6 +129,11 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
   }catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Tarama başarısız: $e')));}
   finally{if(mounted)setState(()=>busy=false);}
  }
+ Widget orbProfiles({required bool midpoint})=>Wrap(spacing:8,children:[
+  if(midpoint)ActionChip(label:const Text('Ebertin 1,5°'),onPressed:()=>setState(()=>orb=1.5)),
+  ActionChip(label:Text(midpoint?'Niggemann natal 1°':'Niggemann natal 2°'),onPressed:()=>setState(()=>orb=midpoint?1:2)),
+  ActionChip(label:Text(midpoint?'Niggemann progres 1,5′':'Niggemann progres 3′'),onPressed:()=>setState(()=>orb=midpoint?0.025:0.05)),
+ ]);
  static const labels={UranianPreset.contact:'A = B',UranianPreset.midpointContact:'A = B/C',UranianPreset.midpointPair:'A/B = C/D',UranianPreset.equalSums:'A + B = C + D',UranianPreset.equalDifferences:'A − B = C − D',UranianPreset.planetPicture:'A + B − C = D',UranianPreset.reflection:'2A − B = C'};
  double midpointPresetScale(UranianPreset p)=>p==UranianPreset.midpointContact||p==UranianPreset.midpointPair?2:1;
  int arity(UranianPreset p)=>p==UranianPreset.contact?2:p==UranianPreset.midpointContact||p==UranianPreset.reflection?3:4;
@@ -150,7 +155,9 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
     DropdownButton<UranianPreset>(value:preset,items:UranianPreset.values.map((p)=>DropdownMenuItem(value:p,child:Text(labels[p]!))).toList(),onChanged:ids.isEmpty?null:(p)=>setState((){preset=p; presetIds..clear()..addAll(List.generate(arity(p!),(i)=>ids[i%ids.length]));})),
     for(var i=0;i<presetIds.length;i++)ListTile(title:Text(String.fromCharCode(65+i)),trailing:DropdownButton<String>(value:ids.contains(presetIds[i])?presetIds[i]:null,hint:Text(label(presetIds[i])),items:ids.map((id)=>DropdownMenuItem(value:id,child:Text(label(id)))).toList(),onChanged:(v)=>setState(()=>presetIds[i]=v!))),
     DropdownButton<double>(value:dial,items:[11.25,22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),
-    Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),
+    Text('Orb: ${orb.toStringAsFixed(3)}°'),Slider(value:orb,min:0,max:3,divisions:120,onChanged:(v)=>setState(()=>orb=v)),
+    if(preset==UranianPreset.midpointContact||preset==UranianPreset.midpointPair||preset==UranianPreset.equalSums||preset==UranianPreset.planetPicture)orbProfiles(midpoint:midpointPresetScale(preset!)==2),
+    const Text('Kaynak örnekleri; yöntem ve harita türüne göre seçin.'),
     Text(status),
     if(widget.scan!=null)OutlinedButton(onPressed:busy?null:() async {try{await scanDates(buildUranianPreset(preset!,presetIds,dial:dial,orb:orb),null,displayScale:midpointPresetScale(preset!));}catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}},child:const Text('Tarih aralığında tara'))
    ]);
