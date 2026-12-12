@@ -1,9 +1,17 @@
 import 'dart:io';
+import 'dart:convert';
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:astro_nova_pro/hamburg.dart';
 
 void main() {
   final source = File('assets/ephemeris/seorbel.txt').readAsStringSync();
+  test('bundled source matches pinned Git blob bytes', () {
+    final bytes = File('assets/ephemeris/seorbel.txt').readAsBytesSync();
+    final header = utf8.encode('blob ${bytes.length}\u0000');
+    expect(sha1.convert([...header, ...bytes]).toString(),
+        'b4b49cd2a066db70c5559be24eeba2c68b707643');
+  });
   final lines = source.split('\n');
   test('bundled orbital records match all eight pinned identities', () {
     expect(hamburgElementErrors(source), isEmpty);
