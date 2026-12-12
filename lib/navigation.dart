@@ -30,22 +30,54 @@ class ModuleMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, c) {
-      final wide = c.maxWidth >= 560;
-      return Wrap(
+      final colors = Theme.of(context).colorScheme;
+      final items = Section.values.skip(1).take(14).toList();
+      final active = items.where((item) => item.available);
+      final width = (c.maxWidth - 12) / 2;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final item in Section.values.skip(1).take(14))
-            SizedBox(
-              width: wide ? c.maxWidth / 2 : c.maxWidth,
-              child: Card(
-                child: ListTile(
-                  enabled: item.available,
-                  leading: Icon(item.icon),
-                  title: Text(item.label),
-                  subtitle:
-                      item.available ? null : const Text('Geliştirilecek'),
-                  onTap: item.available ? () => select(item) : null,
+          Text('Astroloji araçları',
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              for (final item in active)
+                SizedBox(
+                  width: width,
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () => select(item),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(item.icon, color: colors.primary, size: 28),
+                            const SizedBox(height: 8),
+                            Text(item.label,
+                                style: Theme.of(context).textTheme.titleSmall),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Text('Gelecek sürümler',
+              style: Theme.of(context).textTheme.titleMedium),
+          for (final item in items.where((item) => !item.available))
+            ListTile(
+              enabled: false,
+              leading: Icon(item.icon),
+              title: Text(item.label),
+              subtitle: const Text('Geliştirilecek'),
             ),
         ],
       );
