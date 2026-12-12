@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'catalog_engine.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'ephemeris.dart';
 import 'analysis.dart';
 
@@ -11,6 +12,29 @@ class CatalogWheelPanel extends StatefulWidget {
 }
 class _CatalogWheelPanelState extends State<CatalogWheelPanel>{
  bool stars=true,asteroids=true,lines=true; final hidden=<String>{};
+ Future<void> info(CatalogPosition p) async {
+ final prefs=await SharedPreferences.getInstance();
+ final key='catalog.info.v1.${p.entry.key}';
+ final notes=TextEditingController(text:prefs.getString('$key.notes')??'');
+ final tr=TextEditingController(text:prefs.getString('$key.tr')??'');
+ final en=TextEditingController(text:prefs.getString('$key.en')??'');
+ try{
+ if(!mounted)return;
+ final save=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
+ title:Text(p.entry.name),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+ Text(p.entry.number==null?'Sabit yıldız • ${p.entry.query}':'Asteroit / küçük gezegen No: ${p.entry.number}'),
+ Text('Natal • ${degree(p.longitude)} • ${p.backend}'),
+ const Text('Kaynaklı anahtar kelimeler henüz doğrulanmadı.'),
+ TextField(controller:tr,decoration:const InputDecoration(labelText:'Kişisel Türkçe anahtar kelimeler')),
+ TextField(controller:en,decoration:const InputDecoration(labelText:'Kişisel İngilizce anahtar kelimeler')),
+ TextField(controller:notes,maxLines:3,decoration:const InputDecoration(labelText:'Kişisel notlar'))
+ ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Kapat')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Kaydet'))]));
+ if(save==true){
+ final ok=await prefs.setString('$key.tr',tr.text)&await prefs.setString('$key.en',en.text)&await prefs.setString('$key.notes',notes.text);
+ if(!ok&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Notlar tamamen kaydedilemedi')));
+ }
+ }finally{notes.dispose();tr.dispose();en.dispose();}
+ }
  @override Widget build(BuildContext context){
  final visible=widget.report.positions.where((p)=>!hidden.contains(p.entry.key)&&(p.entry.number==null?stars:asteroids)).toList();
  final links=<Aspect>[];
@@ -28,7 +52,7 @@ class _CatalogWheelPanelState extends State<CatalogWheelPanel>{
  SizedBox(height:380,child:InteractiveViewer(maxScale:5,child:CustomPaint(painter:CatalogWheelPainter(widget.chart,visible,lines?links:[])))),
  const Text('A: asteroid, Y: yıldız. Numaralar aşağıdaki listeye karşılık gelir. Çizgiler gerçek boylamlara bağlıdır.'),
  ExpansionTile(title:const Text('Gösterge görünürlüğü'),children:[for(final p in widget.report.positions)CheckboxListTile(value:!hidden.contains(p.entry.key),title:Text(p.entry.name),onChanged:(v)=>setState((){if(v==true){hidden.remove(p.entry.key);}else{hidden.add(p.entry.key);}}))]),
- ExpansionTile(title:const Text('Harita anahtarı'),children:[for(var i=0;i<visible.length;i++)ListTile(title:Text('${visible[i].entry.number==null?'Y':'A'}${i+1} • ${visible[i].entry.name}'),subtitle:Text(degree(visible[i].longitude)))]),
+ ExpansionTile(title:const Text('Harita anahtarı'),children:[for(var i=0;i<visible.length;i++)ListTile(title:Text('${visible[i].entry.number==null?'Y':'A'}${i+1} • ${visible[i].entry.name}'),subtitle:Text(degree(visible[i].longitude)),onTap:()=>info(visible[i]))]),
  ExpansionTile(title:Text('Açı tablosu (${links.length})'),children:[SizedBox(height:300,child:ListView.builder(itemCount:links.length,itemBuilder:(context,i){final a=links[i];return ListTile(title:Text('${a.a.name} – ${a.b.name}'),subtitle:Text('${a.angle}° • ${a.phase}'),trailing:Text('${a.orb.toStringAsFixed(3)}°'));}))])]);
  }
 }
