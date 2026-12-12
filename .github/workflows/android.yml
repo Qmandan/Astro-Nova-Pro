@@ -53,6 +53,43 @@ jobs:
           mkdir -p ci-reports
           set -o pipefail
           flutter analyze --no-fatal-infos --no-fatal-warnings lib test 2>&1 | tee ci-reports/analyze.txt
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/catalog-ephemeris
+          key: catalog-ephemeris-short-v1
+      - name: Prepare extended minor planet ephemerides
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,os,subprocess,shutil
+          root=pathlib.Path('assets/ephemeris')
+          cache=pathlib.Path(os.environ['RUNNER_TEMP'])/'catalog-ephemeris'
+          body=pathlib.Path('lib/catalog.dart').read_text().split('const asteroidNames=<int,String>{',1)[1].split('};',1)[0]
+          for n in map(int,re.findall(r"(\d+):'",body)):
+              if n in (1,2,3,4,2060,5145): continue
+              name=f'se{n:05d}s.se1' if n<100000 else f's{n:06d}s.se1'
+              rel=pathlib.Path(f'ast{n//1000}')/name
+              dest=root/rel
+              if dest.exists() or (root/rel.parent/name.replace('s.se1','.se1')).exists(): continue
+              src=cache/rel
+              src.parent.mkdir(parents=True,exist_ok=True)
+              if not src.exists():
+                  url='https://www.astro.com/ftp/swisseph/ephe/'+str(rel)
+                  tmp=src.with_suffix('.tmp')
+                  subprocess.run(['curl','--fail','--location','--retry','2','--max-time','60',url,'-o',str(tmp)],check=True)
+                  tmp.replace(src)
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(src,dest)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('pubspec.yaml')
+          s=p.read_text()
+          for d in sorted(Path('assets/ephemeris').glob('ast*')):
+              line=f'    - {d.as_posix()}/'
+              if d.is_dir() and line not in s.splitlines(): s=s.rstrip()+'\n'+line+'\n'
+          p.write_text(s)
+          PY
+          flutter pub get
       - name: Generate full bundle catalog reference
         run: |
           python3 -m venv "$RUNNER_TEMP/catalog-python"
@@ -60,6 +97,7 @@ jobs:
           "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_catalog_reference.py "$ASTRO_EPHE_PATH"
           "$RUNNER_TEMP/catalog-python/bin/python" -c 'import json; j=json.load(open("validation/catalog_reference.json")); assert len(j["cases"])==51 and not j["errors"] and all(r["accepted"] for r in j["cases"])'
           cp validation/catalog_reference.json ci-reports/catalog_reference.json
+          cp validation/catalog_coverage.json ci-reports/catalog_coverage.json
           echo "ASTRO_CATALOG_REFERENCE=$GITHUB_WORKSPACE/ci-reports/catalog_reference.json" >> "$GITHUB_ENV"
       - name: Generate Swiss planetary reference
         run: |
