@@ -40,7 +40,7 @@ Map<String, String> hamburgElementErrors(String source) {
 
 // Swiss numbers fictional elements by file order. When a row is missing,
 // looking up 40+i without verifying its name silently shifts all later IDs.
-Map<String, List<int>> _hamburgSlots(f.DynamicLibrary lib) {
+Map<String, List<int>> _hamburgSlots(f.DynamicLibrary lib, int recordCount) {
   final nameOf = lib.lookupFunction<
     f.Pointer<f.Char> Function(f.Int32, f.Pointer<f.Char>),
     f.Pointer<f.Char> Function(int, f.Pointer<f.Char>)
@@ -48,7 +48,7 @@ Map<String, List<int>> _hamburgSlots(f.DynamicLibrary lib) {
   final buffer = calloc<f.Char>(256);
   final slots = <String, List<int>>{};
   try {
-    for (var slot = 40; slot < 40 + hamburgNames.length; slot++) {
+    for (var slot = 40; slot < 40 + recordCount; slot++) {
       buffer[0] = 0;
       nameOf(slot, buffer);
       final raw = buffer.cast<Utf8>().toDartString().trim();
@@ -71,7 +71,11 @@ HamburgResult hamburgPoints(
       'seorbel.txt gerekli; varsayılan yörüngeye sessiz geçiş engellendi.',
     );
   // Swiss can use built-in elements for an unreadable file.
-  final sourceErrors = hamburgElementErrors(file.readAsStringSync());
+  final source = file.readAsStringSync();
+  final sourceErrors = hamburgElementErrors(source);
+  final recordCount = source.split('\n').where((line) =>
+      line.split('#').first.trim().isNotEmpty).length;
+  if (recordCount > 960) throw StateError('seorbel.txt kayıt sınırı aşıldı');
   final lib = Ephemeris().lib;
   final p = path.toNativeUtf8();
   final xx = calloc<f.Double>(6), err = calloc<f.Char>(256);
@@ -81,7 +85,7 @@ HamburgResult hamburgPoints(
       void Function(f.Pointer<f.Char>)
     >('swe_set_ephe_path')(p.cast<f.Char>());
     final calc = lib.lookupFunction<CalcN, CalcD>('swe_calc_ut');
-    final slots = _hamburgSlots(lib);
+    final slots = _hamburgSlots(lib, recordCount);
     final points = <Planet>[], errors = <String, String>{};
     final jd = 2440587.5 + utc.millisecondsSinceEpoch / 86400000.0;
     for (final name in hamburgNames) {
