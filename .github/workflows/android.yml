@@ -56,7 +56,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/catalog-ephemeris
-          key: catalog-ephemeris-short-v2
+          key: catalog-ephemeris-short-v3-${{ hashFiles('lib/catalog.dart') }}
+          restore-keys: catalog-ephemeris-short-v3-
       - name: Prepare extended minor planet ephemerides
         run: |
           python3 - <<'PY'
@@ -101,6 +102,21 @@ jobs:
               line=f'    - {d.as_posix()}/'
               if d.is_dir() and line not in s.splitlines(): s=s.rstrip()+'\n'+line+'\n'
           p.write_text(s)
+          PY
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          root=pathlib.Path('assets/ephemeris')
+          manifest=root/'manifest.json'
+          rows=json.loads(manifest.read_text())
+          known={row['path']:row for row in rows}
+          for p in sorted(root.glob('ast*/*.se1')):
+              rel=p.relative_to(root).as_posix()
+              if rel not in known:
+                  data=p.read_bytes()
+                  row={'path':rel,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+                  rows.append(row)
+                  known[rel]=row
+          manifest.write_text(json.dumps(rows,indent=2)+'\n')
           PY
           flutter pub get
       - name: Generate full bundle catalog reference
@@ -154,6 +170,12 @@ jobs:
           python3 - <<'PY'
           import zipfile
           with zipfile.ZipFile('build/app/outputs/flutter-apk/app-debug.apk') as z:
+              import json,hashlib
+              prefix='assets/flutter_assets/assets/ephemeris/'
+              rows=json.loads(z.read(prefix+'manifest.json'))
+              for row in rows:
+                  data=z.read(prefix+row['path'])
+                  assert len(data)==row['size'] and hashlib.sha256(data).hexdigest()==row['sha256'], row['path']
               for abi in ['arm64-v8a','armeabi-v7a','x86_64']:
                   assert f'lib/{abi}/libsweph.so' in z.namelist(), f'Missing native library: {abi}'
           PY
