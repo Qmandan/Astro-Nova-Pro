@@ -5,9 +5,9 @@ on:
       build_apk:
         description: Build Android APK after tests
         type: boolean
-        default: true
+        default: false
   push:
-    branches: [main, master]
+    branches: [main, master, audit-19-workbench]
     tags: ['v*']
 concurrency:
   group: astro-ci-${{ github.ref }}
