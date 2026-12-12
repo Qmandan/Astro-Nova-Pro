@@ -145,6 +145,12 @@ jobs:
             curl --fail --location --retry 3 "$base/linux_p1550p2650.440" -o "$RUNNER_TEMP/jpl/de440.eph" || curl --fail --location --retry 3 "$base/de440.eph" -o "$RUNNER_TEMP/jpl/de440.eph"
           fi
           echo "29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062  $RUNNER_TEMP/jpl/de440.eph" | sha256sum -c -
+          # A JPL session cannot rely on the previous Swiss star cache.
+          # Stage the same verified auxiliary data before the strict matrix.
+          for file in sefstars.txt seas_18.se1; do
+            cp "$ASTRO_EPHE_PATH/$file" "$RUNNER_TEMP/jpl/$file"
+            cmp "$ASTRO_EPHE_PATH/$file" "$RUNNER_TEMP/jpl/$file"
+          done
           echo "ASTRO_JPL_PATH=$RUNNER_TEMP/jpl" >> "$GITHUB_ENV"
           echo "ASTRO_JPL_FILE=de440.eph" >> "$GITHUB_ENV"
       - name: Generate house reference matrix
