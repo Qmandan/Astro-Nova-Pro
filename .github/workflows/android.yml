@@ -9,6 +9,9 @@ on:
   push:
     branches: [main, master]
     tags: ['v*']
+concurrency:
+  group: astro-ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push' }}
 permissions:
   contents: read
 jobs:
@@ -62,11 +65,17 @@ jobs:
         run: |
           "$RUNNER_TEMP/catalog-python/bin/python" validation/generate_planet_reference.py "$ASTRO_EPHE_PATH" ci-reports/planet_reference.json
           echo "ASTRO_PLANET_REFERENCE=$GITHUB_WORKSPACE/ci-reports/planet_reference.json" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/jpl/de440.eph
+          key: de440-29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062
       - name: Download and verify DE440 reference data
         run: |
           mkdir -p "$RUNNER_TEMP/jpl"
           base="https://github.com/Qmandan/Astro-Nova-Pro/releases/download/ephemeris-de440-v1"
-          curl --fail --location --retry 3 "$base/linux_p1550p2650.440" -o "$RUNNER_TEMP/jpl/de440.eph" || curl --fail --location --retry 3 "$base/de440.eph" -o "$RUNNER_TEMP/jpl/de440.eph"
+          if ! echo "29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062  $RUNNER_TEMP/jpl/de440.eph" | sha256sum -c --status; then
+            curl --fail --location --retry 3 "$base/linux_p1550p2650.440" -o "$RUNNER_TEMP/jpl/de440.eph" || curl --fail --location --retry 3 "$base/de440.eph" -o "$RUNNER_TEMP/jpl/de440.eph"
+          fi
           echo "29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062  $RUNNER_TEMP/jpl/de440.eph" | sha256sum -c -
           echo "ASTRO_JPL_PATH=$RUNNER_TEMP/jpl" >> "$GITHUB_ENV"
           echo "ASTRO_JPL_FILE=de440.eph" >> "$GITHUB_ENV"
@@ -101,10 +110,12 @@ jobs:
         with:
           name: Astro-Nova-Pro-APK
           path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: CI-test-logs
           path: ci-reports/
+          retention-days: 7
           if-no-files-found: warn
