@@ -73,10 +73,23 @@ jobs:
               src=cache/rel
               src.parent.mkdir(parents=True,exist_ok=True)
               if not src.exists():
-                  url='https://www.astro.com/ftp/swisseph/ephe/'+str(rel)
                   tmp=src.with_suffix('.tmp')
-                  subprocess.run(['curl','--fail','--location','--retry','2','--max-time','60',url,'-o',str(tmp)],check=True)
-                  tmp.replace(src)
+                  bases=['https://www.astro.com/ftp/swisseph/ephe/','https://raw.githubusercontent.com/aloistr/swisseph/master/ephe/']
+                  found=False
+                  for candidate in (rel,rel.with_name(name.replace('s.se1','.se1'))):
+                      for base in bases:
+                          result=subprocess.run(['curl','--fail','--location','--retry','1','--max-time','45',base+str(candidate),'-o',str(tmp)])
+                          if result.returncode==0 and tmp.stat().st_size>1024:
+                              src=cache/candidate
+                              dest=root/candidate
+                              tmp.replace(src)
+                              found=True
+                              break
+                      if found: break
+                  if not found:
+                      print(f'AUDIT-11 unavailable ephemeris: {n}',flush=True)
+                      tmp.unlink(missing_ok=True)
+                      continue
               dest.parent.mkdir(parents=True,exist_ok=True)
               shutil.copyfile(src,dest)
           PY
