@@ -93,7 +93,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
  ]);
 
 
- Future<void> scanDates(UranianFormula formula,String? target) async {
+ Future<void> scanDates(UranianFormula formula,String? target,{double displayScale=1}) async {
   final run=widget.scan;
   if(run==null)return;
   final now=DateTime.now().toUtc();
@@ -123,13 +123,14 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
    if(!mounted)return;
    await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:Text('${result.contacts.length} temas'),content:SizedBox(width:400,height:400,child:ListView(children:[
     Text('Eksiksizlik doğrulanmadı. Belirsiz bölge: ${result.uncertaintyRegions.length}'),
-    for(final c in result.contacts)ListTile(title:Text(c.utc.toIso8601String()),subtitle:Text(const {UranianContactKind.exact:'Kesin açı',UranianContactKind.ingress:'Orb giriş',UranianContactKind.egress:'Orb çıkış',UranianContactKind.tangent:'Teğet',UranianContactKind.boundary:'Tarama sınırı'}[c.kind]!),trailing:Text('${(((c.level+formula.dial/2)%formula.dial)-formula.dial/2).abs().toStringAsFixed(4)}°')),
+    for(final c in result.contacts)ListTile(title:Text(c.utc.toIso8601String()),subtitle:Text(const {UranianContactKind.exact:'Kesin açı',UranianContactKind.ingress:'Orb giriş',UranianContactKind.egress:'Orb çıkış',UranianContactKind.tangent:'Teğet',UranianContactKind.boundary:'Tarama sınırı'}[c.kind]!),trailing:Text('${((((c.level+formula.dial/2)%formula.dial)-formula.dial/2).abs()/displayScale).toStringAsFixed(4)}°')),
     for(final r in result.uncertaintyRegions)Text('${r.$1} – ${r.$2}')
    ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Kapat'))]));
   }catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Tarama başarısız: $e')));}
   finally{if(mounted)setState(()=>busy=false);}
  }
  static const labels={UranianPreset.contact:'A = B',UranianPreset.midpointContact:'A = B/C',UranianPreset.midpointPair:'A/B = C/D',UranianPreset.equalSums:'A + B = C + D',UranianPreset.equalDifferences:'A − B = C − D',UranianPreset.planetPicture:'A + B − C = D',UranianPreset.reflection:'2A − B = C'};
+ double midpointPresetScale(UranianPreset p)=>p==UranianPreset.midpointContact||p==UranianPreset.midpointPair?2:1;
  int arity(UranianPreset p)=>p==UranianPreset.contact?2:p==UranianPreset.midpointContact||p==UranianPreset.reflection?3:4;
  @override Widget build(BuildContext context){
   final ids=widget.positions.keys.toList()..sort();
@@ -151,7 +152,7 @@ class _UranianFormulaPanelState extends State<UranianFormulaPanel>{
     DropdownButton<double>(value:dial,items:[11.25,22.5,45.0,90.0,180.0,360.0].map((d)=>DropdownMenuItem(value:d,child:Text('$d°'))).toList(),onChanged:(d)=>setState(()=>dial=d!)),
     Text('Orb: ${orb.toStringAsFixed(2)}°'),Slider(value:orb,min:0,max:3,divisions:60,onChanged:(v)=>setState(()=>orb=v)),
     Text(status),
-    if(widget.scan!=null)OutlinedButton(onPressed:busy?null:() async {try{await scanDates(buildUranianPreset(preset!,presetIds,dial:dial,orb:orb),null);}catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}},child:const Text('Tarih aralığında tara'))
+    if(widget.scan!=null)OutlinedButton(onPressed:busy?null:() async {try{await scanDates(buildUranianPreset(preset!,presetIds,dial:dial,orb:orb),null,displayScale:midpointPresetScale(preset!));}catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('$e')));}},child:const Text('Tarih aralığında tara'))
    ]);
   }
   UranianFormula? formula;
