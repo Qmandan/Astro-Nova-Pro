@@ -5,6 +5,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'ephemeris.dart';
 import 'analysis.dart';
 
+// Short interpretive summaries, not scientific claims. English is our translation.
+const catalogKeywordSources=<int,(String,String,String)>{
+ 1:('Bakım, beslenme, yetiştirme','Care, nourishment, nurturing','§11, s. 92–93'),
+ 3:('Evlilik, ortaklık, ilişkide eşitlik','Marriage, partnership, relationship equality','§23, s. 97–98'),
+ 6:('Hizmet, destek, uyum','Service, support, adaptation','§21, s. 96–97'),
+ 16:('İçgörü, hassasiyet, duygusal iyileşme','Insight, sensitivity, emotional healing','§49, s. 107'),
+ 433:('Aşk, tutku, arzu','Love, passion, desire','§19, s. 96'),
+ 1221:('Kabullenme, sevgi, kişisel sınırlar','Acceptance, love, personal boundaries','§3, s. 89'),
+ 2060:('Rehberlik, iyileşme, deneyim','Guidance, healing, experience','§12, s. 93'),
+};
 class CatalogWheelPanel extends StatefulWidget {
  final ChartData chart; final CatalogReport report; final double starOrb, asteroidOrb;
  const CatalogWheelPanel({super.key,required this.chart,required this.report,required this.starOrb,required this.asteroidOrb});
@@ -24,7 +34,12 @@ class _CatalogWheelPanelState extends State<CatalogWheelPanel>{
  title:Text(p.entry.name),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
  Text(p.entry.number==null?'Sabit yıldız • ${p.entry.query}':'Asteroit / küçük gezegen No: ${p.entry.number}'),
  Text('Natal • ${degree(p.longitude)} • ${p.backend}'),
- const Text('Kaynaklı anahtar kelimeler henüz doğrulanmadı.'),
+ if(catalogKeywordSources[p.entry.number] case final source?)...[
+ Text('Kaynaklı TR: ${source.$1}'),
+ Text('EN (çeviri): ${source.$2}'),
+ Text('Uranyen Kitapçık • ${source.$3}'),
+ const Text('Astrolojik yorum geleneği; bilimsel öngörü değildir.'),
+ ]else const Text('Kaynaklı anahtar kelimeler henüz doğrulanmadı.'),
  TextField(controller:tr,decoration:const InputDecoration(labelText:'Kişisel Türkçe anahtar kelimeler')),
  TextField(controller:en,decoration:const InputDecoration(labelText:'Kişisel İngilizce anahtar kelimeler')),
  TextField(controller:notes,maxLines:3,decoration:const InputDecoration(labelText:'Kişisel notlar'))
