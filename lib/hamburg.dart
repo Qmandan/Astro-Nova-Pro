@@ -8,6 +8,36 @@ class HamburgResult {
  final List<Planet> points; final Map<String,String> errors;
  HamburgResult(this.points,this.errors);
 }
+// Pinned Witte/Sieggruen–Neely elements from the bundled seorbel.txt.
+// Validate each record independently, including records outside the first eight.
+const _trustedHamburgElements = <String, String>{
+  'Cupido': 'J1900,J1900,163.7409,40.99837,0.00460,171.4333,129.8325,1.0833',
+  'Hades': 'J1900,J1900,27.6496,50.66744,0.00245,148.1796,161.3339,1.0500',
+  'Zeus': 'J1900,J1900,165.1232,59.21436,0.00120,299.0440,0.0000,0.0000',
+  'Kronos': 'J1900,J1900,169.0193,64.81690,0.00305,208.8801,0.0000,0.0000',
+  'Apollon': 'J1900,J1900,138.0533,70.29949,0.00000,0.0000,0.0000,0.0000',
+  'Admetos': 'J1900,J1900,351.3350,73.62765,0.00000,0.0000,0.0000,0.0000',
+  'Vulkanus': 'J1900,J1900,55.8983,77.25568,0.00000,0.0000,0.0000,0.0000',
+  'Poseidon': 'J1900,J1900,165.5163,83.66907,0.00000,0.0000,0.0000,0.0000',
+};
+
+Map<String, String> hamburgElementErrors(String source) {
+  final records = <String, List<String>>{};
+  for (final line in source.split('\n')) {
+    final fields = line.split('#').first.split(',').map((s) => s.trim()).toList();
+    if (fields.length < 9) continue;
+    final name = fields[8] == 'Vulcanus' ? 'Vulkanus' : fields[8];
+    if (!_trustedHamburgElements.containsKey(name)) continue;
+    (records[name] ??= []).add(fields.length == 9 ? fields.take(8).join(',') : '');
+  }
+  return {
+    for (final entry in _trustedHamburgElements.entries)
+      if (records[entry.key]?.length != 1 ||
+          records[entry.key]!.single != entry.value)
+        entry.key: 'seorbel.txt • kaynak kaydı eksik, yinelenmiş veya değiştirilmiş',
+  };
+}
+
 // Swiss numbers fictional elements by file order. When a row is missing,
 // looking up 40+i without verifying its name silently shifts all later IDs.
 Map<String, List<int>> _hamburgSlots(f.DynamicLibrary lib) {
@@ -41,7 +71,7 @@ HamburgResult hamburgPoints(
       'seorbel.txt gerekli; varsayılan yörüngeye sessiz geçiş engellendi.',
     );
   // Swiss can use built-in elements for an unreadable file.
-  file.openSync().closeSync();
+  final sourceErrors = hamburgElementErrors(file.readAsStringSync());
   final lib = Ephemeris().lib;
   final p = path.toNativeUtf8();
   final xx = calloc<f.Double>(6), err = calloc<f.Char>(256);
@@ -55,6 +85,10 @@ HamburgResult hamburgPoints(
     final points = <Planet>[], errors = <String, String>{};
     final jd = 2440587.5 + utc.millisecondsSinceEpoch / 86400000.0;
     for (final name in hamburgNames) {
+      if (sourceErrors.containsKey(name)) {
+        errors[name] = sourceErrors[name]!;
+        continue;
+      }
       final ids = slots[name];
       if (ids == null || ids.length != 1) {
         errors[name] =
