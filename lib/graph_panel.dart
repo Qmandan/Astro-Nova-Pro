@@ -26,7 +26,7 @@ class _GraphPanelState extends State<GraphPanel>{
    ...sample.positions,
    for(final m in midpoints([for(final e in sample.positions.entries)Planet(e.key,e.value,0)]))
     '${m.a.name}/${m.b.name}':m.longitude,
-   if(dial==360)for(final m in midpoints([for(final e in sample.positions.entries)Planet(e.key,e.value,0)]))
+   if(180%dial!=0)for(final m in midpoints([for(final e in sample.positions.entries)Planet(e.key,e.value,0)]))
     '${m.a.name}/${m.b.name} karşı':m.opposite
   })];
  }
@@ -35,7 +35,7 @@ class _GraphPanelState extends State<GraphPanel>{
   if(reference)...widget.natal.planets,
   if(midpointReference)for(final m in midpoints(widget.natal.planets.where((p)=>names.contains(p.name)).toList()))...[
    Planet('${m.a.name}/${m.b.name}',m.longitude,0),
-   if(dial==360)Planet('${m.a.name}/${m.b.name} karşı',m.opposite,0)
+   if(180%dial!=0)Planet('${m.a.name}/${m.b.name} karşı',m.opposite,0)
   ]
  ];
  @override Widget build(BuildContext context)=>ExpansionTile(title:const Text('Grafik efemeris / Time Maps'),children:[
@@ -53,7 +53,7 @@ class GraphPainter extends CustomPainter{
  for(var i=0;i<=6;i++){final d=dial*i/6; c.drawLine(Offset(40,y(d)),Offset(40+w,y(d)),Paint()..color=Colors.white24);label('${d.toStringAsFixed(0)}°',Offset(0,y(d)-5));}
  for(var i=0;i<=3;i++){final t=samples.first.utc.add(Duration(milliseconds:total*i~/3));c.drawLine(Offset(x(t),12),Offset(x(t),12+h),Paint()..color=Colors.white12);label('${t.day}/${t.month}',Offset(x(t)-10,16+h));}
  for(final p in natal){final yy=y(foldLongitude(p.longitude,dial));final pen=Paint()..color=Colors.white38;if(p.name.contains('/')){for(double xx=40;xx<40+w;xx+=8){c.drawLine(Offset(xx,yy),Offset(xx+4>40+w?40+w:xx+4,yy),pen);}}else{c.drawLine(Offset(40,yy),Offset(40+w,yy),pen);}}
- for(var n=0;n<names.length;n++){final p=Paint()..color=graphColors[n%graphColors.length]..strokeWidth=names[n].contains('/')?0.8:1.5;for(var i=1;i<samples.length;i++){final a=samples[i-1],b=samples[i];final u=a.positions[names[n]],v=b.positions[names[n]];if(u==null||v==null)continue;final xa=x(a.utc),dx=x(b.utc)-xa;for(final seg in dialSegments(u,v,dial)){c.drawLine(Offset(xa+dx*seg[0],y(seg[1])),Offset(xa+dx*seg[2],y(seg[3])),p);}}}
+ for(var n=0;n<names.length;n++){final p=Paint()..color=graphColors[n%graphColors.length]..strokeWidth=names[n].contains('/')?0.8:1.5;for(var i=1;i<samples.length;i++){final a=samples[i-1],b=samples[i];final u=a.positions[names[n]],v=b.positions[names[n]];if(u==null||v==null)continue;final xa=x(a.utc),dx=x(b.utc)-xa;final midpoint=names[n].contains('/');final adjusted=midpoint&&dial!=360&&180%dial==0&&dialDistance(u,v,360)>90?normalize(v+180,360):v;if(midpoint&&(dialDistance(u,adjusted,360)>=dial||dialDistance(u,adjusted,360)>90))continue;for(final seg in dialSegments(u,adjusted,dial)){c.drawLine(Offset(xa+dx*seg[0],y(seg[1])),Offset(xa+dx*seg[2],y(seg[3])),p);}}}
  }
  @override bool shouldRepaint(covariant GraphPainter old)=>true;
 }
