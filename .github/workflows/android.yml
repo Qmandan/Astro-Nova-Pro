@@ -56,7 +56,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/catalog-ephemeris
-          key: catalog-ephemeris-short-v1
+          key: catalog-ephemeris-short-v2
       - name: Prepare extended minor planet ephemerides
         run: |
           python3 - <<'PY'
@@ -74,7 +74,7 @@ jobs:
               src.parent.mkdir(parents=True,exist_ok=True)
               if not src.exists():
                   tmp=src.with_suffix('.tmp')
-                  bases=['https://www.astro.com/ftp/swisseph/ephe/','https://raw.githubusercontent.com/aloistr/swisseph/master/ephe/']
+                  bases=['https://ephe.scryr.io/ephe/']
                   found=False
                   for candidate in (rel,rel.with_name(name.replace('s.se1','.se1'))):
                       for base in bases:
