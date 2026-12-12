@@ -15,6 +15,10 @@ import 'graph_panel.dart';
 import 'dynamic_panel.dart';
 import 'extra_panel.dart';
 import 'dart:convert';
+import 'dart:isolate';
+import 'package:file_picker/file_picker.dart';
+import 'profiles.dart';
+export 'profiles.dart' show normalizeBirthInput, displayBirthInput;
 import 'chart_wheel.dart';
 export 'chart_wheel.dart' show Wheel;
 import 'package:flutter/material.dart';
@@ -30,20 +34,6 @@ import 'hamburg_panel.dart';
 import 'primary_panel.dart';
 import 'predictive_panel.dart';
 import 'relationship_panel.dart';
-
-String normalizeBirthInput(String raw) {
-  final m = RegExp(
-    r'^(\d{2})\.(\d{2})\.(\d{4})\s*-\s*(\d{2}):(\d{2})$',
-  ).firstMatch(raw.trim());
-  return m == null ? raw.trim() : '${m[3]}-${m[2]}-${m[1]} ${m[4]}:${m[5]}';
-}
-
-String displayBirthInput(String raw) {
-  final m = RegExp(
-    r'^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$',
-  ).firstMatch(raw.trim());
-  return m == null ? raw : '${m[3]}.${m[2]}.${m[1]} - ${m[4]}:${m[5]}';
-}
 
 late final HistoricalTime historicalTime;
 Future<void> main() async {
@@ -111,7 +101,36 @@ class _HomeState extends State<Home> {
     135: 2,
     150: 3,
   };
-  List<Map<String, dynamic>> profiles = [];
+  ProfileBook book = ProfileBook([], null);
+  bool locked = true, writing = false, starsOnly = false;
+  String query = '';
+  final group = TextEditingController();
+  final requests = Revision();
+  BirthInput get input =>
+      BirthInput(fields.map((e) => e.text).toList(), calendar, historicalTime);
+  DateTime wallTime() => input.wallTime();
+  DateTime utc() => input.utc();
+  void invalidate() {
+    requests.next();
+    data = null;
+    message = '';
+  }
+
+  void fill() {
+    final row = book.current;
+    for (var i = 0; i < fields.length; i++) {
+      final v =
+          row == null
+              ? (i == 2 ? 'Europe/Istanbul' : '')
+              : row['fields'][i] as String;
+      fields[i].text = i == 1 ? displayBirthInput(v) : v;
+    }
+    group.text = row?['group'] ?? '';
+    system = row?['system'] ?? 'P';
+    calendar = CivilCalendar.values.byName(row?['calendar'] ?? 'gregorian');
+    invalidate();
+  }
+
   CivilCalendar calendar = CivilCalendar.gregorian;
   String system = 'P', message = '';
   ChartData? data;
@@ -151,10 +170,9 @@ class _HomeState extends State<Home> {
         );
         jpl.text = p.getString('jplFile') ?? 'de431.eph';
         try {
-          profiles =
-              (jsonDecode(p.getString('profiles') ?? '[]') as List)
-                  .map((x) => Map<String, dynamic>.from(x as Map))
-                  .toList();
+          book = ProfileBook.read(p);
+          fill();
+          locked = false;
         } catch (_) {
           message = 'Profil verisi okunamadı.';
         }
@@ -171,7 +189,7 @@ class _HomeState extends State<Home> {
 
   Future<void> persist() async {
     final p = await SharedPreferences.getInstance();
-    await p.setString('profiles', jsonEncode(profiles));
+
     await p.setBool('ai', ai);
     await p.setBool('meanHouses', meanHouses);
     await p.setString('engine', mode.name);
@@ -180,55 +198,76 @@ class _HomeState extends State<Home> {
     await p.setString('nodeMode', nodeMode.name);
   }
 
+  Future<void> updateBook(ProfileBook next, {bool reload = true}) async {
+    if (locked || writing) return;
+    setState(() => writing = true);
+    try {
+      await next.write(await SharedPreferences.getInstance());
+      if (mounted)
+        setState(() {
+          book = next;
+          if (reload) fill();
+          message = 'Profil listesi güncellendi.';
+        });
+    } catch (_) {
+      if (mounted) setState(() => message = 'Profil listesi yazılamadı.');
+    } finally {
+      if (mounted) setState(() => writing = false);
+    }
+  }
+
   void save() {
-    if (fields[0].text.trim().isEmpty) {
-      setState(() => message = 'Profil adı gerekli.');
-      return;
+    try {
+      input.validate();
+      updateBook(book.upsert(input, system, group.text.trim()));
+    } on FormatException catch (e) {
+      setState(() => message = e.message);
     }
-    setState(() {
-      profiles.add({
-        'fields': fields.map((f) => f.text).toList(),
-        'system': system,
-        'calendar': calendar.name,
-      });
-    });
-    persist();
   }
 
-  DateTime wallTime() {
-    final raw = fields[1].text.trim();
-    final m = RegExp(
-      r'^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$',
-    ).firstMatch(normalizeBirthInput(raw));
-    if (m == null) throw FormatException('Tarih biçimi: GG.AA.YYYY - SS:DD');
-    final v = List.generate(5, (i) => int.parse(m.group(i + 1)!));
-    return calendarWallTime(
-      v[0],
-      v[1],
-      v[2],
-      hour: v[3],
-      minute: v[4],
-      calendar: calendar,
+  Future<void> restore() async {
+    final original = book;
+    try {
+      final file = await FilePicker.platform.pickFiles(
+        withData: true,
+        type: FileType.custom,
+        allowedExtensions: ['json'],
+      );
+      if (file == null || !mounted || book != original) return;
+      final bytes = file.files.single.bytes!;
+      if (bytes.length > 10000000) throw const FormatException();
+      final next = book.merge(utf8.decode(bytes), historicalTime);
+      await updateBook(next, reload: next.active != book.active);
+    } catch (_) {
+      if (mounted)
+        setState(
+          () =>
+              message =
+                  'Geçersiz veya çakışan yedek. Mevcut profiller korundu.',
+        );
+    }
+  }
+
+  Future<void> remove(String id) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder:
+          (c) => AlertDialog(
+            title: const Text('Profil ve kişisel not silinsin mi?'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(c, false),
+                child: const Text('Vazgeç'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(c, true),
+                child: const Text('Sil'),
+              ),
+            ],
+          ),
     );
-  }
-
-  DateTime utc() {
-    final wall = wallTime();
-    if (fields[6].text.trim().isNotEmpty) {
-      final offset = int.parse(fields[6].text);
-      if (offset.abs() > 840) throw FormatException('UTC farkı geçersiz.');
-      return wall.subtract(Duration(minutes: offset));
-    }
-    final matches = historicalTime.candidates(wall, fields[2].text.trim());
-    if (matches.isEmpty)
-      throw FormatException(
-        'Bu yerel saat mevcut değil (saat ileri alınmış olabilir). Tarihi kontrol edin.',
-      );
-    if (matches.length > 1)
-      throw FormatException(
-        'Yerel saat iki kez yaşandı. UTC seçenekleri: ${matches.map((t) => t.toIso8601String()).join(" / ")}. Manuel UTC farkını dakika olarak girin.',
-      );
-    return matches.single;
+    if (ok == true && mounted)
+      await updateBook(book.remove(id), reload: id == book.active);
   }
 
   Future<void> prepareOffline() async {
@@ -247,41 +286,40 @@ class _HomeState extends State<Home> {
   }
 
   Future<void> calculate() async {
-    final dir = await EphemerisStore.directory();
-    if (!mounted) return;
-    setState(() {
-      data = null;
-      message = '';
-      try {
-        final lat = double.parse(fields[3].text),
-            lon = double.parse(fields[4].text);
-        if (!lat.isFinite ||
-            !lon.isFinite ||
-            lat.abs() >= 90 ||
-            lon.abs() > 180)
-          throw FormatException('Koordinatlar geçersiz.');
-        final t = utc();
-        data = Ephemeris().calculate(
-          t,
-          lat,
-          lon,
-          system,
-          mode: mode,
-          path: dir.path,
-          jplFile: jpl.text.trim(),
-          ayanamsa: ayanamsa,
-          nodeMode: nodeMode,
-          meanHouses: meanHouses,
-        );
-        message = 'UTC: ${t.toIso8601String()} • ${mode.name}';
-      } catch (e) {
-        message = e.toString();
-      }
-    });
+    setState(invalidate);
+    final token = requests.next();
+    try {
+      final t = utc(),
+          lat = double.parse(fields[3].text),
+          lon = double.parse(fields[4].text),
+          house = system;
+      if (!lat.isFinite || !lon.isFinite || lat.abs() >= 90 || lon.abs() > 180)
+        throw const FormatException('Koordinatlar geçersiz.');
+      final dir = await EphemerisStore.directory();
+      if (!mounted || !requests.accept(token)) return;
+      final settings = EngineSettings(
+        mode: mode,
+        path: dir.path,
+        jplFile: jpl.text.trim(),
+        ayanamsa: ayanamsa,
+        nodeMode: nodeMode,
+        meanHouses: meanHouses,
+      );
+      final result = await natalWorker(settings, t, lat, lon, house);
+      if (mounted && requests.accept(token))
+        setState(() {
+          data = result;
+          message = 'UTC $t • ${mode.name}';
+        });
+    } catch (e) {
+      if (mounted && requests.accept(token))
+        setState(() => message = e.toString());
+    }
   }
 
   @override
   void dispose() {
+    group.dispose();
     jpl.dispose();
     for (final f in fields) {
       f.dispose();
@@ -317,7 +355,7 @@ class _HomeState extends State<Home> {
             fields[3].text = city.lat.toString();
             fields[4].text = city.lon.toString();
             fields[6].clear();
-            data = null;
+            invalidate();
             message = 'Seçilen yer: ${city.name}, ${city.country}';
           });
         },
@@ -337,7 +375,7 @@ class _HomeState extends State<Home> {
             fields[4].text = '${c[1]}';
             fields[2].text = '${c[2]}';
             fields[6].clear();
-            data = null;
+            invalidate();
           });
         },
       ),
@@ -357,7 +395,7 @@ class _HomeState extends State<Home> {
           if (v != null)
             setState(() {
               calendar = v;
-              data = null;
+              invalidate();
             });
         },
       ),
@@ -374,7 +412,7 @@ class _HomeState extends State<Home> {
             helperMaxLines: 2,
           ),
           onChanged: (_) {
-            if (data != null) setState(() => data = null);
+            setState(invalidate);
           },
         ),
       DropdownButton<String>(
@@ -388,7 +426,7 @@ class _HomeState extends State<Home> {
         onChanged:
             (v) => setState(() {
               system = v!;
-              data = null;
+              invalidate();
             }),
       ),
       DropdownButton<EphemerisMode>(
@@ -401,7 +439,7 @@ class _HomeState extends State<Home> {
           if (v == null) return;
           setState(() {
             mode = v;
-            data = null;
+            invalidate();
           });
           persist();
         },
@@ -423,7 +461,7 @@ class _HomeState extends State<Home> {
           if (v == null) return;
           setState(() {
             ayanamsa = Ayanamsa.values.where((a) => a.name == v).firstOrNull;
-            data = null;
+            invalidate();
           });
           persist();
         },
@@ -437,7 +475,7 @@ class _HomeState extends State<Home> {
         onChanged: (v) {
           setState(() {
             meanHouses = v;
-            data = null;
+            invalidate();
           });
           persist();
         },
@@ -458,7 +496,7 @@ class _HomeState extends State<Home> {
           if (v == null) return;
           setState(() {
             nodeMode = v;
-            data = null;
+            invalidate();
           });
           persist();
         },
@@ -468,7 +506,7 @@ class _HomeState extends State<Home> {
           controller: jpl,
           decoration: const InputDecoration(labelText: 'JPL dosya adı'),
           onChanged: (_) {
-            setState(() => data = null);
+            setState(invalidate);
             persist();
           },
         ),
@@ -495,7 +533,7 @@ class _HomeState extends State<Home> {
                     if (mounted)
                       setState(() {
                         message = result;
-                        data = null;
+                        invalidate();
                       });
                   } catch (e) {
                     if (mounted) setState(() => message = 'Kurulum hatası: $e');
@@ -516,40 +554,95 @@ class _HomeState extends State<Home> {
         onPressed: installing || preparing ? null : calculate,
         child: const Text('Haritayı hesapla'),
       ),
-      OutlinedButton(onPressed: save, child: const Text('Yeni profil kaydet')),
-      ExpansionTile(
-        title: Text('Kayıtlı profiller (${profiles.length})'),
-        children: [
-          for (var i = 0; i < profiles.length; i++)
-            ListTile(
-              title: Text('${profiles[i]['fields'][0]}'),
-              onTap: () {
-                setState(() {
-                  final values = profiles[i]['fields'] as List;
-                  for (var j = 0; j < fields.length; j++) {
-                    fields[j].text =
-                        j == 1
-                            ? displayBirthInput(values[j] as String)
-                            : values[j] as String;
-                  }
-                  system = profiles[i]['system'] as String;
-                  calendar =
-                      profiles[i]['calendar'] == 'julian'
-                          ? CivilCalendar.julian
-                          : CivilCalendar.gregorian;
-                  data = null;
-                });
-              },
-              trailing: IconButton(
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () {
-                  setState(() => profiles.removeAt(i));
-                  persist();
-                },
-              ),
-            ),
-        ],
+      TextField(
+        controller: group,
+        decoration: const InputDecoration(labelText: 'Kişi grubu'),
       ),
+      if (locked)
+        const Text('Profil deposu hazır değil. Mevcut kayıtlar korunuyor.')
+      else
+        AbsorbPointer(
+          absorbing: writing,
+          child: Column(
+            children: [
+              if (writing) const LinearProgressIndicator(),
+              Wrap(
+                children: [
+                  FilledButton(
+                    onPressed: save,
+                    child: Text(
+                      book.active == null
+                          ? 'Yeni profil kaydet'
+                          : 'Profili güncelle',
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => updateBook(ProfileBook(book.rows, null)),
+                    child: const Text('Yeni kişi'),
+                  ),
+                  if (book.active != null)
+                    TextButton(
+                      onPressed: () => setState(fill),
+                      child: const Text('Düzenlemeyi geri al'),
+                    ),
+                ],
+              ),
+              TextField(
+                decoration: const InputDecoration(
+                  labelText: 'Ad veya grup ara',
+                ),
+                onChanged: (v) => setState(() => query = v),
+              ),
+              SwitchListTile(
+                title: const Text('Yalnızca favoriler'),
+                value: starsOnly,
+                onChanged: (v) => setState(() => starsOnly = v),
+              ),
+              for (final row in book.search(query, starsOnly))
+                ListTile(
+                  selected: row['id'] == book.active,
+                  title: Text(row['fields'][0]),
+                  subtitle: Text(row['group']),
+                  onTap: () => updateBook(ProfileBook(book.rows, row['id'])),
+                  leading: IconButton(
+                    tooltip: 'Favori',
+                    icon: Icon(
+                      row['favorite'] ? Icons.star : Icons.star_border,
+                    ),
+                    onPressed:
+                        () => updateBook(book.toggle(row['id']), reload: false),
+                  ),
+                  trailing: IconButton(
+                    tooltip: 'Sil',
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => remove(row['id']),
+                  ),
+                ),
+              const Text(
+                'JSON yedeği kişisel notlar dahil profil bilgilerini açık metin içerir. Güvenli bir konum seçin.',
+              ),
+              Wrap(
+                children: [
+                  TextButton(
+                    onPressed: () async {
+                      try {
+                        await exportText('astro-profiles.json', book.encode());
+                      } catch (_) {
+                        if (mounted)
+                          setState(() => message = 'Yedek yazılamadı.');
+                      }
+                    },
+                    child: const Text('Yedekle'),
+                  ),
+                  TextButton(
+                    onPressed: restore,
+                    child: const Text('Yedekten ekle'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       Text(message),
       ExpansionTile(
         title: const Text('Açı orb ayarları'),
@@ -746,3 +839,11 @@ class _HomeState extends State<Home> {
     ],
   );
 }
+
+Future<ChartData> natalWorker(
+  EngineSettings settings,
+  DateTime t,
+  double lat,
+  double lon,
+  String system,
+) => Isolate.run(() => settings.calculate(Ephemeris(), t, lat, lon, system));
