@@ -81,6 +81,59 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  List<String> birthParts() {
+    final raw = fields[1].text;
+    final normalized = normalizeBirthInput(raw);
+    if (raw.startsWith(' ')) return ['', raw.trim()];
+    final parts = normalized.split(' ');
+    return [parts.first, parts.length == 2 ? parts.last : ''];
+  }
+
+  Widget birthPart(bool time) {
+    final parts = birthParts();
+    final value = parts.length == 2 ? parts[time ? 1 : 0] : '';
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(time ? Icons.schedule : Icons.calendar_today_outlined),
+      title: Text(time ? 'Doğum saati' : 'Doğum tarihi'),
+      subtitle: Text(value.isEmpty ? 'Seçiniz' : value),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () async {
+        var draft = value;
+        final result = await showDialog<String>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(time ? 'Doğum saati' : 'Doğum tarihi'),
+            content: TextFormField(
+              initialValue: value,
+              onChanged: (v) => draft = v,
+              autofocus: true,
+              keyboardType: TextInputType.datetime,
+              decoration: InputDecoration(
+                labelText: time ? 'Saat:Dakika (24 saat)' : 'Yıl-Ay-Gün',
+                hintText: time ? '14:35' : '1985-05-15',
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx),
+                  child: const Text('İptal')),
+              FilledButton(onPressed: () => Navigator.pop(ctx, draft.trim()),
+                  child: const Text('Tamam')),
+            ],
+          ),
+        );
+        if (!mounted || result == null) return;
+        final current = birthParts();
+        final date = time ? current.first : result;
+        final clock = time ? result : (current.length == 2 ? current.last : '');
+        setState(() {
+          fields[1].text = '$date $clock';
+          invalidate();
+        });
+      },
+    );
+  }
+
   final fields = List.generate(7, (_) => TextEditingController());
   final labels = [
     'Profil adı',
@@ -444,21 +497,15 @@ class _HomeState extends State<Home> {
           },
         ),
         for (var i = 0; i < fields.length; i++)
-          TextField(
-            controller: fields[i],
-            decoration: InputDecoration(
-              labelText: labels[i],
-              hintText: i == 1 ? '08.11.1979 - 16:15' : null,
-              helperText:
-                  i == 1
-                      ? 'Gün.Ay.Yıl - Saat:Dakika (doğum yerindeki yerel saat).'
-                      : null,
-              helperMaxLines: 2,
+          if (i == 1) ...[
+            birthPart(false),
+            birthPart(true),
+          ] else
+            TextField(
+              controller: fields[i],
+              decoration: InputDecoration(labelText: labels[i]),
+              onChanged: (_) => setState(invalidate),
             ),
-            onChanged: (_) {
-              setState(invalidate);
-            },
-          ),
         DropdownButton<String>(
           isExpanded: true,
           value: system,
