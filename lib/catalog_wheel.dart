@@ -7,6 +7,13 @@ import 'analysis.dart';
 
 // Short interpretive summaries, not scientific claims. English is our translation.
 const catalogKeywordSources=<int,(String,String,String)>{
+ 2:('Strateji, diplomasi, çözüm üretme','Strategy, diplomacy, problem solving','§36, s. 102–103'),
+ 4:('Adanmışlık, odaklanma, içsel dinginlik','Dedication, focus, inner calm','§59, s. 112–113'),
+ 10:('Hijyen, temizlik, fiziksel bakım','Hygiene, cleanliness, physical care','§27, s. 99'),
+ 57:('Hafıza, anılar, geçmişi hatırlama','Memory, recollection, remembering the past','§37, s. 103'),
+ 80:('Arkadaşlık, ortak değerler, yakınlık','Friendship, shared values, affinity','§50, s. 107–108'),
+ 1181:('Seçim, rekabet, reddedilme','Choice, rivalry, rejection','§35, s. 101–102'),
+ 1566:('Özgürlük, risk, sınırları aşma','Freedom, risk, crossing limits','§28, s. 99'),
  1:('Bakım, beslenme, yetiştirme','Care, nourishment, nurturing','§11, s. 92–93'),
  3:('Evlilik, ortaklık, ilişkide eşitlik','Marriage, partnership, relationship equality','§23, s. 97–98'),
  6:('Hizmet, destek, uyum','Service, support, adaptation','§21, s. 96–97'),
