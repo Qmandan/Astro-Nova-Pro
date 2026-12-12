@@ -49,7 +49,16 @@ class _CatalogWheelPanelState extends State<CatalogWheelPanel>{
  SwitchListTile(title:const Text('Sabit yıldızlar'),value:stars,onChanged:(v)=>setState(()=>stars=v)),
  SwitchListTile(title:const Text('Açı çizgileri'),value:lines,onChanged:(v)=>setState(()=>lines=v)),
  Text('${visible.length} gösterge • ${links.length} açı'),
- SizedBox(height:380,child:InteractiveViewer(maxScale:5,child:CustomPaint(painter:CatalogWheelPainter(widget.chart,visible,lines?links:[])))),
+ SizedBox(height:380,child:InteractiveViewer(maxScale:5,child:LayoutBuilder(builder:(context,box){
+ final painter=CatalogWheelPainter(widget.chart,visible,lines?links:[]);
+ return GestureDetector(behavior:HitTestBehavior.opaque,onTapUp:(event) async {
+ final hits=painter.markerHits.entries.where((e)=>e.value.inflate(6).contains(event.localPosition)).map((e)=>e.key).toList();
+ if(hits.isEmpty)return;
+ if(hits.length==1){await info(hits.single);return;}
+ final chosen=await showDialog<CatalogPosition>(context:context,builder:(ctx)=>SimpleDialog(title:const Text('Gösterge seç'),children:[for(final p in hits)SimpleDialogOption(onPressed:()=>Navigator.pop(ctx,p),child:Text(p.entry.name))]));
+ if(chosen!=null&&mounted)await info(chosen);
+ },child:CustomPaint(size:Size(box.maxWidth,box.maxHeight),painter:painter));
+ }))),
  const Text('A: asteroid, Y: yıldız. Numaralar aşağıdaki listeye karşılık gelir. Çizgiler gerçek boylamlara bağlıdır.'),
  ExpansionTile(title:const Text('Gösterge görünürlüğü'),children:[for(final p in widget.report.positions)CheckboxListTile(value:!hidden.contains(p.entry.key),title:Text(p.entry.name),onChanged:(v)=>setState((){if(v==true){hidden.remove(p.entry.key);}else{hidden.add(p.entry.key);}}))]),
  ExpansionTile(title:const Text('Harita anahtarı'),children:[for(var i=0;i<visible.length;i++)ListTile(title:Text('${visible[i].entry.number==null?'Y':'A'}${i+1} • ${visible[i].entry.name}'),subtitle:Text(degree(visible[i].longitude)),onTap:()=>info(visible[i]))]),
@@ -58,6 +67,7 @@ class _CatalogWheelPanelState extends State<CatalogWheelPanel>{
 }
 class CatalogWheelPainter extends CustomPainter{
  final ChartData chart;final List<CatalogPosition> points;final List<Aspect> links;
+ final markerHits=<CatalogPosition,Rect>{};
  CatalogWheelPainter(this.chart,this.points,this.links);
  @override void paint(Canvas c,Size s){
  final o=s.center(Offset.zero),r=math.min(s.width,s.height)*.46;
@@ -67,10 +77,11 @@ class CatalogWheelPainter extends CustomPainter{
  for(final k in [1.0,.86,.58,.32]){c.drawCircle(o,r*k,stroke);}
  for(var i=0;i<12;i++){c.drawLine(at(i*30,r),at(i*30,r*.86),stroke);text(['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'][i],at(i*30+15,r*.93),Colors.amber,13);c.drawLine(at(chart.houses[i],r*.86),at(chart.houses[i],r*.32),stroke);}
  for(final a in links){c.drawLine(at(a.a.longitude,r*.32),at(a.b.longitude,r*.32),Paint()..color=(a.angle==90||a.angle==180?Colors.redAccent:Colors.lightBlueAccent).withOpacity(.45));}
+ markerHits.clear();
  final occupied=<Rect>[];
- void marker(String label,double lon,Color color,double base){final anchor=at(lon,r*base);c.drawCircle(anchor,2,Paint()..color=color);for(var ring=0;ring<4;ring++){for(final shift in [0,5,-5,10,-10,15,-15,20,-20,25,-25]){final p=at(lon+shift,r*(base-ring*.085));final rect=Rect.fromCenter(center:p,width:label.length*6.5+4,height:14);if(occupied.any((x)=>x.overlaps(rect)))continue;occupied.add(rect);c.drawLine(anchor,p,Paint()..color=color.withOpacity(.5));text(label,p,color,10);return;}}}
+ void marker(String label,double lon,Color color,double base,{CatalogPosition? point}){final anchor=at(lon,r*base);c.drawCircle(anchor,2,Paint()..color=color);for(var ring=0;ring<4;ring++){for(final shift in [0,5,-5,10,-10,15,-15,20,-20,25,-25]){final p=at(lon+shift,r*(base-ring*.085));final rect=Rect.fromCenter(center:p,width:label.length*6.5+4,height:14);if(occupied.any((x)=>x.overlaps(rect)))continue;occupied.add(rect);if(point!=null)markerHits[point]=rect;c.drawLine(anchor,p,Paint()..color=color.withOpacity(.5));text(label,p,color,10);return;}}}
  for(var i=0;i<chart.planets.length;i++){marker(['☉','☽','☿','♀','♂','♃','♄','♅','♆','♇','☊'][i],chart.planets[i].longitude,Colors.amber,.54);}
- for(var i=0;i<points.length;i++){final p=points[i];marker('${p.entry.number==null?'Y':'A'}${i+1}',p.longitude,p.entry.number==null?Colors.cyanAccent:Colors.pinkAccent,.82);}
+ for(var i=0;i<points.length;i++){final p=points[i];marker('${p.entry.number==null?'Y':'A'}${i+1}',p.longitude,p.entry.number==null?Colors.cyanAccent:Colors.pinkAccent,.82,point:p);}
  }
  @override bool shouldRepaint(covariant CatalogWheelPainter old)=>true;
 }
