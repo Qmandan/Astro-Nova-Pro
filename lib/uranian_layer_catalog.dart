@@ -4,12 +4,14 @@ import 'hamburg.dart';
 import 'predictive.dart';
 import 'uranian_factor.dart';
 
+double uranianCatalogLongitude(double x,double? solarArc)=>wrap(x+(solarArc??0));
+
 /// Solar arc uses natal positions plus the same arc as the planetary chart.
 List<UranianFactor> uranianCatalogLayer(UranianLayer layer,DateTime epoch,String path,{Set<String> hamburg=const {},Set<int> asteroids=const {},double? solarArc}){
  if(!epoch.isUtc||hamburg.any((n)=>!hamburgNames.contains(n)))throw ArgumentError('Geçersiz tarih veya Hamburg göstergesi');
  if(layer==UranianLayer.solarArc?(solarArc==null||!solarArc.isFinite):solarArc!=null)throw ArgumentError('Geçersiz güneş yayı');
  final factors=<UranianFactor>[];
- double longitude(double x)=>wrap(x+(solarArc??0));
+ double longitude(double x)=>uranianCatalogLongitude(x,solarArc);
  if(hamburg.isNotEmpty){
   final r=hamburgPoints(epoch,path);
   for(final name in hamburg){

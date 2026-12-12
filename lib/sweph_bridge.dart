@@ -18,6 +18,7 @@ class _SwephBridgePanelState extends State<SwephBridgePanel>{
    await Sweph.init(epheFilesPath:dir.path);
    final engine=Ephemeris();
    final utc=DateTime.utc(2025,1,1);
+   withSwiss(EngineSettings(mode:EphemerisMode.swiss,path:dir.path),(){
    final chart=engine.calculate(utc,38.4237,27.1428,'P',mode:EphemerisMode.swiss,path:dir.path);
    final jd=2440587.5+utc.millisecondsSinceEpoch/86400000.0;
    var maxLon=0.0,maxSpeed=0.0;
@@ -31,6 +32,7 @@ class _SwephBridgePanelState extends State<SwephBridgePanel>{
     if(d>maxLon)maxLon=d;if(v>maxSpeed)maxSpeed=v;
    }
    if(mounted)setState(()=>report='Sweph ${Sweph.swe_version()} / FFI ${engine.version()}\n11 gösterge: en büyük boylam farkı $maxLon°, hız farkı $maxSpeed°/gün.\n${maxLon<=1e-6&&maxSpeed<=1e-6?'Tolerans içinde':'Tolerans dışında'} (bağımsız astronomik doğrulama değildir).');
+   });
   }catch(e){if(mounted)setState(()=>report='Karşılaştırma yapılamadı: $e');}
   finally{if(mounted)setState(()=>busy=false);}
  }

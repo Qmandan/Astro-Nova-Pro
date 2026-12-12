@@ -1,67 +1,270 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'chart_layers.dart';
+import 'analysis.dart';
+import 'midpoints.dart';
 
 /// Display geometry only; all longitudes remain in their original zodiac frame.
-Offset layeredChartPoint(Offset center, double radius, double longitude, double asc) {
+Offset layeredChartPoint(
+  Offset center,
+  double radius,
+  double longitude,
+  double asc,
+) {
   final angle = (180 + asc - longitude) * math.pi / 180;
   return center + Offset(math.cos(angle), math.sin(angle)) * radius;
 }
 
+const dialPeriods = [360.0, 180.0, 90.0, 45.0, 22.5, 11.25];
+double projection(double longitude, double period) =>
+    normalize(longitude, period) * 360 / period;
+
+class WheelHit {
+  final ChartMark mark;
+  final Offset anchor;
+  final Rect? box;
+  final String text;
+  WheelHit(this.mark, this.anchor, this.box, this.text);
+  bool contains(Offset p) =>
+      (p - anchor).distance <= 13 || (box?.inflate(6).contains(p) ?? false);
+}
+
 class LayeredChartWheel extends CustomPainter {
   final ChartLayers data;
-  LayeredChartWheel(this.data);
-  static const colors = [Colors.amber, Colors.lightBlueAccent, Colors.greenAccent];
+  final List<ChartMark> marks;
+  final double period, interval, orb;
+  final double? pointer;
+  final Map<int, double> orbs;
+  final List<Color> palette;
+  static const colors = [
+    Colors.amber,
+    Colors.lightBlueAccent,
+    Colors.greenAccent,
+  ];
+  LayeredChartWheel(
+    this.data, {
+    List<ChartMark>? marks,
+    this.period = 360,
+    this.interval = 90,
+    this.pointer,
+    this.orb = 1,
+    this.orbs = const {},
+    this.palette = colors,
+  }) : marks = List.unmodifiable(marks ?? data.layers.expand(coreMarks));
+  bool contact(ChartMark m) =>
+      pointer != null && dialDistance(pointer!, m.longitude, interval) <= orb;
+  Offset at(Size s, double lon, double r) => layeredChartPoint(
+    s.center(Offset.zero),
+    s.shortestSide * .435 * r,
+    projection(lon, period),
+    projection(data.reference.asc, period),
+  );
+  Size? _layoutSize;
+  List<WheelHit>? _hits;
+
+  // Labels and hit targets share a layout. Unplaced labels retain their anchor.
+  List<WheelHit> layout(Size s) {
+    if (_layoutSize == s) return _hits!;
+    final result = <WheelHit>[];
+    final occupied = _Occupancy();
+    // A label must not cover another factor’s true longitude.
+    for (final m in marks) {
+      final outer =
+          .815 - data.layers.indexOf(m.layer) * (.55 / data.layers.length);
+      occupied.add(
+        Rect.fromCircle(center: at(s, m.longitude, outer - .01), radius: 2),
+      );
+    }
+    final band = .55 / data.layers.length;
+    for (final m in marks) {
+      final outer = .815 - data.layers.indexOf(m.layer) * band;
+      final anchor = at(s, m.longitude, outer - .01);
+      final short =
+          m.symbol.runes.length > 6
+              ? '${String.fromCharCodes(m.symbol.runes.take(5))}…'
+              : m.symbol;
+      final text = '$short${(m.speed ?? 0) < 0 ? "℞" : ""}';
+      Rect? box;
+      for (final delta in [0, 5, -5, 10, -10, 15, -15, 20, -20, 25, -25]) {
+        final pos = at(s, m.longitude + delta * period / 360, outer - band / 2);
+        final rect = Rect.fromCenter(
+          center: pos,
+          width: math.max(17, text.runes.length * 8.0),
+          height: 18,
+        );
+        if (occupied.overlaps(rect)) continue;
+        box = rect;
+        occupied.add(rect);
+        break;
+      }
+      result.add(WheelHit(m, anchor, box, text));
+    }
+    _layoutSize = s;
+    return _hits = List.unmodifiable(result);
+  }
+
+  List<ChartMark> hits(Size s, Offset p) => [
+    for (final hit in layout(s))
+      if (hit.contains(p)) hit.mark,
+  ];
   @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final radius = math.min(size.width, size.height) * .44;
-    if (radius <= 0) return;
-    final asc = data.reference.asc;
-    Offset at(double lon, double fraction) => layeredChartPoint(center, radius * fraction, lon, asc);
-    final outline = Paint()..color = Colors.white54..style = PaintingStyle.stroke;
-    void label(String value, Offset position, Color color, double fontSize) {
-      final painter = TextPainter(text: TextSpan(text: value, style: TextStyle(color: color, fontSize: fontSize)), textDirection: TextDirection.ltr)..layout();
-      painter.paint(canvas, position - Offset(painter.width / 2, painter.height / 2));
-      painter.dispose();
+  void paint(Canvas c, Size s) {
+    final center = s.center(Offset.zero), radius = s.shortestSide * .435;
+    final ref = data.reference;
+    Offset pos(double angle, double r) => at(s, angle, r);
+    final line =
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..color = Colors.white38;
+    void label(String text, Offset at, Color color, [double size = 11]) {
+      final t = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(fontFamily: "Roboto", color: color, fontSize: size),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      t.paint(c, at - Offset(t.width / 2, t.height / 2));
+      t.dispose();
     }
-    canvas.drawCircle(center, radius, outline);
-    canvas.drawCircle(center, radius * .84, outline);
-    const signs = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+
+    for (final r in [1, .83, .265, .19]) {
+      c.drawCircle(center, radius * r, line);
+    }
+    final step = period < 45 ? 0.25 : 1.0;
+    for (var i = 0; i * step < period; i++) {
+      final a = i * step;
+      c.drawLine(
+        pos(a, .83),
+        pos(
+          a,
+          i % 10 == 0
+              ? 0.90
+              : i % 5 == 0
+              ? 0.875
+              : .85,
+        ),
+        line,
+      );
+    }
+    const signs = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
     for (var i = 0; i < 12; i++) {
-      canvas.drawLine(at(i * 30.0, .84), at(i * 30.0, 1), outline);
-      label(signs[i], at(i * 30.0 + 15, .92), Colors.amber, 16);
+      final a = i * period / 12;
+      c.drawLine(pos(a, .83), pos(a, 1), line);
+      label(
+        period == 360 ? signs[i] : '${double.parse(a.toStringAsFixed(4))}°',
+        pos(period == 360 ? a + 15 : a, .945),
+        Colors.amber,
+        period == 360 ? 16 : 9,
+      );
+      if (period != 360) continue;
+      final h = ref.houses[i];
+      c.drawLine(pos(h, .83), pos(h, .19), line);
+      label(
+        '${i + 1}',
+        pos(h + norm(ref.houses[(i + 1) % 12] - h) / 2, .226),
+        Colors.white70,
+        9,
+      );
     }
-    for (final house in data.reference.houses) {
-      canvas.drawLine(at(house, .84), at(house, .24), outline);
+    if (period == 360) {
+      for (final axis in {'ASC': ref.asc, 'MC': ref.mc}.entries) {
+        c.drawLine(
+          pos(axis.value, .83),
+          pos(axis.value + 180, .83),
+          Paint()
+            ..color = Colors.lightBlueAccent
+            ..strokeWidth = 1.3,
+        );
+        label(axis.key, pos(axis.value, 1.065), Colors.white, 9);
+      }
+      for (final a in aspects(ref.planets, orbs)) {
+        c.drawLine(
+          pos(a.a.longitude, .19),
+          pos(a.b.longitude, .19),
+          Paint()
+            ..color =
+                [90, 180].contains(a.angle)
+                    ? Colors.redAccent
+                    : Colors.lightBlueAccent,
+        );
+      }
     }
-    final band = .60 / data.layers.length;
-    for (var i = 0; i < data.layers.length; i++) {
-      final layer = data.layers[i];
-      final outer = .84 - i * band;
-      final inner = outer - band;
-      final color = colors[i];
-      canvas.drawCircle(center, radius * inner, outline);
-      final occupied = <Rect>[];
-      for (final planet in layer.planets) {
-        final anchor = at(planet.longitude, outer - .015);
-        canvas.drawCircle(anchor, 2, Paint()..color = color);
-        final longitude = (planet.longitude % 360 + 360) % 360;
-        final degree = longitude % 30;
-        final text = TextPainter(text: TextSpan(text: '${planet.name}\n${degree.floor()}°${((degree % 1)*60).floor().toString().padLeft(2,'0')}′', style: TextStyle(color: color, fontSize: 9)), textAlign: TextAlign.center, textDirection: TextDirection.ltr)..layout();
-        for (final shift in [0.0,5.0,-5.0,10.0,-10.0,15.0,-15.0,20.0,-20.0]) {
-          final pos = at(planet.longitude + shift, (outer + inner) / 2);
-          final rect = Rect.fromCenter(center: pos, width: text.width + 3, height: text.height + 3);
-          if (occupied.any((r) => r.overlaps(rect))) continue;
-          occupied.add(rect);
-          canvas.drawLine(anchor, pos, Paint()..color = color..strokeWidth = .5);
-          text.paint(canvas, pos - Offset(text.width / 2, text.height / 2));
-          break;
-        }
-        text.dispose();
+    if (pointer case final angle?) {
+      for (var i = 0; i * interval < period; i++) {
+        c.drawLine(
+          center,
+          pos(angle + i * interval, .83),
+          Paint()
+            ..color =
+                i == 0 ? Colors.pinkAccent : Colors.pinkAccent.withAlpha(110)
+            ..strokeWidth = i == 0 ? 2.5 : 1,
+        );
+      }
+      c.drawCircle(pos(angle, .83), 4, Paint()..color = Colors.pinkAccent);
+    }
+    for (var i = 1; i < data.layers.length; i++) {
+      c.drawCircle(
+        center,
+        radius * (.815 - i * .55 / data.layers.length),
+        line,
+      );
+    }
+    for (final hit in layout(s)) {
+      final color = palette[data.layers.indexOf(hit.mark.layer)];
+      c.drawCircle(hit.anchor, 2.5, Paint()..color = color);
+      if (contact(hit.mark)) {
+        c.drawCircle(
+          hit.anchor,
+          5,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2
+            ..color = Colors.pinkAccent,
+        );
+      }
+      if (hit.box case final box?) {
+        c.drawLine(
+          hit.anchor,
+          box.center,
+          Paint()
+            ..color = color.withAlpha(125)
+            ..strokeWidth = .7,
+        );
+        c.drawRRect(
+          RRect.fromRectAndRadius(box, const Radius.circular(4)),
+          Paint()..color = const Color(0xff172136),
+        );
+        label(hit.text, box.center, color, hit.text.length > 3 ? 10 : 13);
       }
     }
   }
+
   @override
-  bool shouldRepaint(covariant LayeredChartWheel oldDelegate) => oldDelegate.data != data;
+  bool shouldRepaint(LayeredChartWheel old) => old != this;
+}
+
+// Index exact rectangles in local cells. Dense catalogs no longer scan every
+// anchor for each candidate. The final overlap test and placement order stay
+// identical to the original greedy layout.
+class _Occupancy {
+  final _cells = <(int, int), List<Rect>>{};
+  static int cell(double x) => (x / 24).floor();
+  void add(Rect r) {
+    for (int x = cell(r.left); x <= cell(r.right); x++) {
+      for (int y = cell(r.top); y <= cell(r.bottom); y++) {
+        (_cells[(x, y)] ??= []).add(r);
+      }
+    }
+  }
+
+  bool overlaps(Rect r) {
+    for (int x = cell(r.left); x <= cell(r.right); x++) {
+      for (int y = cell(r.top); y <= cell(r.bottom); y++) {
+        final bucket = _cells[(x, y)];
+        if (bucket != null && bucket.any(r.overlaps)) return true;
+      }
+    }
+    return false;
+  }
 }
