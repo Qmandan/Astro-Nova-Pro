@@ -1,3 +1,7 @@
+# Release scope decision — 2026-12-12
+
+User explicitly defers new Hermes/CosmosX-style advanced chart interactions until after the Android V1 release. This decision supersedes any release-blocking acceptance criteria for new interactions below. Preserve existing implemented chart features and their correctness tests. Existing functional defects, calculation integrity, AUDIT-CORE and original V1 release gates remain in scope. The following requirements are retained as a post-V1 backlog, not prerequisites for V1.
+
 # AUDIT-19 — Interactive research workbench
 
 User requirement: a chart is an interactive research surface, not merely a rotatable picture. Hermes and CosmosX are user-described UX references; their exact behavior has not been independently verified.
