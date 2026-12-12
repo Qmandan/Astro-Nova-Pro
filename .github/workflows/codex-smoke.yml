@@ -1,0 +1,24 @@
+name: Codex connectivity test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: codex-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test Codex API
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ':read-only'
+          safety-strategy: drop-sudo
+          prompt: 'Connectivity smoke test only. Do not read repository files, execute commands or modify anything. Reply exactly CODEX_CONNECTION_OK.'
