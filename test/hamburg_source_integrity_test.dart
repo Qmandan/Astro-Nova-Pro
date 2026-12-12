@@ -26,6 +26,27 @@ void main() {
   test('record order does not change trusted orbital identity', () {
     expect(hamburgElementErrors(lines.reversed.join('\n')), isEmpty);
   });
+  test('native Hamburg coordinates survive records moved beyond first eight', () {
+    final dir = Directory.systemTemp.createTempSync('hamburg-reorder-');
+    try {
+      final file = File('${dir.path}/seorbel.txt');
+      file.writeAsStringSync(source);
+      final epoch = DateTime.utc(2000, 1, 1, 12);
+      final baseline = hamburgPoints(epoch, dir.path);
+      expect(baseline.errors, isEmpty);
+      expect(baseline.points.length, 8);
+      file.writeAsStringSync(lines.reversed.join('\n'));
+      final reordered = hamburgPoints(epoch, dir.path);
+      expect(reordered.errors, isEmpty);
+      expect(reordered.points.length, 8);
+      for (var i = 0; i < 8; i++) {
+        expect(reordered.points[i].longitude,
+            closeTo(baseline.points[i].longitude, 1e-8));
+      }
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  }, skip: Platform.environment['ASTRO_NATIVE_TEST'] != '1');
   test('empty source rejects every Hamburg factor', () {
     expect(hamburgElementErrors('').keys.toSet(), hamburgNames.toSet());
   });
