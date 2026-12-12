@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -359,6 +360,8 @@ void _addCatalog(
           ),
         );
       }
+    } on FileSystemException catch (e) {
+      warn('seorbel.txt • $e');
     } on StateError catch (e) {
       warn('Hamburg (${hamburgNames.join(", ")}) • $e');
     }

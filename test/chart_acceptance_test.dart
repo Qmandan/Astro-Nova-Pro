@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -101,6 +102,62 @@ void main() {
   group(
     'Chart native acceptance',
     () {
+      test(
+        'A missing middle Hamburg row never relabels later bodies',
+        () async {
+          final dir = Directory.systemTemp.createTempSync('hamburg-row-');
+          try {
+            for (final file in ['sepl_18.se1', 'semo_18.se1', 'seas_18.se1']) {
+              File('$path/$file').copySync('${dir.path}/$file');
+            }
+            final source = File(
+              '$path/seorbel.txt',
+            ).readAsLinesSync(encoding: latin1);
+            final fixture = File('${dir.path}/seorbel.txt');
+            Future<ChartScene> load(String folder) => loadScene(
+              request(folder),
+              [Kind.solarArc],
+              Kind.solarArc,
+              target,
+              true,
+              false,
+              () => true,
+            );
+            final reference = await load(path);
+            final expected = {
+              for (final m in reference.marks.where(
+                (m) => m.id.startsWith('hamburg:'),
+              ))
+                m.id: m.longitude,
+            };
+            expect(expected.length, 8);
+            expected.remove('hamburg:Hades');
+            for (final remove in [true, false]) {
+              final lines = [
+                for (final row in source)
+                  if (!row.contains('Hades'))
+                    row
+                  else if (!remove)
+                    row.replaceFirst('0.00245', '1.50245'),
+              ];
+              fixture.writeAsStringSync(
+                '${lines.join("\n")}\n',
+                encoding: latin1,
+              );
+              final partial = await load(dir.path);
+              expect(partial.warnings.single, contains('Hades'));
+              expect({
+                for (final m in partial.marks.where(
+                  (m) => m.id.startsWith('hamburg:'),
+                ))
+                  m.id: m.longitude,
+              }, expected);
+            }
+          } finally {
+            dir.deleteSync(recursive: true);
+          }
+        },
+      );
       test(
         'Solar arc preserves valid bodies when a file and seorbel are missing',
         () async {
