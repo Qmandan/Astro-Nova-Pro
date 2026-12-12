@@ -29,34 +29,9 @@ class CatalogWheelPanel extends StatefulWidget {
 }
 class _CatalogWheelPanelState extends State<CatalogWheelPanel>{
  bool stars=true,asteroids=true,lines=true; final hidden=<String>{};
- Future<void> info(CatalogPosition p) async {
- final prefs=await SharedPreferences.getInstance();
- final key='catalog.info.v1.${p.entry.key}';
- final notes=TextEditingController(text:prefs.getString('$key.notes')??'');
- final tr=TextEditingController(text:prefs.getString('$key.tr')??'');
- final en=TextEditingController(text:prefs.getString('$key.en')??'');
- try{
- if(!mounted)return;
- final save=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
- title:Text(p.entry.name),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
- Text(p.entry.number==null?'Sabit yıldız • ${p.entry.query}':'Asteroit / küçük gezegen No: ${p.entry.number}'),
- Text('Natal • ${degree(p.longitude)} • ${p.backend}'),
- if(catalogKeywordSources[p.entry.number] case final source?)...[
- Text('Kaynaklı TR: ${source.$1}'),
- Text('EN (çeviri): ${source.$2}'),
- Text('Uranyen Kitapçık • ${source.$3}'),
- const Text('Astrolojik yorum geleneği; bilimsel öngörü değildir.'),
- ]else const Text('Kaynaklı anahtar kelimeler henüz doğrulanmadı.'),
- TextField(controller:tr,decoration:const InputDecoration(labelText:'Kişisel Türkçe anahtar kelimeler')),
- TextField(controller:en,decoration:const InputDecoration(labelText:'Kişisel İngilizce anahtar kelimeler')),
- TextField(controller:notes,maxLines:3,decoration:const InputDecoration(labelText:'Kişisel notlar'))
- ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Kapat')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Kaydet'))]));
- if(save==true){
- final ok=await prefs.setString('$key.tr',tr.text)&await prefs.setString('$key.en',en.text)&await prefs.setString('$key.notes',notes.text);
- if(!ok&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Notlar tamamen kaydedilemedi')));
- }
- }finally{notes.dispose();tr.dispose();en.dispose();}
- }
+ Future<void> info(CatalogPosition p)=>showFactorInfo(context,p.entry.key,p.entry.name,
+ "${p.entry.number==null?'Sabit yıldız • ${p.entry.query}':'Asteroit / küçük gezegen No: ${p.entry.number}'}\nNatal • ${degree(p.longitude)} • ${p.backend}",number:p.entry.number);
+
  @override Widget build(BuildContext context){
  final visible=widget.report.positions.where((p)=>!hidden.contains(p.entry.key)&&(p.entry.number==null?stars:asteroids)).toList();
  final links=<Aspect>[];
@@ -113,3 +88,34 @@ class CatalogWheelPainter extends CustomPainter{
  }
  @override bool shouldRepaint(covariant CatalogWheelPainter old)=>true;
 }
+
+Future<void> showFactorInfo(BuildContext context,String identity,String title,String description,{int? number,VoidCallback? reference}) async {
+ final prefs=await SharedPreferences.getInstance();
+ final key='catalog.info.v1.$identity';
+ final notes=TextEditingController(text:prefs.getString('$key.notes')??'');
+ final tr=TextEditingController(text:prefs.getString('$key.tr')??'');
+ final en=TextEditingController(text:prefs.getString('$key.en')??'');
+ try{
+ if(!context.mounted)return;
+ final route=DialogRoute<bool>(context:context,builder:(ctx)=>AlertDialog(
+ title:Text(title),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+ Text(description),
+ if(reference!=null)TextButton(onPressed:(){Navigator.pop(ctx,false);reference();},child:const Text('Kardinal referans yap')),
+ if(catalogKeywordSources[number] case final source?)...[
+ Text('Kaynaklı TR: ${source.$1}'),
+ Text('EN (çeviri): ${source.$2}'),
+ Text('Uranyen Kitapçık • ${source.$3}'),
+ const Text('Astrolojik yorum geleneği; bilimsel öngörü değildir.'),
+ ]else const Text('Kaynaklı anahtar kelimeler henüz doğrulanmadı.'),
+ TextField(controller:tr,decoration:const InputDecoration(labelText:'Kişisel Türkçe anahtar kelimeler')),
+ TextField(controller:en,decoration:const InputDecoration(labelText:'Kişisel İngilizce anahtar kelimeler')),
+ TextField(controller:notes,maxLines:3,decoration:const InputDecoration(labelText:'Kişisel notlar'))
+ ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Kapat')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Kaydet'))]));
+ final save=await Navigator.of(context).push(route);
+ await route.completed;
+ if(save==true){
+ final ok=await prefs.setString('$key.tr',tr.text)&await prefs.setString('$key.en',en.text)&await prefs.setString('$key.notes',notes.text);
+ if(!ok&&context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Notlar tamamen kaydedilemedi')));
+ }
+ }finally{notes.dispose();tr.dispose();en.dispose();}
+ }
