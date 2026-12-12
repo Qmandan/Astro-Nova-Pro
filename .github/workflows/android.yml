@@ -111,6 +111,7 @@ jobs:
           "$RUNNER_TEMP/catalog-python/bin/python" -c 'import json; j=json.load(open("validation/catalog_reference.json")); assert len(j["cases"])==51 and not j["errors"] and all(r["accepted"] for r in j["cases"])'
           cp validation/catalog_reference.json ci-reports/catalog_reference.json
           cp validation/catalog_coverage.json ci-reports/catalog_coverage.json
+          "$RUNNER_TEMP/catalog-python/bin/python" -c 'import json; j=json.load(open("validation/catalog_coverage.json")); assert len(j["complete"])>=88 and len(j["cases"])==3*len(j["complete"]) and all(r["accepted"] for r in j["cases"]), "Incomplete built-in minor planet ephemeris coverage"'
           echo "ASTRO_CATALOG_REFERENCE=$GITHUB_WORKSPACE/ci-reports/catalog_reference.json" >> "$GITHUB_ENV"
       - name: Generate Swiss planetary reference
         run: |
