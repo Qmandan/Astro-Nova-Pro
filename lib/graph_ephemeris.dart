@@ -31,14 +31,14 @@ class TimeSpan {
  TimeSpan(this.label,this.start,this.end,this.clippedStart,this.clippedEnd);
 }
 // Pair observed ingress/egress; do not invent an interval for an exact hit.
-List<TimeSpan> timeSpans(List<DynamicEvent> events,DateTime start,DateTime end){
- final active=<String,DateTime>{};final seen=<String>{};final out=<TimeSpan>[];
+List<TimeSpan> timeSpans(List<DynamicEvent> events,DateTime start,DateTime end,{Set<String> initiallyActive=const {}}){
+ final active=<String,DateTime>{for(final key in initiallyActive)key:start};final seen=<String>{...initiallyActive};final out=<TimeSpan>[];
  final sorted=[...events]..sort((a,b)=>a.utc.compareTo(b.utc));
  for(final e in sorted){if(e.utc.isBefore(start)||e.utc.isAfter(end))continue;
   final ingress=e.label.endsWith(': orb girişi'),egress=e.label.endsWith(': orb çıkışı');if(!ingress&&!egress)continue;
   final key=e.label.substring(0,e.label.lastIndexOf(':'));
-  if(ingress){active.putIfAbsent(key,()=>e.utc);}else{final a=active.remove(key);if(a!=null||!seen.contains(key))out.add(TimeSpan(key,a??start,e.utc,a==null,false));}seen.add(key);
+  if(ingress){active.putIfAbsent(key,()=>e.utc);}else{final a=active.remove(key);if(a!=null||!seen.contains(key))out.add(TimeSpan(key,a??start,e.utc,a==null||(initiallyActive.contains(key)&&a==start),false));}seen.add(key);
  }
- for(final e in active.entries){out.add(TimeSpan(e.key,e.value,end,false,true));}
+ for(final e in active.entries){out.add(TimeSpan(e.key,e.value,end,initiallyActive.contains(e.key)&&e.value==start,true));}
  out.sort((a,b)=>a.start.compareTo(b.start));return out;
 }
