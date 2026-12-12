@@ -13,3 +13,6 @@ User requirement: a chart is an interactive research surface, not merely a rotat
 
 ## Acceptance
 Widget and geometry tests for transformed hit targets, overlap selection, cross-layer identities, actual aspect highlighting, angle wraparound, reset, visibility, and selection invalidation after recalculation. Verify gesture conflicts and readability on physical Android devices. Preserve all existing native and regression tests. Implement in bounded increments; no new forecasting engines or weakening of AUDIT-CORE gates. This document specifies requirements, not completed implementation.
+
+## Direct circular drag (user video reference)
+Support direct one-finger angular dragging on the chart ring, continuously following the touch angle around the chart center in both directions. No mandatory slider. Distinguish tap from drag with a movement threshold; avoid jumps across 0/360 and near the center. Preserve pinch zoom, readable glyphs and transformed hit testing. Keep view rotation, research-axis movement and time recalculation separate. Test gesture arbitration and physical Android behavior. Exact Hermes internal gesture mode is unverified.
