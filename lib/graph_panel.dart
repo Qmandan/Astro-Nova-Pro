@@ -43,6 +43,13 @@ class _GraphPanelState extends State<GraphPanel> {
   List<TimeSpan> spans = [];
   List<DynamicEvent> hits = [];
   List<String> plotted = [];
+  void clearScan() {
+    samples = [];
+    hits = [];
+    spans = [];
+    message = '';
+  }
+
   @override
   void dispose() {
     start.dispose();
@@ -118,6 +125,7 @@ class _GraphPanelState extends State<GraphPanel> {
       children: [
         TextField(
           controller: start,
+          onChanged: (_) => setState(clearScan),
           enabled: !busy,
           decoration: const InputDecoration(
             labelText: 'Başlangıç UTC (ISO 8601)',
@@ -125,6 +133,7 @@ class _GraphPanelState extends State<GraphPanel> {
         ),
         TextField(
           controller: end,
+          onChanged: (_) => setState(clearScan),
           enabled: !busy,
           decoration: const InputDecoration(
             labelText: 'Bitiş UTC (en fazla 366 gün)',
@@ -141,8 +150,10 @@ class _GraphPanelState extends State<GraphPanel> {
                         ? null
                         : (v) => setState(() {
                           if (v) {
+                            clearScan();
                             names.add(p.name);
                           } else {
+                            clearScan();
                             names.remove(p.name);
                           }
                         }),

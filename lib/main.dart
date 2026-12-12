@@ -1,3 +1,4 @@
+import 'navigation.dart';
 import 'chart_studio.dart';
 import 'chart_session.dart';
 import 'uranian_layers_panel.dart';
@@ -327,9 +328,31 @@ class _HomeState extends State<Home> {
     super.dispose();
   }
 
+  Section section = Section.home;
+  void go(Section next) {
+    if (!next.available || writing) return;
+    setState(() {
+      section = next;
+      query = '';
+    });
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Astro Nova Pro • 0.56 R1')),
+    appBar: AppBar(
+      title: Text(
+        section == Section.home ? 'Astro Nova Pro' : section.label,
+        overflow: TextOverflow.ellipsis,
+      ),
+      actions: [
+        IconButton(
+          tooltip: 'Ayarlar',
+          onPressed: () => go(Section.settings),
+          icon: const Icon(Icons.settings_outlined),
+        ),
+      ],
+    ),
+    bottomNavigationBar: ShortcutsBar(section, go),
     body:
         data == null
             ? content()
@@ -343,498 +366,593 @@ class _HomeState extends State<Home> {
             ),
   );
   Widget content() => ListView(
+    key: ValueKey(section),
     padding: const EdgeInsets.all(16),
     children: [
-      const Text('Doğum haritası (Natal)'),
-      OutlinedButton(
-        onPressed: () async {
-          final city = await showCityAtlas(context);
-          if (!mounted || city == null) return;
-          setState(() {
-            fields[2].text = city.zone;
-            fields[3].text = city.lat.toString();
-            fields[4].text = city.lon.toString();
-            fields[6].clear();
-            invalidate();
-            message = 'Seçilen yer: ${city.name}, ${city.country}';
-          });
-        },
-        child: const Text('Dünya şehirleri atlası'),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.account_circle_outlined),
+        title: Text(
+          fields.first.text.isEmpty
+              ? 'Profil seç veya oluştur'
+              : fields.first.text,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        subtitle: Text(
+          '${book.active == null ? "Taslak" : "Aktif profil"} • ${mode.name} • ${ayanamsa?.name ?? "Tropikal"} • $system',
+        ),
+        onTap: () => go(Section.profiles),
       ),
-      DropdownButton<String>(
-        hint: const Text('Örnek şehir seç'),
-        items:
-            cities.keys
-                .map((x) => DropdownMenuItem(value: x, child: Text(x)))
-                .toList(),
-        onChanged: (x) {
-          if (x == null) return;
-          final c = cities[x]!;
-          setState(() {
-            fields[3].text = '${c[0]}';
-            fields[4].text = '${c[1]}';
-            fields[2].text = '${c[2]}';
-            fields[6].clear();
-            invalidate();
-          });
-        },
-      ),
-      DropdownButton<CivilCalendar>(
-        value: calendar,
-        items: const [
-          DropdownMenuItem(
-            value: CivilCalendar.gregorian,
-            child: Text('Gregoryen takvim (modern)'),
-          ),
-          DropdownMenuItem(
-            value: CivilCalendar.julian,
-            child: Text('Jülyen takvim (eski tarih)'),
-          ),
-        ],
-        onChanged: (v) {
-          if (v != null)
+      if (preparing) const LinearProgressIndicator(),
+      if (message.isNotEmpty) Text(message),
+      if (section == Section.home) ModuleMenu(go),
+      if (section == Section.profiles) ...[
+        OutlinedButton(
+          onPressed: () async {
+            final city = await showCityAtlas(context);
+            if (!mounted || city == null) return;
             setState(() {
-              calendar = v;
+              fields[2].text = city.zone;
+              fields[3].text = city.lat.toString();
+              fields[4].text = city.lon.toString();
+              fields[6].clear();
+              invalidate();
+              message = 'Seçilen yer: ${city.name}, ${city.country}';
+            });
+          },
+          child: const Text('Dünya şehirleri atlası'),
+        ),
+        DropdownButton<String>(
+          isExpanded: true,
+          hint: const Text('Örnek şehir seç'),
+          items:
+              cities.keys
+                  .map((x) => DropdownMenuItem(value: x, child: Text(x)))
+                  .toList(),
+          onChanged: (x) {
+            if (x == null) return;
+            final c = cities[x]!;
+            setState(() {
+              fields[3].text = '${c[0]}';
+              fields[4].text = '${c[1]}';
+              fields[2].text = '${c[2]}';
+              fields[6].clear();
               invalidate();
             });
-        },
-      ),
-      for (var i = 0; i < fields.length; i++)
-        TextField(
-          controller: fields[i],
-          decoration: InputDecoration(
-            labelText: labels[i],
-            hintText: i == 1 ? '08.11.1979 - 16:15' : null,
-            helperText:
-                i == 1
-                    ? 'Gün.Ay.Yıl - Saat:Dakika (doğum yerindeki yerel saat).'
-                    : null,
-            helperMaxLines: 2,
-          ),
-          onChanged: (_) {
-            setState(invalidate);
           },
         ),
-      DropdownButton<String>(
-        value: system,
-        items: const [
-          DropdownMenuItem(value: 'P', child: Text('Placidus')),
-          DropdownMenuItem(value: 'W', child: Text('Whole Sign')),
-          DropdownMenuItem(value: 'E', child: Text('Equal')),
-          DropdownMenuItem(value: 'K', child: Text('Koch')),
-        ],
-        onChanged:
-            (v) => setState(() {
-              system = v!;
-              invalidate();
-            }),
-      ),
-      DropdownButton<EphemerisMode>(
-        value: mode,
-        items:
-            EphemerisMode.values
-                .map((m) => DropdownMenuItem(value: m, child: Text(m.name)))
-                .toList(),
-        onChanged: (v) {
-          if (v == null) return;
-          setState(() {
-            mode = v;
-            invalidate();
-          });
-          persist();
-        },
-      ),
-      DropdownButton<String>(
-        value: ayanamsa?.name ?? 'tropical',
-        items: [
-          const DropdownMenuItem(
-            value: 'tropical',
-            child: Text('Tropikal zodyak'),
-          ),
-          for (final a in Ayanamsa.values)
+        DropdownButton<CivilCalendar>(
+          isExpanded: true,
+          value: calendar,
+          items: const [
             DropdownMenuItem(
-              value: a.name,
-              child: Text('Sidereal • ${a.name}'),
+              value: CivilCalendar.gregorian,
+              child: Text('Gregoryen takvim (modern)'),
             ),
-        ],
-        onChanged: (v) {
-          if (v == null) return;
-          setState(() {
-            ayanamsa = Ayanamsa.values.where((a) => a.name == v).firstOrNull;
-            invalidate();
-          });
-          persist();
-        },
-      ),
-      SwitchListTile(
-        title: const Text('Solar Fire uyumlu evler'),
-        subtitle: const Text(
-          'Nutasyon hariç ev hesabı; tropikal Placidus ile doğrulandı.',
+            DropdownMenuItem(
+              value: CivilCalendar.julian,
+              child: Text('Jülyen takvim (eski tarih)'),
+            ),
+          ],
+          onChanged: (v) {
+            if (v != null)
+              setState(() {
+                calendar = v;
+                invalidate();
+              });
+          },
         ),
-        value: meanHouses,
-        onChanged: (v) {
-          setState(() {
-            meanHouses = v;
-            invalidate();
-          });
-          persist();
-        },
-      ),
-      DropdownButton<LunarNodeMode>(
-        value: nodeMode,
-        items: const [
-          DropdownMenuItem(
-            value: LunarNodeMode.trueNode,
-            child: Text('Gerçek Ay düğümü'),
+        for (var i = 0; i < fields.length; i++)
+          TextField(
+            controller: fields[i],
+            decoration: InputDecoration(
+              labelText: labels[i],
+              hintText: i == 1 ? '08.11.1979 - 16:15' : null,
+              helperText:
+                  i == 1
+                      ? 'Gün.Ay.Yıl - Saat:Dakika (doğum yerindeki yerel saat).'
+                      : null,
+              helperMaxLines: 2,
+            ),
+            onChanged: (_) {
+              setState(invalidate);
+            },
           ),
-          DropdownMenuItem(
-            value: LunarNodeMode.meanNode,
-            child: Text('Ortalama Ay düğümü'),
-          ),
-        ],
-        onChanged: (v) {
-          if (v == null) return;
-          setState(() {
-            nodeMode = v;
-            invalidate();
-          });
-          persist();
-        },
-      ),
-      if (mode == EphemerisMode.jpl)
+        DropdownButton<String>(
+          isExpanded: true,
+          value: system,
+          items: const [
+            DropdownMenuItem(value: 'P', child: Text('Placidus')),
+            DropdownMenuItem(value: 'W', child: Text('Whole Sign')),
+            DropdownMenuItem(value: 'E', child: Text('Equal')),
+            DropdownMenuItem(value: 'K', child: Text('Koch')),
+          ],
+          onChanged:
+              (v) => setState(() {
+                system = v!;
+                invalidate();
+              }),
+        ),
+        FilledButton(
+          onPressed: installing || preparing ? null : calculate,
+          child: const Text('Haritayı hesapla'),
+        ),
         TextField(
-          controller: jpl,
-          decoration: const InputDecoration(labelText: 'JPL dosya adı'),
-          onChanged: (_) {
-            setState(invalidate);
+          controller: group,
+          decoration: const InputDecoration(labelText: 'Kişi grubu'),
+        ),
+        if (locked)
+          const Text('Profil deposu hazır değil. Mevcut kayıtlar korunuyor.')
+        else
+          AbsorbPointer(
+            absorbing: writing,
+            child: Column(
+              children: [
+                if (writing) const LinearProgressIndicator(),
+                Wrap(
+                  children: [
+                    FilledButton(
+                      onPressed: save,
+                      child: Text(
+                        book.active == null
+                            ? 'Yeni profil kaydet'
+                            : 'Profili güncelle',
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => updateBook(ProfileBook(book.rows, null)),
+                      child: const Text('Yeni kişi'),
+                    ),
+                    if (book.active != null)
+                      TextButton(
+                        onPressed: () => setState(fill),
+                        child: const Text('Düzenlemeyi geri al'),
+                      ),
+                  ],
+                ),
+                TextField(
+                  decoration: const InputDecoration(
+                    labelText: 'Ad veya grup ara',
+                  ),
+                  onChanged: (v) => setState(() => query = v),
+                ),
+                SwitchListTile(
+                  title: const Text('Yalnızca favoriler'),
+                  value: starsOnly,
+                  onChanged: (v) => setState(() => starsOnly = v),
+                ),
+                for (final row in book.search(query, starsOnly))
+                  ListTile(
+                    selected: row['id'] == book.active,
+                    title: Text(row['fields'][0]),
+                    subtitle: Text(row['group']),
+                    onTap: () => updateBook(ProfileBook(book.rows, row['id'])),
+                    leading: IconButton(
+                      tooltip: 'Favori',
+                      icon: Icon(
+                        row['favorite'] ? Icons.star : Icons.star_border,
+                      ),
+                      onPressed:
+                          () =>
+                              updateBook(book.toggle(row['id']), reload: false),
+                    ),
+                    trailing: IconButton(
+                      tooltip: 'Sil',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () => remove(row['id']),
+                    ),
+                  ),
+                const Text(
+                  'JSON yedeği kişisel notlar dahil profil bilgilerini açık metin içerir. Güvenli bir konum seçin.',
+                ),
+                Wrap(
+                  children: [
+                    TextButton(
+                      onPressed: () async {
+                        try {
+                          await exportText(
+                            'astro-profiles.json',
+                            book.encode(),
+                          );
+                        } catch (_) {
+                          if (mounted)
+                            setState(() => message = 'Yedek yazılamadı.');
+                        }
+                      },
+                      child: const Text('Yedekle'),
+                    ),
+                    TextButton(
+                      onPressed: restore,
+                      child: const Text('Yedekten ekle'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+      ],
+      if (section == Section.settings) ...[
+        DropdownButton<EphemerisMode>(
+          isExpanded: true,
+          value: mode,
+          items:
+              EphemerisMode.values
+                  .map((m) => DropdownMenuItem(value: m, child: Text(m.name)))
+                  .toList(),
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() {
+              mode = v;
+              invalidate();
+            });
             persist();
           },
         ),
-      OutlinedButton(
-        onPressed: () async {
-          try {
-            final dir = await EphemerisStore.directory();
-            final messages = await EphemerisStore.importFiles(dir);
-            if (mounted) setState(() => message = messages.join('\n'));
-          } catch (e) {
-            if (mounted) setState(() => message = '$e');
-          }
-        },
-        child: const Text('Efemeris dosyalarını aktar'),
-      ),
-      OutlinedButton(
-        onPressed:
-            installing || preparing
-                ? null
-                : () async {
-                  setState(() => installing = true);
-                  try {
-                    final result = await installOfflineEphemeris(repair: true);
-                    if (mounted)
-                      setState(() {
-                        message = result;
-                        invalidate();
-                      });
-                  } catch (e) {
-                    if (mounted) setState(() => message = 'Kurulum hatası: $e');
-                  } finally {
-                    if (mounted) setState(() => installing = false);
-                  }
-                },
-        child: Text(
-          installing ? 'Kuruluyor…' : 'Çevrimdışı efemeris paketini kur',
-        ),
-      ),
-      const EphemerisDownloadPanel(),
-      const SwephBridgePanel(),
-      const Text(
-        'Gezegen haritaları ve özel noktalar natal motor ve zodyak ayarını devralır. Katalog ve ufuk olayları Swiss hesaplama politikası kullanır.',
-      ),
-      FilledButton(
-        onPressed: installing || preparing ? null : calculate,
-        child: const Text('Haritayı hesapla'),
-      ),
-      TextField(
-        controller: group,
-        decoration: const InputDecoration(labelText: 'Kişi grubu'),
-      ),
-      if (locked)
-        const Text('Profil deposu hazır değil. Mevcut kayıtlar korunuyor.')
-      else
-        AbsorbPointer(
-          absorbing: writing,
-          child: Column(
-            children: [
-              if (writing) const LinearProgressIndicator(),
-              Wrap(
-                children: [
-                  FilledButton(
-                    onPressed: save,
-                    child: Text(
-                      book.active == null
-                          ? 'Yeni profil kaydet'
-                          : 'Profili güncelle',
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () => updateBook(ProfileBook(book.rows, null)),
-                    child: const Text('Yeni kişi'),
-                  ),
-                  if (book.active != null)
-                    TextButton(
-                      onPressed: () => setState(fill),
-                      child: const Text('Düzenlemeyi geri al'),
-                    ),
-                ],
-              ),
-              TextField(
-                decoration: const InputDecoration(
-                  labelText: 'Ad veya grup ara',
-                ),
-                onChanged: (v) => setState(() => query = v),
-              ),
-              SwitchListTile(
-                title: const Text('Yalnızca favoriler'),
-                value: starsOnly,
-                onChanged: (v) => setState(() => starsOnly = v),
-              ),
-              for (final row in book.search(query, starsOnly))
-                ListTile(
-                  selected: row['id'] == book.active,
-                  title: Text(row['fields'][0]),
-                  subtitle: Text(row['group']),
-                  onTap: () => updateBook(ProfileBook(book.rows, row['id'])),
-                  leading: IconButton(
-                    tooltip: 'Favori',
-                    icon: Icon(
-                      row['favorite'] ? Icons.star : Icons.star_border,
-                    ),
-                    onPressed:
-                        () => updateBook(book.toggle(row['id']), reload: false),
-                  ),
-                  trailing: IconButton(
-                    tooltip: 'Sil',
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => remove(row['id']),
-                  ),
-                ),
-              const Text(
-                'JSON yedeği kişisel notlar dahil profil bilgilerini açık metin içerir. Güvenli bir konum seçin.',
-              ),
-              Wrap(
-                children: [
-                  TextButton(
-                    onPressed: () async {
-                      try {
-                        await exportText('astro-profiles.json', book.encode());
-                      } catch (_) {
-                        if (mounted)
-                          setState(() => message = 'Yedek yazılamadı.');
-                      }
-                    },
-                    child: const Text('Yedekle'),
-                  ),
-                  TextButton(
-                    onPressed: restore,
-                    child: const Text('Yedekten ekle'),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      Text(message),
-      ExpansionTile(
-        title: const Text('Açı orb ayarları'),
-        children: [
-          for (final a in orbs.keys)
-            ListTile(
-              title: Text('$a°'),
-              subtitle: Slider(
-                value: orbs[a]!,
-                min: 0,
-                max: 12,
-                divisions: 24,
-                label: '${orbs[a]}°',
-                onChanged: (v) => setState(() => orbs[a] = v),
-              ),
-              trailing: Text('${orbs[a]}°'),
+        DropdownButton<String>(
+          isExpanded: true,
+          value: ayanamsa?.name ?? 'tropical',
+          items: [
+            const DropdownMenuItem(
+              value: 'tropical',
+              child: Text('Tropikal zodyak'),
             ),
-        ],
-      ),
-      const ReportArchive(),
-      if (data != null) ...[
-        ReportButton(
-          'Natal',
-          () => [
-            chartText(data!),
-            for (final a in aspects(data!.planets, orbs))
-              '${a.a.name} – ${a.b.name} ${a.angle}° ${a.phase} Δ${a.orb}°',
-          ].join('\n'),
-        ),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.layers),
-          label: const Text('Katmanlı harita ve kadranlar'),
-          onPressed: () {
-            final request = ChartRequest(
-              data!,
-              utc(),
-              double.parse(fields[3].text),
-              double.parse(fields[4].text),
-              system,
-              fields[0].text,
-              orbs,
-            );
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => ChartStudio(request)),
-            );
+            for (final a in Ayanamsa.values)
+              DropdownMenuItem(
+                value: a.name,
+                child: Text('Sidereal • ${a.name}'),
+              ),
+          ],
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() {
+              ayanamsa = Ayanamsa.values.where((a) => a.name == v).firstOrNull;
+              invalidate();
+            });
+            persist();
           },
         ),
-        SizedBox(
-          height: 340,
-          child: InteractiveViewer(
-            child: CustomPaint(
-              painter: Wheel(data!, aspects(data!.planets, orbs)),
+        SwitchListTile(
+          title: const Text('Solar Fire uyumlu evler'),
+          subtitle: const Text(
+            'Nutasyon hariç ev hesabı; tropikal Placidus ile doğrulandı.',
+          ),
+          value: meanHouses,
+          onChanged: (v) {
+            setState(() {
+              meanHouses = v;
+              invalidate();
+            });
+            persist();
+          },
+        ),
+        DropdownButton<LunarNodeMode>(
+          isExpanded: true,
+          value: nodeMode,
+          items: const [
+            DropdownMenuItem(
+              value: LunarNodeMode.trueNode,
+              child: Text('Gerçek Ay düğümü'),
             ),
+            DropdownMenuItem(
+              value: LunarNodeMode.meanNode,
+              child: Text('Ortalama Ay düğümü'),
+            ),
+          ],
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() {
+              nodeMode = v;
+              invalidate();
+            });
+            persist();
+          },
+        ),
+        if (mode == EphemerisMode.jpl)
+          TextField(
+            controller: jpl,
+            decoration: const InputDecoration(labelText: 'JPL dosya adı'),
+            onChanged: (_) {
+              setState(invalidate);
+              persist();
+            },
+          ),
+        OutlinedButton(
+          onPressed: () async {
+            try {
+              final dir = await EphemerisStore.directory();
+              final messages = await EphemerisStore.importFiles(dir);
+              if (mounted)
+                setState(() {
+                  invalidate();
+                  message = messages.join('\n');
+                });
+            } catch (e) {
+              if (mounted) setState(() => message = '$e');
+            }
+          },
+          child: const Text('Efemeris dosyalarını aktar'),
+        ),
+        OutlinedButton(
+          onPressed:
+              installing || preparing
+                  ? null
+                  : () async {
+                    setState(() => installing = true);
+                    try {
+                      final result = await installOfflineEphemeris(
+                        repair: true,
+                      );
+                      if (mounted)
+                        setState(() {
+                          invalidate();
+                          message = result;
+                        });
+                    } catch (e) {
+                      if (mounted)
+                        setState(() => message = 'Kurulum hatası: $e');
+                    } finally {
+                      if (mounted) setState(() => installing = false);
+                    }
+                  },
+          child: Text(
+            installing ? 'Kuruluyor…' : 'Çevrimdışı efemeris paketini kur',
           ),
         ),
-        Text('ASC ${degree(data!.asc)}\nMC ${degree(data!.mc)}'),
-        for (final p in data!.planets)
-          ListTile(
-            title: Text(p.name),
-            subtitle: Text(
-              '${degree(p.longitude)} • Ev ${houseOf(p.longitude, data!.houses)}',
-            ),
-            trailing: Text(
-              '${p.speed.toStringAsFixed(3)}°/g ${p.speed < 0 ? 'R' : ''}',
-            ),
-          ),
+        const EphemerisDownloadPanel(),
+        const SwephBridgePanel(),
+        const Text(
+          'Gezegen haritaları ve özel noktalar natal motor ve zodyak ayarını devralır. Katalog ve ufuk olayları Swiss hesaplama politikası kullanır.',
+        ),
         ExpansionTile(
-          title: const Text('Ev başlangıçları'),
+          title: const Text('Açı orb ayarları'),
           children: [
-            for (var i = 0; i < 12; i++)
+            for (final a in orbs.keys)
               ListTile(
-                title: Text('Ev ${i + 1}'),
-                trailing: Text(degree(data!.houses[i])),
+                title: Text('$a°'),
+                subtitle: Slider(
+                  value: orbs[a]!,
+                  min: 0,
+                  max: 12,
+                  divisions: 24,
+                  label: '${orbs[a]}°',
+                  onChanged: (v) => setState(() => orbs[a] = v),
+                ),
+                trailing: Text('${orbs[a]}°'),
               ),
           ],
         ),
-        GraphPanel(
-          key: ValueKey(('GraphPanel', data, orbs.toString())),
-          natal: data!,
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-          system: system,
-          orbs: orbs,
+        SwitchListTile(
+          title: const Text('İsteğe bağlı AI (henüz bağlı değil)'),
+          value: ai,
+          onChanged: (v) {
+            setState(() => ai = v);
+            persist();
+          },
         ),
-        DynamicPanel(
-          key: ValueKey(('DynamicPanel', data, orbs.toString())),
-          natal: data!,
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-          system: system,
-          orbs: orbs,
+      ],
+      if (section == Section.reports) ...[
+        const Text(
+          'Raporu ilgili modülde açıp Kaydet ile arşivleyin. Kaydedilen raporlar tüm profilleri kapsar.',
         ),
-        ExtraPanel(
-          key: ValueKey(('ExtraPanel', data, orbs.toString())),
-          chart: data!,
-          utc: utc(),
-        ),
-        CatalogPanel(
-          key: ValueKey(('CatalogPanel', data, orbs.toString())),
-          chart: data!,
-          utc: utc(),
-          latitude: double.parse(fields[3].text),
-          longitude: double.parse(fields[4].text),
-          system: system,
-        ),
-        MidpointPanel(
-          key: ValueKey(('MidpointPanel', data, orbs.toString())),
-          chart: data!,
-        ),
-        HamburgPanel(
-          key: ValueKey(('HamburgPanel', data, orbs.toString())),
-          chart: data!,
-          utc: utc(),
-        ),
-        UranianLayersPanel(
-          key: ValueKey(('UranianLayersPanel', data, orbs.toString())),
-          natal: data!,
-          birth: utc(),
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-          system: system,
-        ),
-        PrimaryPanel(
-          key: ValueKey(('PrimaryPanel', data, orbs.toString())),
-          chart: data!,
-          birth: utc(),
-          latitude: double.parse(fields[3].text),
-        ),
-        AlmutenPanel(
-          key: ValueKey(('AlmutenPanel', data, orbs.toString())),
-          chart: data!,
-          birth: utc(),
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-        ),
-        AccidentalPanel(
-          key: ValueKey(('AccidentalPanel', data, orbs.toString())),
-          chart: data!,
-          utc: utc(),
-          system: system,
-        ),
-        FigurisPanel(
-          key: ValueKey(('FigurisPanel', data, orbs.toString())),
-          chart: data!,
-          birth: utc(),
-          offsetMinutes: wallTime().difference(utc()).inMinutes,
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-        ),
-        ProPanel(
-          data: data!,
-          orbs: orbs,
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-          system: system,
-        ),
-        PredictivePanel(
-          key: ValueKey(('PredictivePanel', data, orbs.toString())),
-          birth: utc(),
-          natal: data!,
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-          system: system,
-          orbs: orbs,
-        ),
-        RelationshipPanel(
-          key: ValueKey(('RelationshipPanel', data, orbs.toString())),
-          profile: fields[0].text,
-          natal: data!,
-          birth: utc(),
-          lat: double.parse(fields[3].text),
-          lon: double.parse(fields[4].text),
-          system: system,
-          orbs: orbs,
-        ),
-        const Text('Açılar'),
-        for (final a in aspects(data!.planets, orbs))
-          ListTile(
-            title: Text('${a.a.name} – ${a.b.name}'),
-            subtitle: Text('${a.angle}° • ${a.phase}'),
-            trailing: Text('${a.orb.toStringAsFixed(2)}°'),
+        const ReportArchive(),
+      ],
+      if (data == null &&
+          ![
+            Section.home,
+            Section.settings,
+            Section.profiles,
+          ].contains(section)) ...[
+        if (fields[1].text.isEmpty)
+          FilledButton(
+            onPressed: () => go(Section.profiles),
+            child: const Text('Profil bilgilerini gir'),
+          )
+        else
+          FilledButton(
+            onPressed: installing || preparing ? null : calculate,
+            child: const Text('Haritayı hesapla'),
           ),
       ],
-      SwitchListTile(
-        title: const Text('İsteğe bağlı AI (henüz bağlı değil)'),
-        value: ai,
-        onChanged: (v) {
-          setState(() => ai = v);
-          persist();
-        },
-      ),
+      if (data != null) ...[
+        if (section == Section.profiles)
+          FilledButton(
+            onPressed: () => go(Section.natal),
+            child: const Text('Haritayı göster'),
+          ),
+        if ([Section.natal, Section.reports].contains(section))
+          ReportButton(
+            'Natal',
+            () => [
+              chartText(data!),
+              for (final a in aspects(data!.planets, orbs))
+                '${a.a.name} – ${a.b.name} ${a.angle}° ${a.phase} Δ${a.orb}°',
+            ].join('\n'),
+          ),
+
+        if ([
+          Section.natal,
+          Section.forecast,
+          Section.uranian,
+        ].contains(section))
+          OutlinedButton.icon(
+            icon: const Icon(Icons.layers),
+            label: const Text('Katmanlı harita ve kadranlar'),
+            onPressed: () {
+              final request = ChartRequest(
+                data!,
+                utc(),
+                double.parse(fields[3].text),
+                double.parse(fields[4].text),
+                system,
+                fields[0].text,
+                orbs,
+              );
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => ChartStudio(request)),
+              );
+            },
+          ),
+
+        if (section == Section.natal) ...[
+          SizedBox(
+            height: 340,
+            child: InteractiveViewer(
+              child: CustomPaint(
+                painter: Wheel(data!, aspects(data!.planets, orbs)),
+              ),
+            ),
+          ),
+          Text('ASC ${degree(data!.asc)}\nMC ${degree(data!.mc)}'),
+          for (final p in data!.planets)
+            ListTile(
+              title: Text(p.name),
+              subtitle: Text(
+                '${degree(p.longitude)} • Ev ${houseOf(p.longitude, data!.houses)}',
+              ),
+              trailing: Text(
+                '${p.speed.toStringAsFixed(3)}°/g ${p.speed < 0 ? 'R' : ''}',
+              ),
+            ),
+          ExpansionTile(
+            title: const Text('Ev başlangıçları'),
+            children: [
+              for (var i = 0; i < 12; i++)
+                ListTile(
+                  title: Text('Ev ${i + 1}'),
+                  trailing: Text(degree(data!.houses[i])),
+                ),
+            ],
+          ),
+          const Text('Açılar'),
+          for (final a in aspects(data!.planets, orbs))
+            ListTile(
+              title: Text('${a.a.name} – ${a.b.name}'),
+              subtitle: Text('${a.angle}° • ${a.phase}'),
+              trailing: Text('${a.orb.toStringAsFixed(2)}°'),
+            ),
+        ],
+        if (section == Section.charts)
+          GraphPanel(
+            key: ValueKey(('GraphPanel', data, orbs.toString())),
+            natal: data!,
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+            system: system,
+            orbs: orbs,
+          ),
+
+        if ([Section.reports, Section.forecast].contains(section))
+          DynamicPanel(
+            key: ValueKey(('DynamicPanel', data, orbs.toString())),
+            natal: data!,
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+            system: system,
+            orbs: orbs,
+          ),
+
+        if (section == Section.catalog)
+          ExtraPanel(
+            key: ValueKey(('ExtraPanel', data, orbs.toString())),
+            chart: data!,
+            utc: utc(),
+          ),
+
+        if (section == Section.events)
+          const Text(
+            'Katalogdan sabit yıldız seçip hesaplayın. Yıldız olayları ve ufuk analizleri sonuçların altında açılır.',
+          ),
+        if ([Section.catalog, Section.events].contains(section))
+          CatalogPanel(
+            key: ValueKey(('CatalogPanel', data, orbs.toString())),
+            chart: data!,
+            utc: utc(),
+            latitude: double.parse(fields[3].text),
+            longitude: double.parse(fields[4].text),
+            system: system,
+          ),
+
+        if (section == Section.uranian) ...[
+          MidpointPanel(
+            key: ValueKey(('MidpointPanel', data, orbs.toString())),
+            chart: data!,
+          ),
+          HamburgPanel(
+            key: ValueKey(('HamburgPanel', data, orbs.toString())),
+            chart: data!,
+            utc: utc(),
+          ),
+          UranianLayersPanel(
+            key: ValueKey(('UranianLayersPanel', data, orbs.toString())),
+            natal: data!,
+            birth: utc(),
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+            system: system,
+          ),
+        ],
+        if (section == Section.forecast) ...[
+          const Text('Dönüşler ve yöneltmeler'),
+          PredictivePanel(
+            key: ValueKey(('PredictivePanel', data, orbs.toString())),
+            birth: utc(),
+            natal: data!,
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+            system: system,
+            orbs: orbs,
+          ),
+          PrimaryPanel(
+            key: ValueKey(('PrimaryPanel', data, orbs.toString())),
+            chart: data!,
+            birth: utc(),
+            latitude: double.parse(fields[3].text),
+          ),
+        ],
+        if (section == Section.advanced) ...[
+          AlmutenPanel(
+            key: ValueKey(('AlmutenPanel', data, orbs.toString())),
+            chart: data!,
+            birth: utc(),
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+          ),
+          AccidentalPanel(
+            key: ValueKey(('AccidentalPanel', data, orbs.toString())),
+            chart: data!,
+            utc: utc(),
+            system: system,
+          ),
+          FigurisPanel(
+            key: ValueKey(('FigurisPanel', data, orbs.toString())),
+            chart: data!,
+            birth: utc(),
+            offsetMinutes: wallTime().difference(utc()).inMinutes,
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+          ),
+          ProPanel(
+            data: data!,
+            orbs: orbs,
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+            system: system,
+          ),
+        ],
+        if (section == Section.relationship)
+          RelationshipPanel(
+            key: ValueKey(('RelationshipPanel', data, orbs.toString())),
+            profile: fields[0].text,
+            natal: data!,
+            birth: utc(),
+            lat: double.parse(fields[3].text),
+            lon: double.parse(fields[4].text),
+            system: system,
+            orbs: orbs,
+          ),
+      ],
       const Text('Astrolojik yorumlar bilimsel öngörü değildir.'),
     ],
   );

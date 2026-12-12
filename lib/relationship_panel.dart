@@ -208,7 +208,8 @@ class _RelationshipPanelState extends State<RelationshipPanel> {
                   ? number.text
                   : mode == "drac"
                   ? widget.birth
-                  : DateTime.parse(date.text).toUtc()} $error\n${chart == null ? positions(points!) : chartText(chart!)}',
+                  : DateTime.parse(date.text).toUtc()} $error\n${chart == null ? positions(points!) : chartText(chart!)}\n${[if (comparison)
+                for (final a in crossAspects(widget.natal.planets, points!, widget.orbs)) '${a.a.name} / ${a.b.name} ${a.angle}° Δ${a.orb}°'].join('\n')}',
         ),
         for (final p in points!)
           ListTile(title: Text(p.name), trailing: Text(degree(p.longitude))),

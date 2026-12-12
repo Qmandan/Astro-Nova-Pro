@@ -72,17 +72,27 @@ class DynamicReport {
         if (!selected.contains(p.name)) continue;
         double lon(DateTime t) => at(t).planets[i].longitude;
         double speed(DateTime t) => at(t).planets[i].speed;
-        if ((p.speed < 0) != (cb.planets[i].speed < 0) ||
-            (a == start && p.speed == 0 && cb.planets[i].speed != 0))
+        final nextSpeed = cb.planets[i].speed;
+        // A station exactly on a sample belongs to the preceding interval.
+        if (p.speed != 0 && nextSpeed == 0) {
+          events.add(
+            DynamicEvent(
+              b,
+              '${p.name}: ${p.speed > 0 ? "Retro başlangıcı" : "Direkt hareket"}',
+            ),
+          );
+        } else if (nextSpeed != 0 &&
+            (p.speed * nextSpeed < 0 || (a == start && p.speed == 0))) {
           crossing(
             a,
             b,
             speed,
-            '${p.name}: ${cb.planets[i].speed < 0 ? 'Retro başlangıcı' : 'Direkt hareket'}',
+            '${p.name}: ${nextSpeed < 0 ? "Retro başlangıcı" : "Direkt hareket"}',
           );
+        }
         // Split angular searches at a detected station, preserving both crossings.
         final cuts = <DateTime>[a];
-        if ((speed(a) < 0) != (speed(b) < 0)) {
+        if (p.speed * nextSpeed < 0) {
           var lo = a, hi = b;
           final negative = speed(a) < 0;
           while (hi.difference(lo).inMilliseconds > 1000) {
@@ -128,7 +138,7 @@ class DynamicReport {
                 continue;
               final targets = <double>{
                 norm(n.longitude + angle),
-                norm(n.longitude - angle),
+                if (angle != 0 && angle != 180) norm(n.longitude - angle),
               };
               for (final target in targets) {
                 final label = '${p.name} – natal ${n.name} $angle°';

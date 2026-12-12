@@ -35,6 +35,12 @@ class _DynamicPanelState extends State<DynamicPanel> {
   List<DynamicEvent> events = [];
   bool busy = false;
   String message = '';
+  void clearScan() {
+    interval = null;
+    events = [];
+    message = '';
+  }
+
   @override
   void dispose() {
     start.dispose();
@@ -86,6 +92,7 @@ class _DynamicPanelState extends State<DynamicPanel> {
     children: [
       TextField(
         controller: start,
+        onChanged: (_) => setState(clearScan),
         enabled: !busy,
         decoration: const InputDecoration(
           labelText: 'Başlangıç UTC (ISO 8601)',
@@ -93,6 +100,7 @@ class _DynamicPanelState extends State<DynamicPanel> {
       ),
       TextField(
         controller: end,
+        onChanged: (_) => setState(clearScan),
         enabled: !busy,
         decoration: const InputDecoration(
           labelText: 'Bitiş UTC (en fazla 366 gün)',
@@ -109,8 +117,10 @@ class _DynamicPanelState extends State<DynamicPanel> {
                       ? null
                       : (v) => setState(() {
                         if (v) {
+                          clearScan();
                           selected.add(p.name);
                         } else {
+                          clearScan();
                           selected.remove(p.name);
                         }
                       }),

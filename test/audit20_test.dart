@@ -7,6 +7,31 @@ void main() {
   final t = DateTime.utc(2026), end = tPlus(3);
   ChartData chart(double x) =>
       ChartData([Planet('T', x, 1)], List.filled(12, 0), 0, 90);
+
+  test('station on sample does not lose direct to retrograde change', () {
+    final report = DynamicReport((d) {
+      final x = d.difference(t).inSeconds / 3600 - 3;
+      return ChartData(
+        [Planet('T', 1 - x * x, -48 * x)],
+        List.filled(12, 0),
+        0,
+        90,
+      );
+    });
+    final events = report.scan(t, tPlus(6), chart(0), {0: 2}, {'T'});
+    expect(
+      events.where((e) => e.label.endsWith('Retro başlangıcı')).single.utc,
+      tPlus(3),
+    );
+    expect(events.where((e) => e.label.endsWith('kesin açı')), hasLength(2));
+    expect(timeSpans(events, t, tPlus(6)), hasLength(1));
+  });
+  test('opposition has one target at fractional longitude', () {
+    final events = DynamicReport(
+      (d) => chart(179.1 + d.difference(t).inSeconds / 3600),
+    ).scan(t, end, chart(0.1), {180: 0.5}, {'T'});
+    expect(events.where((e) => e.label.endsWith('kesin açı')), hasLength(1));
+  });
   for (final direction in [1, -1]) {
     test('overlapping orb union $direction', () {
       final events = DynamicReport(

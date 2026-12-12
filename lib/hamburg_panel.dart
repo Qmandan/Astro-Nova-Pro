@@ -514,7 +514,14 @@ class _HamburgPanelState extends State<HamburgPanel> {
         if (result != null)
           ReportButton(
             'Hamburg • Moshier • $dial° • orb $orb°',
-            () => '${positions(points)}\n${result!.errors}',
+            () => [
+              positions(points),
+              if (incomplete)
+                'Eksik veri • resimler hesaplanmadı. ${result!.errors} ${asteroidReport?.errors ?? ""}',
+              if (t != null)
+                for (final p in hits)
+                  '${t.name} = ${p.a.name} + ${p.b.name} − ${p.c.name} Δ${dialDistance(t.longitude, p.longitude, dial)}°',
+            ].join('\n'),
           ),
         const Text(
           'Varsayımsal göstergeler • Moshier tabanlı ayrı hesaplama • bilimsel gök cismi değildir.',

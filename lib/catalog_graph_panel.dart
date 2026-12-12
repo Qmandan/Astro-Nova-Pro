@@ -39,6 +39,11 @@ class _CatalogGraphState extends State<CatalogGraphPanel> {
   num dial = 90;
   int hours = 6;
   String error = '';
+  void clearScan() {
+    result = null;
+    error = '';
+  }
+
   @override
   void dispose() {
     start.dispose();
@@ -91,6 +96,7 @@ class _CatalogGraphState extends State<CatalogGraphPanel> {
       children: [
         TextField(
           controller: start,
+          onChanged: (_) => setState(clearScan),
           enabled: !busy,
           decoration: const InputDecoration(
             labelText: 'Başlangıç UTC (ISO 8601)',
@@ -98,6 +104,7 @@ class _CatalogGraphState extends State<CatalogGraphPanel> {
         ),
         TextField(
           controller: end,
+          onChanged: (_) => setState(clearScan),
           enabled: !busy,
           decoration: const InputDecoration(
             labelText: 'Bitiş UTC (en fazla 366 gün)',
@@ -117,8 +124,10 @@ class _CatalogGraphState extends State<CatalogGraphPanel> {
                           ? null
                           : (v) => setState(() {
                             if (v == true) {
+                              clearScan();
                               selected.add(p.entry.key);
                             } else {
+                              clearScan();
                               selected.remove(p.entry.key);
                             }
                           }),
@@ -133,7 +142,13 @@ class _CatalogGraphState extends State<CatalogGraphPanel> {
             for (final h in [6, 12, 24])
               DropdownMenuItem(value: h, child: Text('$h saat örnekleme')),
           ],
-          onChanged: busy ? null : (v) => setState(() => hours = v!),
+          onChanged:
+              busy
+                  ? null
+                  : (v) => setState(() {
+                    clearScan();
+                    hours = v!;
+                  }),
         ),
         DropdownButton<num>(
           value: dial,
