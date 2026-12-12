@@ -63,7 +63,7 @@ typedef HouseN = f.Int32 Function(f.Double,f.Double,f.Double,f.Int32,f.Pointer<f
 typedef HouseD = int Function(double,double,double,int,f.Pointer<f.Double>,f.Pointer<f.Double>);
 class Ephemeris {
  final f.DynamicLibrary lib;
- Ephemeris():lib=_open();
+ Ephemeris():lib=_library;
  static f.DynamicLibrary _open(){
   try {return Platform.isIOS?f.DynamicLibrary.process():_openAndroid();}
   catch(e){throw StateError('Swiss Ephemeris native kütüphanesi yüklenemedi: $e');}
@@ -79,11 +79,11 @@ class Ephemeris {
   } finally {calloc.free(buffer);}
  }
  void checkSymbols(){
-  for(final name in ['swe_version','swe_calc_ut','swe_houses','swe_fixstar2_ut','swe_fixstar2_mag','swe_rise_trans','swe_heliacal_ut','swe_set_ephe_path','swe_set_jpl_file','swe_azalt']){
+  for(final name in ['astro_enter','astro_leave','swe_version','swe_calc_ut','swe_houses','swe_fixstar2_ut','swe_fixstar2_mag','swe_rise_trans','swe_heliacal_ut','swe_set_ephe_path','swe_set_jpl_file','swe_azalt']){
    if(!lib.providesSymbol(name))throw StateError('Eksik native fonksiyon: $name');
   }
  }
- double solarRa(DateTime utc,EngineSettings settings){
+ double solarRa(DateTime utc,EngineSettings settings)=> withSwiss(settings, () {
   final mode=settings.mode,path=settings.path,jplFile=settings.jplFile;
   final xx=calloc<f.Double>(6),err=calloc<f.Char>(256);
   try {
@@ -100,8 +100,8 @@ class Ephemeris {
    if(!engineMatches(result,mode)||!xx[0].isFinite)throw StateError('Güneş RA hesaplanamadı: ${err.cast<Utf8>().toDartString()}');
    return xx[0];
   } finally {calloc.free(xx);calloc.free(err);}
- }
- bool moonAboveHorizon(DateTime utc,EngineSettings settings,double lat,double lon,{DateTime? orientationUtc}){
+ });
+ bool moonAboveHorizon(DateTime utc,EngineSettings settings,double lat,double lon,{DateTime? orientationUtc})=> withSwiss(settings, () {
   final moon=settings.calculate(this,utc,lat,lon,'W').planets[1];
   final geo=calloc<f.Double>(3),input=calloc<f.Double>(3),output=calloc<f.Double>(3);
   try{geo[0]=lon;geo[1]=lat;input[0]=moon.longitude;input[1]=moon.latitude!;input[2]=1;
@@ -116,8 +116,8 @@ class Ephemeris {
    }finally{calloc.free(eq);calloc.free(err);}
    if(!output[1].isFinite)throw StateError('Ay ufuk yüksekliği hesaplanamadı');return output[1]>=0;
   }finally{calloc.free(geo);calloc.free(input);calloc.free(output);}
- }
- ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode,Ayanamsa? ayanamsa,bool meanHouses=false}) {
+ });
+ ChartData calculate(DateTime utc,double lat,double lon,String system,{EphemerisMode mode=EphemerisMode.moshier,String path="",String jplFile="de431.eph",LunarNodeMode nodeMode=LunarNodeMode.trueNode,Ayanamsa? ayanamsa,bool meanHouses=false}) => withSwiss(EngineSettings(path:path, mode:mode, ayanamsa:ayanamsa, jplFile:jplFile), () {
   if(!lat.isFinite || !lon.isFinite || lat.abs()>=90 || lon.abs()>180 || !supportedHouseSystems.containsKey(system)) throw ArgumentError('Konum veya ev sistemi geçersiz');
   final jd=2440587.5+utc.millisecondsSinceEpoch/86400000.0;
   final calc=lib.lookupFunction<CalcN,CalcD>('swe_calc_ut');
@@ -163,5 +163,51 @@ class Ephemeris {
    }finally{calloc.free(geo);calloc.free(horizontal);}
    return ChartData(planets,List.generate(12,(i)=>cusps[i+1]),angles[0],angles[1],vertex:angles[3].isFinite?angles[3]:null,solarAltitude:altitude,settings:EngineSettings(mode:mode,path:path,jplFile:jplFile,nodeMode:nodeMode,ayanamsa:ayanamsa,meanHouses:meanHouses));
   } finally {calloc.free(xx);calloc.free(err);calloc.free(cusps);calloc.free(angles);}
- }
+ });
+}
+
+// All stateful FFI callers enter the same native gate. Never await here.
+// Nested synchronous calls (e.g. moonAboveHorizon -> calculate) share one
+// transaction. The Dart flag only detects nesting, never cross-isolate access.
+typedef _EnterNative =
+    f.Int32 Function(f.Pointer<Utf8>, f.Int32, f.Int32, f.Pointer<Utf8>);
+typedef _Enter = int Function(f.Pointer<Utf8>, int, int, f.Pointer<Utf8>);
+final _library = Ephemeris._open();
+final _enter = _library.lookupFunction<_EnterNative, _Enter>('astro_enter');
+final _leave = _library.lookupFunction<f.Int32 Function(), int Function()>(
+  'astro_leave',
+);
+(String, EphemerisMode, int, String)? _activeSwiss;
+
+T withSwiss<T>(EngineSettings settings, T Function() body) {
+  final path = settings.path;
+  final sid = settings.ayanamsa?.nativeId ?? -1;
+  final file = settings.mode == EphemerisMode.jpl ? settings.jplFile : '';
+  final identity = (path, settings.mode, sid, file);
+  if (_activeSwiss != null) {
+    if (identity != _activeSwiss)
+      throw StateError('İç içe farklı efemeris ayarları');
+    return body();
+  }
+  if (path.contains('\x00') || file.contains('\x00'))
+    throw ArgumentError('Geçersiz efemeris yolu');
+  final release = _leave;
+  final dir = path.toNativeUtf8(), jpl = file.toNativeUtf8();
+  try {
+    final status = _enter(dir, engineFlag(settings.mode), sid, jpl);
+    if (status != 0)
+      throw StateError('Native efemeris oturumu açılamadı ($status)');
+    try {
+      _activeSwiss = identity;
+      final value = body();
+      if (value is Future) throw StateError('Native işlem senkron olmalı');
+      return value;
+    } finally {
+      _activeSwiss = null;
+      if (release() != 0) throw StateError('Native kilit bırakılamadı');
+    }
+  } finally {
+    calloc.free(dir);
+    calloc.free(jpl);
+  }
 }

@@ -9,7 +9,7 @@ typedef HelN=f.Int32 Function(f.Double,f.Pointer<f.Double>,f.Pointer<f.Double>,f
 typedef HelD=int Function(double,f.Pointer<f.Double>,f.Pointer<f.Double>,f.Pointer<f.Double>,f.Pointer<f.Char>,int,int,f.Pointer<f.Double>,f.Pointer<f.Char>);
 DateTime fromJulian(double jd)=>DateTime.fromMillisecondsSinceEpoch(((jd-2440587.5)*86400000).round(),isUtc:true);
 class StarEvent {final String label;final DateTime? utc;final String? error;const StarEvent(this.label,this.utc,this.error);}
-List<StarEvent> starEvents(CatalogEntry entry,DateTime start,String path,double lat,double lon,{double altitude=0,double pressure=1013.25,double temperature=15,bool refraction=true,bool heliacal=false,int? bodyId,bool discCenter=false,EngineSettings? settings}){
+List<StarEvent> starEvents(CatalogEntry entry,DateTime start,String path,double lat,double lon,{double altitude=0,double pressure=1013.25,double temperature=15,bool refraction=true,bool heliacal=false,int? bodyId,bool discCenter=false,EngineSettings? settings})=> withSwiss(settings??EngineSettings(path:path, mode:EphemerisMode.swiss), () {
  if((entry.number!=null&&bodyId==null)||![lat,lon,altitude,pressure,temperature].every((v)=>v.isFinite)||pressure<0||temperature<=-273.15||lat.abs()>=90||lon.abs()>180)throw ArgumentError('Yıldız veya konum geçersiz');
  final engine=Ephemeris();
  if(settings!=null)engine.solarRa(start,settings);
@@ -25,4 +25,4 @@ List<StarEvent> starEvents(CatalogEntry entry,DateTime start,String path,double 
  if(heliacal&&bodyId==null){final hel=lib.lookupFunction<HelN,HelD>('swe_heliacal_ut');for(final e in const {1:'Helyak doğuş',2:'Helyak batış',3:'Akşam ilk görünüş',4:'Sabah son görünüş',5:'Akronikal doğuş',6:'Akronikal batış'}.entries){run(e.value,()=>hel(jd,geo,atm,obs,buf,e.key,2,out,err));}}
  return results;
  }finally{for(final p in [dir,name,buf,err,geo,atm,obs,out]){calloc.free(p);}}
-}
+});

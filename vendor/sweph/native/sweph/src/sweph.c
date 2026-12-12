@@ -1230,9 +1230,12 @@ static void swi_close_keep_topo_etc(void)
 /* closes all open files, frees space of planetary data, 
  * deletes memory of all computed positions 
  */
+/* Astro Nova: invalidate function-local last-star caches on full close. */
+static TLS unsigned long astro_star_generation;
 void CALL_CONV swe_close(void) 
 {
   int i;
+  ++astro_star_generation;
   /* close SWISSEPH files */
   for (i = 0; i < SEI_NEPHFILES; i ++) {
     if (swed.fidat[i].fptr != NULL) 
@@ -6823,6 +6826,7 @@ int32 CALL_CONV swe_fixstar2(char *star, double tjd, int32 iflag,
   char sstar[SWI_STAR_LENGTH + 1];
   //static TLS char slast_stardata[AS_MAXCH];
   static TLS char slast_starname[AS_MAXCH];
+  static TLS unsigned long last_generation;
   static TLS struct fixed_star last_stardata;
   char srecord[AS_MAXCH + 20];	/* 20 byte for SE_STARFILE */
   int retc;
@@ -6838,7 +6842,7 @@ int32 CALL_CONV swe_fixstar2(char *star, double tjd, int32 iflag,
   if (retc == ERR)
     goto return_err;
   /* star elements from last call: */
-  if (swed.n_fixstars_records > 0 && strcmp(slast_starname, sstar) == 0) {
+  if (swed.n_fixstars_records > 0 && last_generation == astro_star_generation && strcmp(slast_starname, sstar) == 0) {
  //   strcpy(srecord, slast_stardata);
     stardata = last_stardata;
     goto found;
@@ -6859,6 +6863,7 @@ int32 CALL_CONV swe_fixstar2(char *star, double tjd, int32 iflag,
   found:
   //strcpy(slast_stardata, srecord);
   last_stardata = stardata;
+  last_generation = astro_star_generation;
   strcpy(slast_starname, sstar);
   if ((retc = fixstar_calc_from_struct(&stardata, tjd, iflag, star, xx, serr)) == ERR)
     goto return_err;
@@ -6913,6 +6918,7 @@ int32 CALL_CONV swe_fixstar2_mag(char *star, double *mag, char *serr)
   char sstar[SWI_STAR_LENGTH + 1];
   //static TLS char slast_stardata[AS_MAXCH];
   static TLS char slast_starname[AS_MAXCH];
+  static TLS unsigned long last_generation;
   static TLS struct fixed_star last_stardata;
   int retc;
   struct fixed_star stardata;
@@ -6923,7 +6929,7 @@ int32 CALL_CONV swe_fixstar2_mag(char *star, double *mag, char *serr)
   if (retc == ERR)
     goto return_err;
   /* star elements from last call: */
-  if (swed.n_fixstars_records > 0 && strcmp(slast_starname, sstar) == 0) {
+  if (swed.n_fixstars_records > 0 && last_generation == astro_star_generation && strcmp(slast_starname, sstar) == 0) {
  //   strcpy(srecord, slast_stardata);
     stardata = last_stardata;
     goto found;
@@ -6934,6 +6940,7 @@ int32 CALL_CONV swe_fixstar2_mag(char *star, double *mag, char *serr)
   /******************************************************/
   found:
   last_stardata = stardata;
+  last_generation = astro_star_generation;
   strcpy(slast_starname, sstar);
   *mag = stardata.mag;
   sprintf(star, "%s,%s", stardata.starname, stardata.starbayer);
@@ -7900,6 +7907,7 @@ int32 CALL_CONV swe_fixstar(char *star, double tjd, int32 iflag,
   char sstar[SWI_STAR_LENGTH + 1];
   static TLS char slast_stardata[AS_MAXCH];
   static TLS char slast_starname[AS_MAXCH];
+  static TLS unsigned long last_generation;
   char srecord[AS_MAXCH + 20], *sp;	/* 20 byte for SE_STARFILE */
   int retc;
   if (serr != NULL)
@@ -7920,7 +7928,7 @@ int32 CALL_CONV swe_fixstar(char *star, double tjd, int32 iflag,
       *sp = '\0';
   }
   /* star elements from last call: */
-  if (*slast_stardata != '\0' && strcmp(slast_starname, sstar) == 0) {
+  if (*slast_stardata != '\0' && last_generation == astro_star_generation && strcmp(slast_starname, sstar) == 0) {
     strcpy(srecord, slast_stardata);
     goto found;
   }
@@ -7938,6 +7946,7 @@ int32 CALL_CONV swe_fixstar(char *star, double tjd, int32 iflag,
     goto return_err;
   found:
   strcpy(slast_stardata, srecord);
+  last_generation = astro_star_generation;
   strcpy(slast_starname, sstar);
   if ((retc = swi_fixstar_calc_from_record(srecord, tjd, iflag, star, xx, serr)) == ERR)
     goto return_err;
@@ -7992,6 +8001,7 @@ int32 CALL_CONV swe_fixstar_mag(char *star, double *mag, char *serr)
   char sstar[SWI_STAR_LENGTH + 1];
   static TLS char slast_stardata[AS_MAXCH];
   static TLS char slast_starname[AS_MAXCH];
+  static TLS unsigned long last_generation;
   char srecord[AS_MAXCH + 20], *sp;	/* 20 byte for SE_STARFILE */
   struct fixed_star stardata;
   int retc;
@@ -8010,7 +8020,7 @@ int32 CALL_CONV swe_fixstar_mag(char *star, double *mag, char *serr)
       *sp = '\0';
   }
   /* star elements from last call: */
-  if (*slast_stardata != '\0' && strcmp(slast_starname, sstar) == 0) {
+  if (*slast_stardata != '\0' && last_generation == astro_star_generation && strcmp(slast_starname, sstar) == 0) {
     strcpy(srecord, slast_stardata);
     retc = fixstar_cut_string(srecord, star, &stardata, serr);
     if (retc == ERR) goto return_err;
@@ -8029,6 +8039,7 @@ int32 CALL_CONV swe_fixstar_mag(char *star, double *mag, char *serr)
     goto return_err;
   found:
   strcpy(slast_stardata, srecord);
+  last_generation = astro_star_generation;
   strcpy(slast_starname, sstar);
   *mag = dparams[7];
   return OK;

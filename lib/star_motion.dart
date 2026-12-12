@@ -10,7 +10,7 @@ class StarMotion {
  const StarMotion(this.j2000Ra,this.j2000Dec,this.dateRa,this.dateDec);
 }
 // Geometric astrometric direction, without annual aberration, deflection or nutation.
-StarMotion starMotion(CatalogEntry entry,DateTime utc,String path){
+StarMotion starMotion(CatalogEntry entry,DateTime utc,String path)=> withSwiss(EngineSettings(path:path, mode:EphemerisMode.swiss), () {
  if(entry.number!=null)throw ArgumentError('Sabit yıldız gerekli');
  final lib=Ephemeris().lib;
  final star=lib.lookupFunction<StarN,StarD>('swe_fixstar2_ut');
@@ -28,7 +28,7 @@ StarMotion starMotion(CatalogEntry entry,DateTime utc,String path){
  final fixed=run(base|32),date=run(base);
  return StarMotion(fixed[0],fixed[1],date[0],date[1]);
  }finally{for(final p in [dir,name,buf,err,out]){calloc.free(p);}}
-}
+});
 double signedDelta(double a,double b)=>norm(b-a+180)-180;
 class MotionComparison {
  final StarMotion first,last;

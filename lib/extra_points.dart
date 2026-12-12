@@ -60,7 +60,7 @@ Map<String,double> arabicLots(ChartData chart,{required bool day}) {
  'Ruh Noktası':evaluateLot(asc,sun,moon,day:day),
  };
 }
-ExtraResult calculateExtra(DateTime utc,String path,{EngineSettings? settings}) {
+ExtraResult calculateExtra(DateTime utc,String path,{EngineSettings? settings}) => withSwiss(EngineSettings(path:settings==null||settings.path.isEmpty?path:settings.path, mode:settings?.mode??EphemerisMode.swiss, ayanamsa:settings?.ayanamsa, jplFile:settings?.jplFile??"de431.eph"), () {
  final selected=settings??EngineSettings(mode:EphemerisMode.swiss,path:path);
  final dataPath=selected.path.isEmpty?path:selected.path;
  final zodiacFlag=selected.ayanamsa==null?0:65536;
@@ -98,4 +98,4 @@ ExtraResult calculateExtra(DateTime utc,String path,{EngineSettings? settings}) 
  }catch(e){for(final name in fixedStars){result.errors[name]='Sabit yıldız işlevi kullanılamıyor: $e';}}
  }finally{calloc.free(ptr);calloc.free(xx);calloc.free(err);}
  return result;
-}
+});

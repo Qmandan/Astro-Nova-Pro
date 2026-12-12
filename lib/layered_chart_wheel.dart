@@ -59,10 +59,14 @@ class LayeredChartWheel extends CustomPainter {
     projection(lon, period),
     projection(data.reference.asc, period),
   );
+  Size? _layoutSize;
+  List<WheelHit>? _hits;
+
   // Labels and hit targets share a layout. Unplaced labels retain their anchor.
   List<WheelHit> layout(Size s) {
+    if (_layoutSize == s) return _hits!;
     final result = <WheelHit>[];
-    final occupied = <Rect>[];
+    final occupied = _Occupancy();
     // A label must not cover another factor’s true longitude.
     for (final m in marks) {
       final outer =
@@ -88,14 +92,15 @@ class LayeredChartWheel extends CustomPainter {
           width: math.max(17, text.runes.length * 8.0),
           height: 18,
         );
-        if (occupied.any((o) => o.overlaps(rect))) continue;
+        if (occupied.overlaps(rect)) continue;
         box = rect;
         occupied.add(rect);
         break;
       }
       result.add(WheelHit(m, anchor, box, text));
     }
-    return result;
+    _layoutSize = s;
+    return _hits = List.unmodifiable(result);
   }
 
   List<ChartMark> hits(Size s, Offset p) => [
@@ -237,4 +242,29 @@ class LayeredChartWheel extends CustomPainter {
 
   @override
   bool shouldRepaint(LayeredChartWheel old) => old != this;
+}
+
+// Index exact rectangles in local cells. Dense catalogs no longer scan every
+// anchor for each candidate. The final overlap test and placement order stay
+// identical to the original greedy layout.
+class _Occupancy {
+  final _cells = <(int, int), List<Rect>>{};
+  static int cell(double x) => (x / 24).floor();
+  void add(Rect r) {
+    for (int x = cell(r.left); x <= cell(r.right); x++) {
+      for (int y = cell(r.top); y <= cell(r.bottom); y++) {
+        (_cells[(x, y)] ??= []).add(r);
+      }
+    }
+  }
+
+  bool overlaps(Rect r) {
+    for (int x = cell(r.left); x <= cell(r.right); x++) {
+      for (int y = cell(r.top); y <= cell(r.bottom); y++) {
+        final bucket = _cells[(x, y)];
+        if (bucket != null && bucket.any(r.overlaps)) return true;
+      }
+    }
+    return false;
+  }
 }

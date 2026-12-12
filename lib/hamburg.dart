@@ -8,7 +8,7 @@ class HamburgResult {
  final List<Planet> points; final Map<String,String> errors;
  HamburgResult(this.points,this.errors);
 }
-HamburgResult hamburgPoints(DateTime utc,String path){
+HamburgResult hamburgPoints(DateTime utc,String path)=> withSwiss(EngineSettings(path:path), () {
  if(!File('$path/seorbel.txt').existsSync()) throw StateError('seorbel.txt gerekli; varsayılan yörüngeye sessiz geçiş engellendi.');
  final lib=Ephemeris().lib;
  final p=path.toNativeUtf8(); final xx=calloc<f.Double>(6),err=calloc<f.Char>(256);
@@ -23,7 +23,7 @@ HamburgResult hamburgPoints(DateTime utc,String path){
  points.add(Planet(hamburgNames[i],xx[0],xx[3]));
  }return HamburgResult(points,errors);
  }finally{calloc.free(p);calloc.free(xx);calloc.free(err);}
-}
+});
 class PlanetPicture {final Planet a,b,c;final double longitude;PlanetPicture(this.a,this.b,this.c):longitude=normalize(a.longitude+b.longitude-c.longitude,360);}
 List<PlanetPicture> planetPictures(List<Planet> points){
  final result=<PlanetPicture>[];

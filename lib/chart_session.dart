@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'chart_layers.dart';
 import 'catalog.dart';
@@ -117,6 +119,27 @@ class ChartScene {
       warnings = List.unmodifiable(warnings);
 }
 
+// Only plain snapshots cross the isolate boundary. Keep preferences, UI
+// callbacks, native handles and cancellation checks on their owning side.
+typedef _SceneInput =
+    ({
+      ChartRequest request,
+      List<Kind> kinds,
+      Kind reference,
+      DateTime target,
+      bool extras,
+      bool pairs,
+      List<SavedUranianFormula> formulas,
+      List<String> selected,
+      List<String> excluded,
+      List<String> enabled,
+      List<String> numbers,
+    });
+
+// Bound outstanding work during scrubbing. Superseded queued requests skip
+// the worker. Never kill an isolate that might hold the native mutex.
+Future<void> _tail = Future<void>.value();
+
 Future<ChartScene> loadScene(
   ChartRequest request,
   List<Kind> kinds,
@@ -134,17 +157,76 @@ Future<ChartScene> loadScene(
   final enabled =
       prefs.getStringList('uranian.layers.hamburg.v1') ?? hamburgNames;
   final numbers = prefs.getStringList('uranian.layers.asteroids.v1') ?? [];
+  if (!current()) throw StateError('İstek iptal edildi');
+  final _SceneInput job = (
+    request: request,
+    kinds: List.unmodifiable(kinds),
+    reference: reference,
+    target: target,
+    extras: extras,
+    pairs: pairs,
+    formulas: List.unmodifiable(formulas),
+    selected: List.unmodifiable(selected),
+    excluded: List.unmodifiable(excluded),
+    enabled: List.unmodifiable(enabled),
+    numbers: List.unmodifiable(numbers),
+  );
+  if (!extras &&
+      !pairs &&
+      kinds.every((k) => k == Kind.natal || k == request.partner?.kind)) {
+    return _buildScene(job);
+  }
+  final previous = _tail;
+  final done = Completer<void>();
+  _tail = done.future;
+  try {
+    await previous;
+    if (!current()) throw StateError('İstek iptal edildi');
+    final scene = await compute(_buildScene, job, debugLabel: 'ChartScene');
+    if (!current()) throw StateError('İstek iptal edildi');
+    return scene;
+  } finally {
+    done.complete();
+  }
+}
+
+ChartScene _buildScene(_SceneInput input) {
+  final (
+    :request,
+    :kinds,
+    :reference,
+    :target,
+    :extras,
+    :pairs,
+    :formulas,
+    :selected,
+    :excluded,
+    :enabled,
+    :numbers,
+  ) = input;
   final path = request.natal.settings.path;
   final entries = <String, CatalogEntry>{};
   final warnings = <String>[];
   if (extras) {
     for (final id in {...selected, for (final n in numbers) 'asteroid:$n'}) {
-      if (id.startsWith('asteroid:'))
-        entries[id] = asteroid(int.parse(id.substring(9)));
+      if (id.startsWith('asteroid:')) {
+        try {
+          final entry = asteroid(int.parse(id.substring(9)));
+          entries[entry.key] = entry;
+        } on ArgumentError catch (e) {
+          warnings.add('$id • $e');
+        } on FormatException catch (e) {
+          warnings.add('$id • $e');
+        }
+      }
     }
     if (selected.any((s) => s.startsWith('star:'))) {
-      for (final e in loadStars(path)) {
-        if (selected.contains(e.key)) entries[e.key] = e;
+      try {
+        for (final e in loadStars(path)) {
+          if (selected.contains(e.key)) entries[e.key] = e;
+        }
+      } catch (e) {
+        warnings.add("Yıldız kataloğu • $e");
       }
     }
     for (final id in selected) {
@@ -155,95 +237,11 @@ Future<ChartScene> loadScene(
   final layers = <ChartLayer>[], marks = <ChartMark>[];
   final positions = <String, double>{};
   for (final k in kinds) {
-    // Yield between synchronous native calls. No second native worker is launched.
-    await Future<void>.delayed(Duration.zero);
-    if (!current()) throw StateError('İstek iptal edildi');
     final l = request.resolve(k, target);
     layers.add(l);
     final local = coreMarks(l).toList();
     final u = uranianIds[k];
-    if (extras && k != Kind.composite) {
-      final arc = k == Kind.solarArc;
-      final sidereal = l.settings.ayanamsa != null;
-      if (sidereal) warnings.add('${l.label} • Hamburg yalnız tropikal');
-      if (!arc) {
-        if (!sidereal) {
-          final h = hamburgPoints(l.utc, path);
-          warnings.addAll(
-            h.errors.entries.map((e) => '${l.label} • ${e.key}: ${e.value}'),
-          );
-          for (final p in h.points) {
-            local.add(
-              ChartMark(
-                l,
-                'hamburg:${p.name}',
-                p.name,
-                p.longitude,
-                speed: p.speed,
-                detail: 'Hamburg',
-              ),
-            );
-          }
-        }
-        if (entries.isNotEmpty) {
-          final r = calculateCatalog(
-            l.utc,
-            path,
-            entries.values.toList(),
-            ayanamsa: l.settings.ayanamsa,
-          );
-          warnings.addAll(r.errors.values.map((e) => '${l.label} • $e'));
-          for (final p in r.positions) {
-            local.add(
-              ChartMark(
-                l,
-                p.entry.key,
-                p.entry.name,
-                p.longitude,
-                number: p.entry.number,
-                speed: p.speed,
-                detail:
-                    '${p.entry.number == null ? "Sabit yildız • ${p.entry.query}" : "Küçük gezegen"} • ${p.backend}',
-              ),
-            );
-          }
-        }
-      } else if (!sidereal) {
-        final sun = l.planets.firstWhere((p) => p.name == 'Güneş');
-        final delta = wrap(
-          sun.longitude -
-              request.natal.planets
-                  .firstWhere((p) => p.name == 'Güneş')
-                  .longitude,
-        );
-        for (final f in uranianCatalogLayer(
-          UranianLayer.solarArc,
-          request.natal.utc,
-          path,
-          hamburg: hamburgNames.toSet(),
-          asteroids:
-              entries.values.map((e) => e.number).whereType<int>().toSet(),
-          solarArc: delta,
-        )) {
-          final n = int.tryParse(f.id.catalogId);
-          local.add(
-            ChartMark(
-              l,
-              n == null ? 'hamburg:${f.id.catalogId}' : 'asteroid:$n',
-              n == null ? f.id.catalogId : asteroid(n).name,
-              f.longitude,
-              number: n,
-            ),
-          );
-        }
-        if (entries.values.any((e) => e.number == null))
-          warnings.add('Solar arc • yildız desteği yok');
-      } else {
-        warnings.add('Sideral solar arc • katalog desteği yok');
-      }
-    } else if (extras) {
-      warnings.add('Kompozit • ek katalog desteği yok');
-    }
+    if (extras) _addCatalog(request, l, entries.values, local, warnings);
     marks.addAll(local);
     final eligible = <Planet>[];
     for (final m in local) {
@@ -261,7 +259,20 @@ Future<ChartScene> loadScene(
         final id =
             UranianFactorId(u, kind, m.id.substring(m.id.indexOf(':') + 1)).key;
         if (excluded.contains(id)) continue;
-        if (l.settings.ayanamsa == null) positions[id] = m.longitude;
+        // Only factors produced by the existing Uranian engines may
+        // participate. Vertex, derived south node and stars are visual here.
+        final supported = switch (kind) {
+          UranianFactorKind.planet => l.planets.any((p) => p.name == m.name),
+          UranianFactorKind.personalPoint => const {
+            'ASC',
+            'MC',
+            'Aries',
+          }.contains(m.name),
+          UranianFactorKind.asteroid || UranianFactorKind.hamburg => true,
+          _ => false,
+        };
+        if (supported && l.settings.ayanamsa == null)
+          positions[id] = m.longitude;
       }
       if (kind == UranianFactorKind.planet ||
           kind == UranianFactorKind.personalPoint)
@@ -299,4 +310,89 @@ Future<ChartScene> loadScene(
     }
   }
   return ChartScene(data, marks, warnings);
+}
+
+// Keep strict scan/catalog APIs unchanged. A chart can present a partial
+// report with named failures, while calculations never receive substitutes.
+void _addCatalog(
+  ChartRequest request,
+  ChartLayer layer,
+  Iterable<CatalogEntry> entries,
+  List<ChartMark> marks,
+  List<String> warnings,
+) {
+  final path = request.natal.settings.path;
+  final directed = layer.kind == Kind.solarArc;
+  final sidereal = layer.settings.ayanamsa;
+  void warn(String message) => warnings.add('${layer.label} • $message');
+  if (layer.kind == Kind.composite) {
+    warn('Ek katalog desteği yok');
+    return;
+  }
+  if (directed && sidereal != null) {
+    warn('Sideral katalog desteği yok');
+    return;
+  }
+  final epoch = directed ? request.natal.utc : layer.utc;
+  double sun(ChartLayer l) =>
+      l.planets.firstWhere((p) => p.name == 'Güneş').longitude;
+  final arc = directed ? wrap(sun(layer) - sun(request.natal)) : null;
+  double position(double x) =>
+      arc == null ? x : uranianCatalogLongitude(x, arc);
+  if (sidereal == null) {
+    try {
+      final h = hamburgPoints(epoch, path);
+      for (final name in hamburgNames) {
+        final p = h.points.where((p) => p.name == name).firstOrNull;
+        if (p == null || h.errors.containsKey(name)) {
+          warn('$name • ${h.errors[name] ?? "Hesaplanamadı"}');
+          continue;
+        }
+        marks.add(
+          ChartMark(
+            layer,
+            'hamburg:$name',
+            name,
+            position(p.longitude),
+            speed: directed ? null : p.speed,
+            detail: 'Hamburg',
+          ),
+        );
+      }
+    } on StateError catch (e) {
+      warn('Hamburg (${hamburgNames.join(", ")}) • $e');
+    }
+  } else {
+    warn('Hamburg yalnız tropikal');
+  }
+  final available = <CatalogEntry>[];
+  for (final e in entries) {
+    if (directed && e.number == null) {
+      warn('${e.name} • Yıldız desteği yok');
+      continue;
+    }
+    available.add(e);
+  }
+  // Bound one native critical section, including for user-added catalogs.
+  for (var i = 0; i < available.length; i += 16) {
+    final batch = available.skip(i).take(16).toList();
+    final report = calculateCatalog(epoch, path, batch, ayanamsa: sidereal);
+    for (final e in report.errors.entries) {
+      warn('${e.key} • ${e.value}');
+    }
+    for (final p in report.positions) {
+      marks.add(
+        ChartMark(
+          layer,
+          p.entry.key,
+          p.entry.name,
+          position(p.longitude),
+          number: p.entry.number,
+          speed: directed ? null : p.speed,
+          detail:
+              '${p.entry.number == null ? "Sabit yıldız • ${p.entry.query}" : "Küçük gezegen"} • ${p.backend}',
+        ),
+      );
+    }
+  }
 }

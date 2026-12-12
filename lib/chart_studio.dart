@@ -371,278 +371,312 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
         child:
             expanded && painter != null
                 ? wheel(painter, s!)
-                : ListView(
-                  padding: const EdgeInsets.all(12),
-                  children: [
-                    Text(
-                      '${r.natal.settings.ayanamsa?.name ?? "Tropikal"} • ${r.system} • ${r.natal.settings.mode.name} • ${r.natal.settings.nodeMode.name}',
-                    ),
-                    Wrap(
-                      spacing: 6,
-                      children: [
-                        for (final k in kinds.entries)
-                          FilterChip(
-                            label: Text(k.value),
-                            selected: selected.contains(k.key),
-                            onSelected:
-                                (selected.contains(k.key)
-                                        ? selected.length == 1
-                                        : selected.length == 3)
-                                    ? null
-                                    : (v) {
-                                      if (v) {
-                                        selected.add(k.key);
-                                      } else {
-                                        selected.remove(k.key);
-                                      }
-                                      if (!selected.contains(reference))
-                                        reference = selected.first;
-                                      follow = null;
-                                      refresh();
-                                    },
+                : CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.all(12),
+                      sliver: SliverList.list(
+                        children: [
+                          Text(
+                            '${r.natal.settings.ayanamsa?.name ?? "Tropikal"} • ${r.system} • ${r.natal.settings.mode.name} • ${r.natal.settings.nodeMode.name}',
                           ),
-                      ],
-                    ),
-                    TextButton.icon(
-                      onPressed: chooseTime,
-                      icon: const Icon(Icons.event),
-                      label: Text('Hedef UTC • ${target.toIso8601String()}'),
-                    ),
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        DropdownButton<StepUnit>(
-                          value: unit,
-                          items: [
-                            for (final u in StepUnit.values)
-                              DropdownMenuItem(
-                                value: u,
-                                child: Text(
-                                  ['dakika', 'saat', 'gün', 'ay', 'yıl'][u
-                                      .index],
+                          Wrap(
+                            spacing: 6,
+                            children: [
+                              for (final k in kinds.entries)
+                                FilterChip(
+                                  label: Text(k.value),
+                                  selected: selected.contains(k.key),
+                                  onSelected:
+                                      (selected.contains(k.key)
+                                              ? selected.length == 1
+                                              : selected.length == 3)
+                                          ? null
+                                          : (v) {
+                                            if (v) {
+                                              selected.add(k.key);
+                                            } else {
+                                              selected.remove(k.key);
+                                            }
+                                            if (!selected.contains(reference))
+                                              reference = selected.first;
+                                            follow = null;
+                                            refresh();
+                                          },
+                                ),
+                            ],
+                          ),
+                          TextButton.icon(
+                            onPressed: chooseTime,
+                            icon: const Icon(Icons.event),
+                            label: Text(
+                              'Hedef UTC • ${target.toIso8601String()}',
+                            ),
+                          ),
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              DropdownButton<StepUnit>(
+                                value: unit,
+                                items: [
+                                  for (final u in StepUnit.values)
+                                    DropdownMenuItem(
+                                      value: u,
+                                      child: Text(
+                                        ['dakika', 'saat', 'gün', 'ay', 'yıl'][u
+                                            .index],
+                                      ),
+                                    ),
+                                ],
+                                onChanged: (v) => setState(() => unit = v!),
+                              ),
+                              IconButton(
+                                tooltip: 'Geri',
+                                onPressed: () => step(-1),
+                                icon: const Icon(Icons.skip_previous),
+                              ),
+                              IconButton(
+                                tooltip: timer == null ? 'Oynat' : 'Duraklat',
+                                onPressed:
+                                    () => setState(() {
+                                      if (timer != null) {
+                                        pause();
+                                        return;
+                                      }
+                                      timer = Timer.periodic(
+                                        const Duration(seconds: 1),
+                                        (_) {
+                                          if (scene != null) step(1);
+                                        },
+                                      );
+                                    }),
+                                icon: Icon(
+                                  timer == null
+                                      ? Icons.play_arrow
+                                      : Icons.pause,
                                 ),
                               ),
-                          ],
-                          onChanged: (v) => setState(() => unit = v!),
-                        ),
-                        IconButton(
-                          tooltip: 'Geri',
-                          onPressed: () => step(-1),
-                          icon: const Icon(Icons.skip_previous),
-                        ),
-                        IconButton(
-                          tooltip: timer == null ? 'Oynat' : 'Duraklat',
-                          onPressed:
-                              () => setState(() {
-                                if (timer != null) {
-                                  pause();
-                                  return;
-                                }
-                                timer = Timer.periodic(
-                                  const Duration(seconds: 1),
-                                  (_) {
-                                    if (scene != null) step(1);
-                                  },
-                                );
-                              }),
-                          icon: Icon(
-                            timer == null ? Icons.play_arrow : Icons.pause,
+                              IconButton(
+                                tooltip: 'İleri',
+                                onPressed: () => step(1),
+                                icon: const Icon(Icons.skip_next),
+                              ),
+                            ],
                           ),
-                        ),
-                        IconButton(
-                          tooltip: 'İleri',
-                          onPressed: () => step(1),
-                          icon: const Icon(Icons.skip_next),
-                        ),
-                      ],
-                    ),
-                    const Text('Dıştan içe katmanlar • Referans seçin'),
-                    for (var i = 0; i < selected.length; i++)
-                      RadioListTile<Kind>(
-                        dense: true,
-                        value: selected[i],
-                        groupValue: reference,
-                        onChanged: (v) {
-                          reference = v!;
-                          follow = null;
-                          refresh();
-                        },
-                        title: Text(
-                          '${i + 1} • ${kinds[selected[i]]}${selected[i] == reference ? " (referans)" : ""}',
-                        ),
-                        subtitle: Text(
-                          s == null
-                              ? '…'
-                              : s.data.layers[i].kind == Kind.composite
-                              ? 'Kompozit • sentetik'
-                              : s.data.layers[i].utc.toString(),
-                        ),
-                        secondary: PopupMenuButton<Color>(
-                          tooltip: 'Katman rengi',
-                          icon: Icon(Icons.palette, color: colors[i]),
-                          onSelected:
-                              (v) => setState(() => palette[selected[i]] = v),
-                          itemBuilder:
-                              (_) => [
-                                for (final c in [
-                                  ...LayeredChartWheel.colors,
-                                  Colors.purpleAccent,
-                                  Colors.orangeAccent,
-                                  Colors.white,
-                                ])
-                                  PopupMenuItem(
-                                    value: c,
-                                    child: Icon(Icons.circle, color: c),
+                          const Text('Dıştan içe katmanlar • Referans seçin'),
+                          for (var i = 0; i < selected.length; i++)
+                            RadioListTile<Kind>(
+                              dense: true,
+                              value: selected[i],
+                              groupValue: reference,
+                              onChanged: (v) {
+                                reference = v!;
+                                follow = null;
+                                refresh();
+                              },
+                              title: Text(
+                                '${i + 1} • ${kinds[selected[i]]}${selected[i] == reference ? " (referans)" : ""}',
+                              ),
+                              subtitle: Text(
+                                s == null
+                                    ? '…'
+                                    : s.data.layers[i].kind == Kind.composite
+                                    ? 'Kompozit • sentetik'
+                                    : s.data.layers[i].utc.toString(),
+                              ),
+                              secondary: PopupMenuButton<Color>(
+                                tooltip: 'Katman rengi',
+                                icon: Icon(Icons.palette, color: colors[i]),
+                                onSelected:
+                                    (v) => setState(
+                                      () => palette[selected[i]] = v,
+                                    ),
+                                itemBuilder:
+                                    (_) => [
+                                      for (final c in [
+                                        ...LayeredChartWheel.colors,
+                                        Colors.purpleAccent,
+                                        Colors.orangeAccent,
+                                        Colors.white,
+                                      ])
+                                        PopupMenuItem(
+                                          value: c,
+                                          child: Icon(Icons.circle, color: c),
+                                        ),
+                                    ],
+                              ),
+                            ),
+                          Wrap(
+                            spacing: 12,
+                            children: [
+                              periodMenu('Kadran', period, (v) => period = v),
+                              periodMenu(
+                                'Eksen',
+                                interval,
+                                (v) => interval = v,
+                              ),
+                            ],
+                          ),
+                          if (error.isNotEmpty)
+                            Text(
+                              error,
+                              style: const TextStyle(
+                                color: Colors.orangeAccent,
+                              ),
+                            ),
+                          if (s == null && error.isEmpty)
+                            const LinearProgressIndicator(),
+                          if (painter != null) ...[
+                            AspectRatio(
+                              aspectRatio: 1,
+                              child: wheel(painter, s!),
+                            ),
+                            if (period == 360)
+                              CheckboxListTile(
+                                value: showAspects,
+                                title: const Text('Referans gezegen açıları'),
+                                subtitle: const Text(
+                                  'Kırmızı 90° ve 180° • Mavi diğer açılar',
+                                ),
+                                onChanged:
+                                    (v) => setState(() => showAspects = v!),
+                              ),
+                          ],
+                          Wrap(
+                            children: [
+                              TextButton(
+                                onPressed: manualAxis,
+                                child: const Text('Manuel eksen'),
+                              ),
+                              if (pointer != null)
+                                TextButton(
+                                  onPressed:
+                                      () => setState(() {
+                                        manual = null;
+                                        follow = null;
+                                      }),
+                                  child: const Text('Ekseni kapat'),
+                                ),
+                            ],
+                          ),
+                          if (pointer != null) ...[
+                            Text(
+                              '${tracked?.name ?? "Manuel"} • ${degree(pointer)} • Orb ${orb.toStringAsFixed(2)}°',
+                            ),
+                            Slider(
+                              value: orb,
+                              max: 5,
+                              divisions: 100,
+                              onChanged: (v) => setState(() => orb = v),
+                            ),
+                            const Text(
+                              'Pembe • seçili eksene temas eden göstergeler',
+                            ),
+                          ],
+                          CheckboxListTile(
+                            value: pairs,
+                            title: const Text(
+                              'Gezegen ve kişisel nokta orta noktaları',
+                            ),
+                            onChanged: (v) {
+                              pairs = v!;
+                              refresh();
+                            },
+                          ),
+                          CheckboxListTile(
+                            value: extras,
+                            title: const Text(
+                              'Hamburg, seçili katalog ve kayıtlı formüller',
+                            ),
+                            onChanged: (v) {
+                              extras = v!;
+                              refresh();
+                            },
+                          ),
+                          if (extras)
+                            const Text(
+                              'Hamburg görünümü • Hesaplama seçimini değiştirmez',
+                            ),
+                          if (extras)
+                            Wrap(
+                              spacing: 4,
+                              children: [
+                                for (final name in hamburgNames)
+                                  FilterChip(
+                                    label: Text(name),
+                                    selected: !hidden.contains(name),
+                                    onSelected: (v) async {
+                                      setState(() {
+                                        if (v) {
+                                          hidden.remove(name);
+                                        } else {
+                                          hidden.add(name);
+                                          if (tracked?.name == name)
+                                            follow = null;
+                                        }
+                                      });
+                                      try {
+                                        final prefs =
+                                            await SharedPreferences.getInstance();
+                                        if (!await prefs.setStringList(
+                                          pref,
+                                          hidden.toList(),
+                                        ))
+                                          throw StateError(
+                                            'Görünüm kaydedilemedi',
+                                          );
+                                      } catch (e) {
+                                        if (mounted)
+                                          setState(() => error = '$e');
+                                      }
+                                    },
                                   ),
                               ],
-                        ),
-                      ),
-                    Wrap(
-                      spacing: 12,
-                      children: [
-                        periodMenu('Kadran', period, (v) => period = v),
-                        periodMenu('Eksen', interval, (v) => interval = v),
-                      ],
-                    ),
-                    if (error.isNotEmpty)
-                      Text(
-                        error,
-                        style: const TextStyle(color: Colors.orangeAccent),
-                      ),
-                    if (s == null && error.isEmpty)
-                      const LinearProgressIndicator(),
-                    if (painter != null) ...[
-                      AspectRatio(aspectRatio: 1, child: wheel(painter, s!)),
-                      if (period == 360)
-                        CheckboxListTile(
-                          value: showAspects,
-                          title: const Text('Referans gezegen açıları'),
-                          subtitle: const Text(
-                            'Kırmızı 90° ve 180° • Mavi diğer açılar',
-                          ),
-                          onChanged: (v) => setState(() => showAspects = v!),
-                        ),
-                    ],
-                    Wrap(
-                      children: [
-                        TextButton(
-                          onPressed: manualAxis,
-                          child: const Text('Manuel eksen'),
-                        ),
-                        if (pointer != null)
-                          TextButton(
-                            onPressed:
-                                () => setState(() {
-                                  manual = null;
-                                  follow = null;
-                                }),
-                            child: const Text('Ekseni kapat'),
-                          ),
-                      ],
-                    ),
-                    if (pointer != null) ...[
-                      Text(
-                        '${tracked?.name ?? "Manuel"} • ${degree(pointer)} • Orb ${orb.toStringAsFixed(2)}°',
-                      ),
-                      Slider(
-                        value: orb,
-                        max: 5,
-                        divisions: 100,
-                        onChanged: (v) => setState(() => orb = v),
-                      ),
-                      const Text(
-                        'Pembe • seçili eksene temas eden göstergeler',
-                      ),
-                    ],
-                    CheckboxListTile(
-                      value: pairs,
-                      title: const Text(
-                        'Gezegen ve kişisel nokta orta noktaları',
-                      ),
-                      onChanged: (v) {
-                        pairs = v!;
-                        refresh();
-                      },
-                    ),
-                    CheckboxListTile(
-                      value: extras,
-                      title: const Text(
-                        'Hamburg, seçili katalog ve kayıtlı formüller',
-                      ),
-                      onChanged: (v) {
-                        extras = v!;
-                        refresh();
-                      },
-                    ),
-                    if (extras)
-                      const Text(
-                        'Hamburg görünümü • Hesaplama seçimini değiştirmez',
-                      ),
-                    if (extras)
-                      Wrap(
-                        spacing: 4,
-                        children: [
-                          for (final name in hamburgNames)
-                            FilterChip(
-                              label: Text(name),
-                              selected: !hidden.contains(name),
-                              onSelected: (v) async {
-                                setState(() {
-                                  if (v) {
-                                    hidden.remove(name);
-                                  } else {
-                                    hidden.add(name);
-                                    if (tracked?.name == name) follow = null;
-                                  }
-                                });
-                                try {
-                                  final prefs =
-                                      await SharedPreferences.getInstance();
-                                  if (!await prefs.setStringList(
-                                    pref,
-                                    hidden.toList(),
-                                  ))
-                                    throw StateError('Görünüm kaydedilemedi');
-                                } catch (e) {
-                                  if (mounted) setState(() => error = '$e');
-                                }
-                              },
                             ),
+                          if (s != null) ...[
+                            for (final w in s.warnings)
+                              Text(
+                                w,
+                                style: const TextStyle(
+                                  color: Colors.orangeAccent,
+                                ),
+                              ),
+                            Text(
+                              'Göstergeler (${visible.length}) • Bilgi ve eksen için dokunun',
+                            ),
+                          ],
                         ],
                       ),
-                    if (s != null) ...[
-                      for (final w in s.warnings)
-                        Text(
-                          w,
-                          style: const TextStyle(color: Colors.orangeAccent),
-                        ),
-                      Text(
-                        'Göstergeler (${visible.length}) • Bilgi ve eksen için dokunun',
-                      ),
-                      for (final m in visible)
-                        ListTile(
-                          key: ValueKey(m.key),
-                          leading: Icon(
-                            painter!.contact(m) ? Icons.adjust : Icons.circle,
-                            color: colors[s.data.layers.indexOf(m.layer)],
-                            size: 16,
-                          ),
-                          title: Text('${m.name}${m.motion}'),
-                          subtitle: Text(
-                            '${m.layer.label} • ${degree(m.longitude)} • ${normalize(m.longitude, period).toStringAsFixed(3)}°',
-                          ),
-                          trailing: IconButton(
-                            tooltip: '${m.name} • Kardinal referans',
-                            icon: Icon(
-                              m.key == follow
-                                  ? Icons.gps_fixed
-                                  : Icons.gps_not_fixed,
+                    ),
+                    if (s != null)
+                      SliverList.builder(
+                        itemCount: visible.length,
+                        itemBuilder: (context, index) {
+                          final m = visible[index];
+                          return ListTile(
+                            key: ValueKey(m.key),
+                            leading: Icon(
+                              painter!.contact(m) ? Icons.adjust : Icons.circle,
+                              color: colors[s.data.layers.indexOf(m.layer)],
+                              size: 16,
                             ),
-                            onPressed: () => setAxis(m, s),
-                          ),
-                          onTap: () => inspect([m], s),
-                        ),
-                    ],
+                            title: Text('${m.name}${m.motion}'),
+                            subtitle: Text(
+                              '${m.layer.label} • ${degree(m.longitude)} • ${normalize(m.longitude, period).toStringAsFixed(3)}°',
+                            ),
+                            trailing: IconButton(
+                              tooltip: '${m.name} • Kardinal referans',
+                              icon: Icon(
+                                m.key == follow
+                                    ? Icons.gps_fixed
+                                    : Icons.gps_not_fixed,
+                              ),
+                              onPressed: () => setAxis(m, s),
+                            ),
+                            onTap: () => inspect([m], s),
+                          );
+                        },
+                      ),
                   ],
                 ),
       ),
