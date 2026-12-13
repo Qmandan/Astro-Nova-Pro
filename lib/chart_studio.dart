@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'analysis.dart';
@@ -35,6 +36,12 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   Timer? timer;
   int revision = 0;
   bool refreshing = false;
+  bool touchTime = false;
+  double? dragAngle;
+  double dragRemainder = 0;
+  Timer? dragRefresh;
+  DateTime? renderedTarget;
+  bool get canScrub => touchTime && selected.contains(Kind.transit);
   String error = '';
   bool extras = false, pairs = false, expanded = false, showAspects = true;
   double period = 360, interval = 90, orb = 1;
@@ -63,6 +70,9 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
 
   void reset() {
     pause();
+    dragRefresh?.cancel();
+    touchTime = false;
+    renderedTarget = null;
     follow = null;
     manual = null;
     reference = Kind.natal;
@@ -91,11 +101,14 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     revision++;
     pause();
+    dragRefresh?.cancel();
     zoom.dispose();
     super.dispose();
   }
 
   Future<void> refresh({bool retainScene = false}) async {
+    dragRefresh?.cancel();
+    final requestedTarget = target;
     final id = ++revision;
     bool current() => mounted && id == revision;
     setState(() {
@@ -110,7 +123,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
         widget.request,
         List.unmodifiable(selected),
         reference,
-        target,
+        requestedTarget,
         extras,
         pairs,
         current,
@@ -121,6 +134,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
           ..clear()
           ..addAll(prefs.getStringList(pref) ?? []);
         scene = result;
+        renderedTarget = requestedTarget;
         refreshing = false;
         if (follow != null && !result.marks.any((m) => m.key == follow)) {
           follow = null;
@@ -132,7 +146,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
         setState(() {
           pause();
           refreshing = false;
-          if (retainScene) scene = null;
+          if (retainScene && renderedTarget != null) target = renderedTarget!;
           error = '$e';
         });
     }
@@ -288,6 +302,45 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
     }
   }
 
+  void scrubStart(Offset p, Size size) {
+    final d = p - size.center(Offset.zero);
+    dragAngle = d.distance < size.width * .18 ? null : math.atan2(d.dy, d.dx);
+    dragRemainder = 0;
+    setState(pause);
+  }
+
+  void scrubUpdate(Offset p, Size size) {
+    final d = p - size.center(Offset.zero);
+    if (d.distance < size.width * .18) { dragAngle = null; return; }
+    final angle = math.atan2(d.dy, d.dx);
+    final previous = dragAngle;
+    dragAngle = angle;
+    if (previous == null) return;
+    var delta = angle - previous;
+    if (delta > math.pi) delta -= 2 * math.pi;
+    if (delta < -math.pi) delta += 2 * math.pi;
+    dragRemainder += delta / (math.pi / 12);
+    final steps = dragRemainder.truncate();
+    if (steps == 0) return;
+    dragRemainder -= steps;
+    final next = advanceUtc(target, unit, steps);
+    if (next.year < 1 || next.year > 9999) return;
+    setState(() => target = next);
+    dragRefresh ??= Timer(const Duration(milliseconds: 100), () {
+      dragRefresh = null;
+      if (mounted) refresh(retainScene: true);
+    });
+  }
+
+  void scrubEnd() {
+    dragAngle = null;
+    if (dragRefresh != null) {
+      dragRefresh!.cancel();
+      dragRefresh = null;
+      refresh(retainScene: true);
+    }
+  }
+
   Widget wheel(LayeredChartWheel painter, ChartScene current) => LayoutBuilder(
     builder: (context, c) {
       final size = Size.square(c.biggest.shortestSide);
@@ -298,8 +351,14 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
           child: InteractiveViewer(
             transformationController: zoom,
             maxScale: 7,
+            panEnabled: !canScrub,
+            scaleEnabled: !canScrub,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
+              onPanStart: canScrub ? (e) => scrubStart(e.localPosition, size) : null,
+              onPanUpdate: canScrub ? (e) => scrubUpdate(e.localPosition, size) : null,
+              onPanEnd: canScrub ? (_) => scrubEnd() : null,
+              onPanCancel: canScrub ? scrubEnd : null,
               onTapUp:
                   (e) => inspect(painter.hits(size, e.localPosition), current),
               child: Semantics(
@@ -369,6 +428,17 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
       appBar: AppBar(
         title: Text(r.profile.isEmpty ? 'Harita' : r.profile),
         actions: [
+          if (selected.contains(Kind.transit))
+            IconButton(
+              tooltip: canScrub ? 'Yakınlaştırma moduna geç' : 'Dokunarak zamanı değiştir',
+              isSelected: canScrub,
+              onPressed: () => setState(() {
+                pause();
+                touchTime = !touchTime;
+                zoom.value = Matrix4.identity();
+              }),
+              icon: const Icon(Icons.swipe),
+            ),
           IconButton(
             tooltip: lightChart ? 'Koyu harita' : 'Açık harita',
             onPressed: () => setState(() => lightChart = !lightChart),
@@ -487,6 +557,10 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                               ),
                             ],
                           ),
+                          if (canScrub)
+                            const Text('Haritayı dairesel sürükleyin • 15° = seçili zaman adımı'),
+                          if (renderedTarget != null && renderedTarget != target)
+                            Text('Gösterilen UTC: ${renderedTarget!.toIso8601String()} • güncelleniyor'),
                           const Text('Dıştan içe katmanlar • Referans seçin'),
                           for (var i = 0; i < selected.length; i++)
                             RadioListTile<Kind>(
