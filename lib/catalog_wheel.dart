@@ -4,6 +4,7 @@ import 'catalog_engine.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ephemeris.dart';
 import 'analysis.dart';
+import 'chart_layers.dart';
 
 // Short interpretive summaries, not scientific claims. English is our translation.
 const catalogKeywordSources=<int,(String,String,String)>{
@@ -83,7 +84,7 @@ class CatalogWheelPainter extends CustomPainter{
  markerHits.clear();anchorHits.clear();
  final occupied=<Rect>[];
  void marker(String label,double lon,Color color,double base,{CatalogPosition? point}){final anchor=at(lon,r*base);if(point!=null)anchorHits[point]=anchor;c.drawCircle(anchor,2,Paint()..color=color);for(var ring=0;ring<4;ring++){for(final shift in [0,5,-5,10,-10,15,-15,20,-20,25,-25]){final p=at(lon+shift,r*(base-ring*.085));final rect=Rect.fromCenter(center:p,width:label.length*6.5+4,height:14);if(occupied.any((x)=>x.overlaps(rect)))continue;occupied.add(rect);if(point!=null)markerHits[point]=rect;c.drawLine(anchor,p,Paint()..color=color.withOpacity(.5));text(label,p,color,10);return;}}}
- for(var i=0;i<chart.planets.length;i++){marker(['☉','☽','☿','♀','♂','♃','♄','♅','♆','♇','☊'][i],chart.planets[i].longitude,Colors.amber,.54);}
+ for(final planet in chart.planets){marker(chartGlyph(planet.name),planet.longitude,Colors.amber,.54);}
  for(var i=0;i<points.length;i++){final p=points[i];marker('${p.entry.number==null?'Y':'A'}${i+1}',p.longitude,p.entry.number==null?Colors.cyanAccent:Colors.pinkAccent,.82,point:p);}
  }
  @override bool shouldRepaint(covariant CatalogWheelPainter old)=>true;
