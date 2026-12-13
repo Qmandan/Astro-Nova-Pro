@@ -4,6 +4,7 @@ import 'catalog_engine.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ephemeris.dart';
 import 'analysis.dart';
+import 'chart_layers.dart';
 
 // Short interpretive summaries, not scientific claims. English is our translation.
 const catalogKeywordSources=<int,(String,String,String)>{
@@ -29,34 +30,9 @@ class CatalogWheelPanel extends StatefulWidget {
 }
 class _CatalogWheelPanelState extends State<CatalogWheelPanel>{
  bool stars=true,asteroids=true,lines=true; final hidden=<String>{};
- Future<void> info(CatalogPosition p) async {
- final prefs=await SharedPreferences.getInstance();
- final key='catalog.info.v1.${p.entry.key}';
- final notes=TextEditingController(text:prefs.getString('$key.notes')??'');
- final tr=TextEditingController(text:prefs.getString('$key.tr')??'');
- final en=TextEditingController(text:prefs.getString('$key.en')??'');
- try{
- if(!mounted)return;
- final save=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
- title:Text(p.entry.name),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
- Text(p.entry.number==null?'Sabit yıldız • ${p.entry.query}':'Asteroit / küçük gezegen No: ${p.entry.number}'),
- Text('Natal • ${degree(p.longitude)} • ${p.backend}'),
- if(catalogKeywordSources[p.entry.number] case final source?)...[
- Text('Kaynaklı TR: ${source.$1}'),
- Text('EN (çeviri): ${source.$2}'),
- Text('Uranyen Kitapçık • ${source.$3}'),
- const Text('Astrolojik yorum geleneği; bilimsel öngörü değildir.'),
- ]else const Text('Kaynaklı anahtar kelimeler henüz doğrulanmadı.'),
- TextField(controller:tr,decoration:const InputDecoration(labelText:'Kişisel Türkçe anahtar kelimeler')),
- TextField(controller:en,decoration:const InputDecoration(labelText:'Kişisel İngilizce anahtar kelimeler')),
- TextField(controller:notes,maxLines:3,decoration:const InputDecoration(labelText:'Kişisel notlar'))
- ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Kapat')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Kaydet'))]));
- if(save==true){
- final ok=await prefs.setString('$key.tr',tr.text)&await prefs.setString('$key.en',en.text)&await prefs.setString('$key.notes',notes.text);
- if(!ok&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Notlar tamamen kaydedilemedi')));
- }
- }finally{notes.dispose();tr.dispose();en.dispose();}
- }
+ Future<void> info(CatalogPosition p)=>showFactorInfo(context,p.entry.key,p.entry.name,
+ "${p.entry.number==null?'Sabit yıldız • ${p.entry.query}':'Asteroit / küçük gezegen No: ${p.entry.number}'}\nNatal • ${degree(p.longitude)} • ${p.backend}",number:p.entry.number);
+
  @override Widget build(BuildContext context){
  final visible=widget.report.positions.where((p)=>!hidden.contains(p.entry.key)&&(p.entry.number==null?stars:asteroids)).toList();
  final links=<Aspect>[];
@@ -108,8 +84,39 @@ class CatalogWheelPainter extends CustomPainter{
  markerHits.clear();anchorHits.clear();
  final occupied=<Rect>[];
  void marker(String label,double lon,Color color,double base,{CatalogPosition? point}){final anchor=at(lon,r*base);if(point!=null)anchorHits[point]=anchor;c.drawCircle(anchor,2,Paint()..color=color);for(var ring=0;ring<4;ring++){for(final shift in [0,5,-5,10,-10,15,-15,20,-20,25,-25]){final p=at(lon+shift,r*(base-ring*.085));final rect=Rect.fromCenter(center:p,width:label.length*6.5+4,height:14);if(occupied.any((x)=>x.overlaps(rect)))continue;occupied.add(rect);if(point!=null)markerHits[point]=rect;c.drawLine(anchor,p,Paint()..color=color.withOpacity(.5));text(label,p,color,10);return;}}}
- for(var i=0;i<chart.planets.length;i++){marker(['☉','☽','☿','♀','♂','♃','♄','♅','♆','♇','☊'][i],chart.planets[i].longitude,Colors.amber,.54);}
+ for(final planet in chart.planets){marker(chartGlyph(planet.name),planet.longitude,Colors.amber,.54);}
  for(var i=0;i<points.length;i++){final p=points[i];marker('${p.entry.number==null?'Y':'A'}${i+1}',p.longitude,p.entry.number==null?Colors.cyanAccent:Colors.pinkAccent,.82,point:p);}
  }
  @override bool shouldRepaint(covariant CatalogWheelPainter old)=>true;
 }
+
+Future<void> showFactorInfo(BuildContext context,String identity,String title,String description,{int? number,VoidCallback? reference}) async {
+ final prefs=await SharedPreferences.getInstance();
+ final key='catalog.info.v1.$identity';
+ final notes=TextEditingController(text:prefs.getString('$key.notes')??'');
+ final tr=TextEditingController(text:prefs.getString('$key.tr')??'');
+ final en=TextEditingController(text:prefs.getString('$key.en')??'');
+ try{
+ if(!context.mounted)return;
+ final route=DialogRoute<bool>(context:context,builder:(ctx)=>AlertDialog(
+ title:Text(title),content:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+ Text(description),
+ if(reference!=null)TextButton(onPressed:(){Navigator.pop(ctx,false);reference();},child:const Text('Kardinal referans yap')),
+ if(catalogKeywordSources[number] case final source?)...[
+ Text('Kaynaklı TR: ${source.$1}'),
+ Text('EN (çeviri): ${source.$2}'),
+ Text('Uranyen Kitapçık • ${source.$3}'),
+ const Text('Astrolojik yorum geleneği; bilimsel öngörü değildir.'),
+ ]else const Text('Kaynaklı anahtar kelimeler henüz doğrulanmadı.'),
+ TextField(controller:tr,decoration:const InputDecoration(labelText:'Kişisel Türkçe anahtar kelimeler')),
+ TextField(controller:en,decoration:const InputDecoration(labelText:'Kişisel İngilizce anahtar kelimeler')),
+ TextField(controller:notes,maxLines:3,decoration:const InputDecoration(labelText:'Kişisel notlar'))
+ ])),actions:[TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('Kapat')),TextButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('Kaydet'))]));
+ final save=await Navigator.of(context).push(route);
+ await route.completed;
+ if(save==true){
+ final ok=await prefs.setString('$key.tr',tr.text)&await prefs.setString('$key.en',en.text)&await prefs.setString('$key.notes',notes.text);
+ if(!ok&&context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Notlar tamamen kaydedilemedi')));
+ }
+ }finally{notes.dispose();tr.dispose();en.dispose();}
+ }

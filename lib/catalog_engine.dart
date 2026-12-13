@@ -10,7 +10,7 @@ class CatalogPosition {
  CatalogPosition(this.entry,this.longitude,this.latitude,this.speed,this.declination,this.ra,this.backend);
 }
 class CatalogReport {final positions=<CatalogPosition>[];final errors=<String,String>{};}
-CatalogReport calculateCatalog(DateTime utc,String path,List<CatalogEntry> entries,{Ayanamsa? ayanamsa}){
+CatalogReport calculateCatalog(DateTime utc,String path,List<CatalogEntry> entries,{Ayanamsa? ayanamsa})=> withSwiss(EngineSettings(path:path, mode:EphemerisMode.swiss, ayanamsa:ayanamsa), () {
  final report=CatalogReport(),lib=Ephemeris().lib;
  final jd=2440587.5+utc.millisecondsSinceEpoch/86400000.0;
  final calc=lib.lookupFunction<CalcN,CalcD>('swe_calc_ut');
@@ -28,4 +28,4 @@ CatalogReport calculateCatalog(DateTime utc,String path,List<CatalogEntry> entri
  if(![lon,lat,speed,xx[0],xx[1]].every((v)=>v.isFinite)||lat.abs()>90||xx[1].abs()>90)throw StateError('Geçersiz koordinat');
  report.positions.add(CatalogPosition(e,lon,lat,speed,xx[1],norm(xx[0]),(flags&2)!=0?'Swiss':(flags&4)!=0?'Moshier':(flags&1)!=0?'JPL':'Belirtilmedi'));
  }catch(err){report.errors[e.key]='${e.name}: $err';}}}finally{calloc.free(p);calloc.free(xx);calloc.free(err);calloc.free(buf);}return report;
-}
+});

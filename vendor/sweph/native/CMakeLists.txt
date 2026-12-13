@@ -6,6 +6,7 @@ cmake_minimum_required(VERSION 3.10)
 project(sweph_library VERSION 2.10.03 LANGUAGES C)
 
 add_library(sweph SHARED
+  "astro_gate.c"
   "sweph/src/swecl.c"
   "sweph/src/swedate.c"
   "sweph/src/swehel.c"
