@@ -34,6 +34,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   ChartScene? scene;
   Timer? timer;
   int revision = 0;
+  bool refreshing = false;
   String error = '';
   bool extras = false, pairs = false, expanded = false, showAspects = true;
   double period = 360, interval = 90, orb = 1;
@@ -94,11 +95,12 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  Future<void> refresh() async {
+  Future<void> refresh({bool retainScene = false}) async {
     final id = ++revision;
     bool current() => mounted && id == revision;
     setState(() {
-      scene = null;
+      if (!retainScene) scene = null;
+      refreshing = true;
       error = '';
     });
     try {
@@ -119,6 +121,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
           ..clear()
           ..addAll(prefs.getStringList(pref) ?? []);
         scene = result;
+        refreshing = false;
         if (follow != null && !result.marks.any((m) => m.key == follow)) {
           follow = null;
           error = 'Referans artık mevcut değil';
@@ -128,6 +131,8 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
       if (current())
         setState(() {
           pause();
+          refreshing = false;
+          if (retainScene) scene = null;
           error = '$e';
         });
     }
@@ -143,7 +148,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
       return;
     }
     target = next;
-    refresh();
+    refresh(retainScene: true);
   }
 
   Future<void> chooseTime() async {
@@ -167,7 +172,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
       time.hour,
       time.minute,
     );
-    refresh();
+    refresh(retainScene: true);
   }
 
   Future<void> manualAxis() async {
@@ -230,7 +235,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   }
 
   Future<void> inspect(List<ChartMark> list, ChartScene current) async {
-    if (list.isEmpty) return;
+    if (list.isEmpty || refreshing) return;
     setState(pause);
     final m =
         list.length == 1
@@ -271,7 +276,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   }
 
   void setAxis(ChartMark mark, ChartScene current) {
-    if (!mounted || scene != current) return;
+    if (!mounted || scene != current || refreshing) return;
     pause();
     follow = mark.key;
     manual = null;
@@ -465,7 +470,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                                       timer = Timer.periodic(
                                         const Duration(seconds: 1),
                                         (_) {
-                                          if (scene != null) step(1);
+                                          if (scene != null && !refreshing) step(1);
                                         },
                                       );
                                     }),
