@@ -44,6 +44,16 @@ void main() {
     }
   });
 
+  test('shared zodiac glyphs preserve order and request text presentation', () {
+    expect(zodiacGlyphs.length, 12);
+    expect(zodiacGlyphs.toSet().length, 12);
+    expect(zodiacGlyphs.first, '♈');
+    expect(zodiacGlyphs.last, '♓');
+    expect(chartTextPresentation('♈'), '♈\uFE0E');
+    expect(chartTextPresentation('ASC #433'), 'ASC #433');
+    expect(chartTextPresentation('♂'), '♂\uFE0E');
+  });
+
   test('glyph identity is independent of ordering and unknown factors', () {
     final names = ['Mars', 'Ay', 'Güneş', 'Güney Ay Düğümü', 'Ceres'];
     expect(names.map(chartGlyph).toList(), ['♂', '☽', '☉', '☋', 'Ceres']);
