@@ -94,16 +94,26 @@ class LayeredChartWheel extends CustomPainter {
           m.symbol.runes.length > 6
               ? '${String.fromCharCodes(m.symbol.runes.take(5))}…'
               : m.symbol;
-      final text = '$short${(m.speed ?? 0) < 0 ? "℞" : ""}';
+      final longitude = normalize(m.longitude, isDial ? period : 30);
+      final minutes = (longitude * 60).floor();
+      final text = '$short${(m.speed ?? 0) < 0 ? "℞" : ""}\n${minutes ~/ 60}°${(minutes % 60).toString().padLeft(2, '0')}′';
+      final measured = TextPainter(
+        text: TextSpan(text: text, style: const TextStyle(fontFamily: 'Roboto', fontSize: 11)),
+        textAlign: TextAlign.center,
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final width = measured.width + 6, height = measured.height + 4;
+      measured.dispose();
       Rect? box;
       for (final delta in [0, 5, -5, 10, -10, 15, -15, 20, -20, 25, -25]) {
         final pos = at(s, m.longitude + delta * period / 360, outer - band / 2);
         final rect = Rect.fromCenter(
           center: pos,
-          width: math.max(17, text.runes.length * 8.0),
-          height: 18,
+          width: width,
+          height: height,
         );
-        if (occupied.overlaps(rect)) continue;
+        if (!(Offset.zero & s).contains(rect.topLeft) ||
+            !(Offset.zero & s).contains(rect.bottomRight) || occupied.overlaps(rect)) continue;
         box = rect;
         occupied.add(rect);
         break;
@@ -133,6 +143,7 @@ class LayeredChartWheel extends CustomPainter {
           text: text,
           style: TextStyle(fontFamily: "Roboto", color: color, fontSize: size),
         ),
+        textAlign: TextAlign.center,
         textDirection: TextDirection.ltr,
       )..layout();
       t.paint(c, at - Offset(t.width / 2, t.height / 2));
@@ -188,6 +199,7 @@ class LayeredChartWheel extends CustomPainter {
             ..strokeWidth = 1.3,
         );
         label(axis.key, pos(axis.value, 1.065), Colors.white, 9);
+        label(axis.key == 'ASC' ? 'DSC' : 'IC', pos(axis.value + 180, 1.065), Colors.white, 9);
       }
       for (final a in aspects(ref.planets, orbs)) {
         c.drawLine(
@@ -246,7 +258,7 @@ class LayeredChartWheel extends CustomPainter {
           RRect.fromRectAndRadius(box, const Radius.circular(4)),
           Paint()..color = const Color(0xff172136),
         );
-        label(hit.text, box.center, color, hit.text.length > 3 ? 10 : 13);
+        label(hit.text, box.center, color, 11);
       }
     }
   }
