@@ -17,3 +17,6 @@ Chart presentation is the current priority; defer new calculation methods. Prese
 12. HM-12: actual Flutter rendering, small portrait/landscape, light/dark, text scale, dense charts, Android physical acceptance and performance.
 
 Gate each batch with CI. Never weaken numerical or behavioral assertions to pass a redesign; adapt navigation steps when necessary and test new paths. Keep chart first, compact controls, and direct access to all existing functionality. Do not claim mockups are working APKs. No merge or release acceptance before verified tests and user physical review.
+
+## Mandatory Uranian orientation
+All six Uranian dial periods, including 360, use fixed zero at twelve o'clock (north), independent of ASC. Classical 360 charts retain ASC-left orientation. Use explicit chart mode, not period alone, to distinguish these geometries. Project factors, ticks, moving axes, leaders and hit targets consistently; preserve absolute zodiac longitudes. Test zero, quarter periods, wrap and nonzero ASC for every dial. Preserve existing angular direction until explicitly verified against reference dial conventions.
