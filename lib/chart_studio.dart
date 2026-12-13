@@ -38,6 +38,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   bool extras = false, pairs = false, expanded = false, showAspects = true;
   double period = 360, interval = 90, orb = 1;
   bool uranian = false;
+  bool lightChart = false;
   double? manual;
   String? follow;
   StepUnit unit = StepUnit.gun;
@@ -300,7 +301,10 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                 label: unplaced == 0
                     ? 'Astroloji haritası'
                     : 'Astroloji haritası. $unplaced gösterge etiketi sığmadı; gösterge listesinden erişilebilir.',
-                child: CustomPaint(painter: painter),
+                child: ColoredBox(
+                  color: painter.style.background,
+                  child: CustomPaint(painter: painter),
+                ),
               ),
             ),
           ),
@@ -338,7 +342,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
     final pointer = manual ?? tracked?.longitude;
     final colors = [
       for (var i = 0; i < selected.length; i++)
-        palette[selected[i]] ?? LayeredChartWheel.colors[i],
+        palette[selected[i]] ?? (lightChart ? const [Color(0xff805b16), Color(0xff235b99), Color(0xff216b43)][i] : LayeredChartWheel.colors[i]),
     ];
     final painter =
         s == null
@@ -353,12 +357,18 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
               orb: orb,
               orbs: showAspects ? r.orbs : const {},
               palette: colors,
+              style: lightChart ? ChartStyle.light : ChartStyle.dark,
             );
     return Scaffold(
       backgroundColor: ChartStyle.dark.background,
       appBar: AppBar(
         title: Text(r.profile.isEmpty ? 'Harita' : r.profile),
         actions: [
+          IconButton(
+            tooltip: lightChart ? 'Koyu harita' : 'Açık harita',
+            onPressed: () => setState(() => lightChart = !lightChart),
+            icon: Icon(lightChart ? Icons.dark_mode : Icons.light_mode),
+          ),
           IconButton(
             tooltip: 'Ölçeği sıfırla',
             onPressed: () => zoom.value = Matrix4.identity(),
