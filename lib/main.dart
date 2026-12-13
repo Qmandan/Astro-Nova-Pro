@@ -60,7 +60,41 @@ class AstroApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Astro Nova Pro',
-    theme: ThemeData.dark(useMaterial3: true),
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(
+      useMaterial3: true,
+      colorScheme: const ColorScheme.dark(
+        primary: Color(0xFFDFC18A),
+        onPrimary: Color(0xFF182438),
+        secondary: Color(0xFFA6B4C9),
+        surface: Color(0xFF192438),
+        onSurface: Color(0xFFF1F4F8),
+        surfaceContainer: Color(0xFF192438),
+        outline: Color(0xFF65758C),
+      ),
+      scaffoldBackgroundColor: const Color(0xFF0E1523),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xFF0E1523),
+        foregroundColor: Color(0xFFF1F4F8),
+        elevation: 0,
+        centerTitle: false,
+      ),
+      cardTheme: CardThemeData(
+        color: const Color(0xFF192438),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: Color(0xFF344359)),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: const Color(0xFF192438),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    ),
     home: const Home(),
   );
 }
