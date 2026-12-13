@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:astro_nova_pro/chart_layers.dart';
+import 'package:astro_nova_pro/chart_session.dart';
 import 'package:astro_nova_pro/ephemeris.dart';
 
 void main() {
@@ -55,5 +56,29 @@ void main() {
     nonfinite.planets.add(Planet('bad', double.nan, 0));
     expect(() => layer('bad', nonfinite), throwsArgumentError);
     expect(() => layer('', chart()), throwsArgumentError);
+  });
+  test('scene rejects invalid identities, coordinates and foreign layers', () {
+    final a = layer('a', chart());
+    final b = layer('b', chart());
+    final stack = ChartLayers([a, b], referenceId: 'a');
+    final valid = ChartMark(a, 'planet:Sun', 'Sun', 359.5);
+    final other = ChartMark(b, 'planet:Sun', 'Sun', 0.5);
+    final source = [valid, other];
+    final scene = ChartScene(stack, source, []);
+    source.clear();
+    expect(scene.marks, [valid, other]);
+    expect(scene.marks.first.longitude, 359.5);
+    expect(() => scene.marks.clear(), throwsUnsupportedError);
+    for (final invalid in [
+      ChartMark(a, '', 'Sun', 0),
+      ChartMark(a, 'planet:Sun', '', 0),
+      ChartMark(a, 'planet:Sun', 'Sun', double.nan),
+      ChartMark(a, 'planet:Sun', 'Sun', double.infinity),
+      ChartMark(a, 'planet:Sun', 'Sun', 0, speed: double.nan),
+      ChartMark(layer('a', chart()), 'planet:Sun', 'Sun', 0),
+    ]) {
+      expect(() => ChartScene(stack, [invalid], []), throwsArgumentError);
+    }
+    expect(() => ChartScene(stack, [valid, valid], []), throwsArgumentError);
   });
 }
