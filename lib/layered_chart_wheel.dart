@@ -19,6 +19,12 @@ const dialPeriods = [360.0, 180.0, 90.0, 45.0, 22.5, 11.25];
 double projection(double longitude, double period) =>
     normalize(longitude, period) * 360 / period;
 
+/// Fixed-zero dial geometry, preserving the classical angular direction.
+Offset uranianDialPoint(Offset center, double radius, double longitude, double period) {
+  final angle = (-90 - projection(longitude, period)) * math.pi / 180;
+  return center + Offset(math.cos(angle), math.sin(angle)) * radius;
+}
+
 class WheelHit {
   final ChartMark mark;
   final Offset anchor;
@@ -33,6 +39,8 @@ class LayeredChartWheel extends CustomPainter {
   final ChartLayers data;
   final List<ChartMark> marks;
   final double period, interval, orb;
+  final bool uranian;
+  bool get isDial => uranian || period != 360;
   final double? pointer;
   final Map<int, double> orbs;
   final List<Color> palette;
@@ -45,6 +53,7 @@ class LayeredChartWheel extends CustomPainter {
     this.data, {
     List<ChartMark>? marks,
     this.period = 360,
+    this.uranian = false,
     this.interval = 90,
     this.pointer,
     this.orb = 1,
@@ -53,7 +62,9 @@ class LayeredChartWheel extends CustomPainter {
   }) : marks = List.unmodifiable(marks ?? data.layers.expand(coreMarks));
   bool contact(ChartMark m) =>
       pointer != null && dialDistance(pointer!, m.longitude, interval) <= orb;
-  Offset at(Size s, double lon, double r) => layeredChartPoint(
+  Offset at(Size s, double lon, double r) => isDial
+      ? uranianDialPoint(s.center(Offset.zero), s.shortestSide * .435 * r, lon, period)
+      : layeredChartPoint(
     s.center(Offset.zero),
     s.shortestSide * .435 * r,
     projection(lon, period),
@@ -152,12 +163,12 @@ class LayeredChartWheel extends CustomPainter {
       final a = i * period / 12;
       c.drawLine(pos(a, .83), pos(a, 1), line);
       label(
-        period == 360 ? signs[i] : '${double.parse(a.toStringAsFixed(4))}°',
-        pos(period == 360 ? a + 15 : a, .945),
+        !isDial ? signs[i] : '${double.parse(a.toStringAsFixed(4))}°',
+        pos(!isDial ? a + 15 : a, .945),
         Colors.amber,
-        period == 360 ? 16 : 9,
+        !isDial ? 16 : 9,
       );
-      if (period != 360) continue;
+      if (isDial) continue;
       final h = ref.houses[i];
       c.drawLine(pos(h, .83), pos(h, .19), line);
       label(
@@ -167,7 +178,7 @@ class LayeredChartWheel extends CustomPainter {
         9,
       );
     }
-    if (period == 360) {
+    if (!isDial) {
       for (final axis in {'ASC': ref.asc, 'MC': ref.mc}.entries) {
         c.drawLine(
           pos(axis.value, .83),
