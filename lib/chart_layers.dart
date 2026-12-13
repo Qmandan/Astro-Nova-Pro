@@ -74,6 +74,20 @@ class ChartLayers {
   ChartLayer get reference => layers.firstWhere((l) => l.id == referenceId);
 }
 
+/// Shared zodiac identity, independent of renderer and chart orientation.
+const zodiacGlyphs = [
+  '♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓',
+];
+
+/// Request monochrome text presentation for zodiac and planetary symbols.
+/// Actual glyph coverage must still be verified on the target device.
+String chartTextPresentation(String value) => value.runes.map((r) {
+  final symbol = String.fromCharCode(r);
+  return zodiacGlyphs.contains(symbol) || chartGlyphs.containsValue(symbol)
+      ? '$symbol\uFE0E'
+      : symbol;
+}).join();
+
 const chartGlyphs = {
   'Güneş': '☉',
   'Ay': '☽',
