@@ -1,0 +1,19 @@
+# Chart engine redesign (HM-01–12)
+
+Baseline: CI 451 success, commit 232d57ac99223121c868269690d231f8ae301227.
+Chart presentation is the current priority; defer new calculation methods. Preserve existing engines, data, settings, identity, and tests. CORE independent numerical audit remains open.
+
+1. HM-01: inventory all existing result producers and chart consumers; use immutable ChartScene/ChartLayers/ChartMark snapshots where appropriate; explicit unsupported cases.
+2. HM-02: consistent readable astronomical glyphs, text fallback and actual font verification on Android.
+3. HM-03: true 360-degree geometry, houses, ASC/DSC/MC/IC, zodiac ticks, aspect chords.
+4. HM-04: degree/minute labels, collision-aware layout, true anchors and leaders; disclose unplaced labels and provide accessible identity list.
+5. HM-05: independent display filters and individual selection; never silently alter computation or discard results.
+6. HM-06: six dial periods 360/180/90/45/22.5/11.25; preserve absolute longitudes and distinguish folded projection from moving axes.
+7. HM-07: single/bi/tri layer rendering, distinct colors and explicit reference; preserve epoch and identity.
+8. HM-08: hit testing shares painted layout, overlap chooser, full identity, available source-backed keywords, notes and aspects.
+9. HM-09: preserve existing axis/time interactions and lifecycle safety; no new advanced gesture engines in this release.
+10. HM-10: readable aspect lines, selected-factor highlighting and explicit aspect scope.
+11. HM-11: integrate existing natal, transit, progression, solar arc, returns, relationship, Hamburg, catalog, midpoint and formula outputs where mathematically supported; do not fabricate positions for unsupported techniques.
+12. HM-12: actual Flutter rendering, small portrait/landscape, light/dark, text scale, dense charts, Android physical acceptance and performance.
+
+Gate each batch with CI. Never weaken numerical or behavioral assertions to pass a redesign; adapt navigation steps when necessary and test new paths. Keep chart first, compact controls, and direct access to all existing functionality. Do not claim mockups are working APKs. No merge or release acceptance before verified tests and user physical review.
