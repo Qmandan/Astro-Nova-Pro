@@ -346,7 +346,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
               palette: colors,
             );
     return Scaffold(
-      backgroundColor: const Color(0xff101726),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(r.profile.isEmpty ? 'Harita' : r.profile),
         actions: [
@@ -377,6 +377,45 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                       padding: const EdgeInsets.all(12),
                       sliver: SliverList.list(
                         children: [
+                          Wrap(
+                            spacing: 12,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              periodMenu('Kadran', period, (v) => period = v),
+                              Text(selected.map((k) => kinds[k]).join(' + ')),
+                            ],
+                          ),
+                          if (error.isNotEmpty)
+                            Text(
+                              error,
+                              style: const TextStyle(
+                                color: Colors.orangeAccent,
+                              ),
+                            ),
+                          if (s == null && error.isEmpty)
+                            const LinearProgressIndicator(),
+                          if (painter != null) ...[
+                            LayoutBuilder(
+                              builder: (context, constraints) {
+                                final height = MediaQuery.sizeOf(context).height;
+                                final side = constraints.maxWidth.clamp(0.0, (height - 200).clamp(120.0, 900.0)).toDouble();
+                                return SizedBox(height: side, child: wheel(painter, s!));
+                              },
+                            ),
+                            if (period == 360)
+                              CheckboxListTile(
+                                value: showAspects,
+                                title: const Text('Referans gezegen açıları'),
+                                subtitle: const Text(
+                                  'Kırmızı 90° ve 180° • Mavi diğer açılar',
+                                ),
+                                onChanged:
+                                    (v) => setState(() => showAspects = v!),
+                              ),
+                          ],
+                          ExpansionTile(
+                            title: const Text('Katmanlar ve zaman'),
+                            children: [
                           Text(
                             '${r.natal.settings.ayanamsa?.name ?? "Tropikal"} • ${r.system} • ${r.natal.settings.mode.name} • ${r.natal.settings.nodeMode.name}',
                           ),
@@ -410,7 +449,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                             onPressed: chooseTime,
                             icon: const Icon(Icons.event),
                             label: Text(
-                              'Hedef UTC • ${target.toIso8601String()}',
+                              'Hedef UTC • ${target.toIso8601String().substring(0, 16).replaceFirst('T', ' ')}',
                             ),
                           ),
                           Wrap(
@@ -506,42 +545,9 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                                     ],
                               ),
                             ),
-                          Wrap(
-                            spacing: 12,
-                            children: [
-                              periodMenu('Kadran', period, (v) => period = v),
-                              periodMenu(
-                                'Eksen',
-                                interval,
-                                (v) => interval = v,
-                              ),
+                          periodMenu('Eksen', interval, (v) => interval = v),
                             ],
                           ),
-                          if (error.isNotEmpty)
-                            Text(
-                              error,
-                              style: const TextStyle(
-                                color: Colors.orangeAccent,
-                              ),
-                            ),
-                          if (s == null && error.isEmpty)
-                            const LinearProgressIndicator(),
-                          if (painter != null) ...[
-                            AspectRatio(
-                              aspectRatio: 1,
-                              child: wheel(painter, s!),
-                            ),
-                            if (period == 360)
-                              CheckboxListTile(
-                                value: showAspects,
-                                title: const Text('Referans gezegen açıları'),
-                                subtitle: const Text(
-                                  'Kırmızı 90° ve 180° • Mavi diğer açılar',
-                                ),
-                                onChanged:
-                                    (v) => setState(() => showAspects = v!),
-                              ),
-                          ],
                           Wrap(
                             children: [
                               TextButton(
