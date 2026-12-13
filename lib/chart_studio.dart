@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'analysis.dart';
 import 'catalog_wheel.dart';
 import 'chart_layers.dart';
+import 'chart_style.dart';
 import 'chart_session.dart';
 import 'hamburg.dart';
 import 'layered_chart_wheel.dart';
@@ -354,7 +355,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
               palette: colors,
             );
     return Scaffold(
-      backgroundColor: const Color(0xff101726),
+      backgroundColor: ChartStyle.dark.background,
       appBar: AppBar(
         title: Text(r.profile.isEmpty ? 'Harita' : r.profile),
         actions: [

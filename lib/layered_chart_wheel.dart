@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'chart_layers.dart';
+import 'chart_style.dart';
 import 'analysis.dart';
 import 'midpoints.dart';
 
@@ -40,6 +41,7 @@ class LayeredChartWheel extends CustomPainter {
   final List<ChartMark> marks;
   final double period, interval, orb;
   final bool uranian;
+  final ChartStyle style;
   bool get isDial => uranian || period != 360;
   final double? pointer;
   final Map<int, double> orbs;
@@ -54,6 +56,7 @@ class LayeredChartWheel extends CustomPainter {
     List<ChartMark>? marks,
     this.period = 360,
     this.uranian = false,
+    this.style = ChartStyle.dark,
     this.interval = 90,
     this.pointer,
     this.orb = 1,
@@ -138,7 +141,7 @@ class LayeredChartWheel extends CustomPainter {
     final line =
         Paint()
           ..style = PaintingStyle.stroke
-          ..color = Colors.white38;
+          ..color = style.line;
     void label(String text, Offset at, Color color, [double size = 11]) {
       final t = TextPainter(
         text: TextSpan(
@@ -178,7 +181,7 @@ class LayeredChartWheel extends CustomPainter {
       label(
         !isDial ? signs[i] : '${double.parse(a.toStringAsFixed(4))}°',
         pos(!isDial ? a + 15 : a, .945),
-        Colors.amber,
+        style.zodiac,
         !isDial ? 16 : 9,
       );
       if (isDial) continue;
@@ -187,7 +190,7 @@ class LayeredChartWheel extends CustomPainter {
       label(
         '${i + 1}',
         pos(h + norm(ref.houses[(i + 1) % 12] - h) / 2, .226),
-        Colors.white70,
+        style.muted,
         9,
       );
     }
@@ -197,11 +200,11 @@ class LayeredChartWheel extends CustomPainter {
           pos(axis.value, .83),
           pos(axis.value + 180, .83),
           Paint()
-            ..color = Colors.lightBlueAccent
+            ..color = style.axis
             ..strokeWidth = 1.3,
         );
-        label(axis.key, pos(axis.value, 1.065), Colors.white, 9);
-        label(axis.key == 'ASC' ? 'DSC' : 'IC', pos(axis.value + 180, 1.065), Colors.white, 9);
+        label(axis.key, pos(axis.value, 1.065), style.text, 9);
+        label(axis.key == 'ASC' ? 'DSC' : 'IC', pos(axis.value + 180, 1.065), style.text, 9);
       }
       for (final a in aspects(ref.planets, orbs)) {
         c.drawLine(
@@ -210,8 +213,8 @@ class LayeredChartWheel extends CustomPainter {
           Paint()
             ..color =
                 [90, 180].contains(a.angle)
-                    ? Colors.redAccent
-                    : Colors.lightBlueAccent,
+                    ? style.hardAspect
+                    : style.softAspect,
         );
       }
     }
@@ -222,11 +225,11 @@ class LayeredChartWheel extends CustomPainter {
           pos(angle + i * interval, .83),
           Paint()
             ..color =
-                i == 0 ? Colors.pinkAccent : Colors.pinkAccent.withAlpha(110)
+                i == 0 ? style.pointer : style.pointer.withAlpha(110)
             ..strokeWidth = i == 0 ? 2.5 : 1,
         );
       }
-      c.drawCircle(pos(angle, .83), 4, Paint()..color = Colors.pinkAccent);
+      c.drawCircle(pos(angle, .83), 4, Paint()..color = style.pointer);
     }
     for (var i = 1; i < data.layers.length; i++) {
       c.drawCircle(
@@ -237,7 +240,7 @@ class LayeredChartWheel extends CustomPainter {
     }
     final missing = unplacedCount(s);
     if (missing > 0) {
-      label('$missing etiket listede', Offset(center.dx, s.height - 8), Colors.white70, 10);
+      label('$missing etiket listede', Offset(center.dx, s.height - 8), style.muted, 10);
     }
     for (final hit in layout(s)) {
       final color = palette[data.layers.indexOf(hit.mark.layer)];
@@ -249,7 +252,7 @@ class LayeredChartWheel extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2
-            ..color = Colors.pinkAccent,
+            ..color = style.pointer,
         );
       }
       if (hit.box case final box?) {
@@ -262,7 +265,7 @@ class LayeredChartWheel extends CustomPainter {
         );
         c.drawRRect(
           RRect.fromRectAndRadius(box, const Radius.circular(4)),
-          Paint()..color = const Color(0xff172136),
+          Paint()..color = style.labelBackground,
         );
         label(hit.text, box.center, color, 11);
       }

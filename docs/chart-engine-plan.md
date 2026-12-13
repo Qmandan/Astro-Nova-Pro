@@ -23,3 +23,6 @@ All six Uranian dial periods, including 360, use fixed zero at twelve o'clock (n
 
 ## Professional rendering acceptance (HM02–04 joint gate)
 Use a verified, redistribution-compatible astronomical glyph font with explicit text presentation; no emoji zodiac rendering. Audit glyph coverage for planets, signs, nodes, Chiron, Hamburg factors and aspects; use stable identity and readable text fallback for catalog objects without standard glyphs. Measure actual text bounds, preserve true longitude anchors, show leaders and disclose unplaced labels. Render degree/minute and retrograde status consistently. Verify ASC/DSC/MC/IC, house numbers, tick hierarchy and selected aspect chords. Require actual Android font and dense-chart screenshots in both themes; CI alone is insufficient. Solar Fire is the functional reference, not a source of copied proprietary artwork.
+
+## Scope update: no chart feature deferral
+HM12 includes chart designer and reusable templates; HM13 themes, palettes, frames and animation; HM14 export/print; HM15 numerical, visual and physical acceptance (including original HM12 gates). Keep all open until verified. Central ChartStyle is rendering-only; initial dark default preserved. Light style definition alone is not a completed theme or editor.
