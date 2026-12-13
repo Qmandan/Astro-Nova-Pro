@@ -36,6 +36,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   String error = '';
   bool extras = false, pairs = false, expanded = false, showAspects = true;
   double period = 360, interval = 90, orb = 1;
+  bool uranian = false;
   double? manual;
   String? follow;
   StepUnit unit = StepUnit.gun;
@@ -339,6 +340,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
               s.data,
               marks: visible,
               period: period,
+              uranian: uranian,
               interval: interval,
               pointer: pointer,
               orb: orb,
@@ -509,7 +511,23 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                           Wrap(
                             spacing: 12,
                             children: [
-                              periodMenu('Kadran', period, (v) => period = v),
+                              ChoiceChip(
+                                label: const Text('Klasik harita'),
+                                selected: !uranian && period == 360,
+                                onSelected: (_) => setState(() {
+                                  uranian = false;
+                                  period = 360;
+                                }),
+                              ),
+                              ChoiceChip(
+                                label: const Text('Uranyen kadran'),
+                                selected: uranian || period != 360,
+                                onSelected: (_) => setState(() => uranian = true),
+                              ),
+                              periodMenu('Kadran', period, (v) {
+                                period = v;
+                                uranian = true;
+                              }),
                               periodMenu(
                                 'Eksen',
                                 interval,
@@ -531,7 +549,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
                               aspectRatio: 1,
                               child: wheel(painter, s!),
                             ),
-                            if (period == 360)
+                            if (!uranian && period == 360)
                               CheckboxListTile(
                                 value: showAspects,
                                 title: const Text('Referans gezegen açıları'),
