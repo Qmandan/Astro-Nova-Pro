@@ -387,6 +387,37 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
       );
     },
   );
+  Widget chartIdentity(ChartRequest r) {
+    final birth = r.natal.utc.toUtc();
+    String two(int n) => n.toString().padLeft(2, '0');
+    final date = '${two(birth.day)}.${two(birth.month)}.${birth.year}';
+    final time = '${two(birth.hour)}:${two(birth.minute)}';
+    final style = lightChart ? ChartStyle.light : ChartStyle.dark;
+    return ColoredBox(
+      color: style.background,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(r.profile.isEmpty ? 'Doğum haritası' : r.profile,
+                style: TextStyle(color: style.text, fontSize: 16, fontWeight: FontWeight.w600)),
+            Text('$date • $time UTC', style: TextStyle(color: style.text)),
+            Text('${r.lat.abs().toStringAsFixed(4)}° ${r.lat < 0 ? "S" : "N"} • ${r.lon.abs().toStringAsFixed(4)}° ${r.lon < 0 ? "W" : "E"}',
+                style: TextStyle(color: style.text, fontSize: 12)),
+            Text('${r.natal.settings.ayanamsa?.name ?? "Tropikal"} • ${r.system} • ${r.natal.settings.mode.name}',
+                style: TextStyle(color: style.text, fontSize: 12)),
+            if (selected.any((k) => k != Kind.natal))
+              Text('Hedef UTC: ${target.toIso8601String()}', style: TextStyle(color: style.text, fontSize: 12)),
+            if (renderedTarget != null && renderedTarget != target)
+              Text('Gösterilen UTC: ${renderedTarget!.toIso8601String()}', style: TextStyle(color: style.text, fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget periodMenu(
     String label,
     double value,
@@ -478,16 +509,21 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
       body: SafeArea(
         child:
             expanded && painter != null
-                ? wheel(painter, s!)
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      chartIdentity(r),
+                      Expanded(child: wheel(painter, s!)),
+                    ],
+                  )
                 : CustomScrollView(
                   slivers: [
                     SliverPadding(
                       padding: const EdgeInsets.all(12),
                       sliver: SliverList.list(
                         children: [
-                          Text(
-                            '${r.natal.settings.ayanamsa?.name ?? "Tropikal"} • ${r.system} • ${r.natal.settings.mode.name} • ${r.natal.settings.nodeMode.name}',
-                          ),
+                          chartIdentity(r),
+                          Text('Ay düğümü: ${r.natal.settings.nodeMode.name}'),
                           Wrap(
                             spacing: 6,
                             children: [
