@@ -98,7 +98,7 @@ class LayeredChartWheel extends CustomPainter {
       final minutes = (longitude * 60).floor();
       final text = '$short${(m.speed ?? 0) < 0 ? "℞" : ""}\n${minutes ~/ 60}°${(minutes % 60).toString().padLeft(2, '0')}′';
       final measured = TextPainter(
-        text: TextSpan(text: text, style: const TextStyle(fontFamily: 'Roboto', fontSize: 11)),
+        text: TextSpan(text: chartTextPresentation(text), style: const TextStyle(fontFamily: 'Roboto', fontSize: 11)),
         textAlign: TextAlign.center,
         textDirection: TextDirection.ltr,
       )..layout();
@@ -140,7 +140,7 @@ class LayeredChartWheel extends CustomPainter {
     void label(String text, Offset at, Color color, [double size = 11]) {
       final t = TextPainter(
         text: TextSpan(
-          text: text,
+          text: chartTextPresentation(text),
           style: TextStyle(fontFamily: "Roboto", color: color, fontSize: size),
         ),
         textAlign: TextAlign.center,
@@ -169,7 +169,7 @@ class LayeredChartWheel extends CustomPainter {
         line,
       );
     }
-    const signs = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+    const signs = zodiacGlyphs;
     for (var i = 0; i < 12; i++) {
       final a = i * period / 12;
       c.drawLine(pos(a, .83), pos(a, 1), line);
