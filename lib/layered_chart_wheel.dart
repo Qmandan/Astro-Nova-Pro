@@ -243,7 +243,18 @@ class LayeredChartWheel extends CustomPainter {
       label('$missing etiket listede', Offset(center.dx, s.height - 8), style.muted, 10);
     }
     for (final hit in layout(s)) {
-      final color = palette[data.layers.indexOf(hit.mark.layer)];
+      final requested = palette[data.layers.indexOf(hit.mark.layer)];
+      // Preserve the selected layer hue where possible, but enforce readable
+      // contrast against the actual chart background, not the app theme.
+      final background = style.background;
+      double contrast(Color a, Color b) {
+        final x = a.computeLuminance(), y = b.computeLuminance();
+        return (math.max(x, y) + .05) / (math.min(x, y) + .05);
+      }
+      var color = requested;
+      for (var step = 1; step <= 20 && contrast(color, background) < 4.5; step++) {
+        color = Color.lerp(requested, style.text, step / 20)!;
+      }
       c.drawCircle(hit.anchor, 2.5, Paint()..color = color);
       if (contact(hit.mark)) {
         c.drawCircle(
@@ -262,10 +273,6 @@ class LayeredChartWheel extends CustomPainter {
           Paint()
             ..color = color.withAlpha(125)
             ..strokeWidth = .7,
-        );
-        c.drawRRect(
-          RRect.fromRectAndRadius(box, const Radius.circular(4)),
-          Paint()..color = style.labelBackground,
         );
         label(hit.text, box.center, color, 11);
       }
