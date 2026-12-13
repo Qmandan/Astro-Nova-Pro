@@ -117,7 +117,22 @@ class ChartScene {
   final List<String> warnings;
   ChartScene(this.data, Iterable<ChartMark> marks, Iterable<String> warnings)
     : marks = List.unmodifiable(marks),
-      warnings = List.unmodifiable(warnings);
+      warnings = List.unmodifiable(warnings) {
+    final keys = <String>{};
+    for (final mark in this.marks) {
+      if (!data.layers.any((layer) => identical(layer, mark.layer))) {
+        throw ArgumentError('Chart mark belongs to an unknown layer: ${mark.key}');
+      }
+      if (mark.id.trim().isEmpty || mark.name.trim().isEmpty ||
+          !mark.longitude.isFinite ||
+          (mark.speed != null && !mark.speed!.isFinite)) {
+        throw ArgumentError('Invalid chart mark: ${mark.key}');
+      }
+      if (!keys.add(mark.key)) {
+        throw ArgumentError('Duplicate chart mark: ${mark.key}');
+      }
+    }
+  }
 }
 
 // Only plain snapshots cross the isolate boundary. Keep preferences, UI
