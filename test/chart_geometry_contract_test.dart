@@ -54,6 +54,16 @@ void main() {
     expect(chartTextPresentation('♂'), '♂\uFE0E');
   });
 
+  test('dial anchors are invariant across two full periods', () {
+    // Geometry hit testing is exercised by the chart acceptance suite;
+    // cardinal wrap is independent of label placement.
+    for (final p in dialPeriods) {
+      final a = uranianDialPoint(Offset.zero, 50, 0, p);
+      final b = uranianDialPoint(Offset.zero, 50, p * 2, p);
+      expect((a - b).distance, lessThan(1e-9));
+    }
+  });
+
   test('glyph identity is independent of ordering and unknown factors', () {
     final names = ['Mars', 'Ay', 'Güneş', 'Güney Ay Düğümü', 'Ceres'];
     expect(names.map(chartGlyph).toList(), ['♂', '☽', '☉', '☋', 'Ceres']);

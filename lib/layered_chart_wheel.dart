@@ -124,6 +124,8 @@ class LayeredChartWheel extends CustomPainter {
     return _hits = List.unmodifiable(result);
   }
 
+  int unplacedCount(Size s) => layout(s).where((hit) => hit.box == null).length;
+
   List<ChartMark> hits(Size s, Offset p) => [
     for (final hit in layout(s))
       if (hit.contains(p)) hit.mark,
@@ -232,6 +234,10 @@ class LayeredChartWheel extends CustomPainter {
         radius * (.815 - i * .55 / data.layers.length),
         line,
       );
+    }
+    final missing = unplacedCount(s);
+    if (missing > 0) {
+      label('$missing etiket listede', Offset(center.dx, s.height - 8), Colors.white70, 10);
     }
     for (final hit in layout(s)) {
       final color = palette[data.layers.indexOf(hit.mark.layer)];

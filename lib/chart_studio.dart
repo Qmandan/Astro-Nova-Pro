@@ -284,6 +284,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   Widget wheel(LayeredChartWheel painter, ChartScene current) => LayoutBuilder(
     builder: (context, c) {
       final size = Size.square(c.biggest.shortestSide);
+      final unplaced = painter.unplacedCount(size);
       return Center(
         child: SizedBox.fromSize(
           size: size,
@@ -294,7 +295,12 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
               behavior: HitTestBehavior.opaque,
               onTapUp:
                   (e) => inspect(painter.hits(size, e.localPosition), current),
-              child: CustomPaint(painter: painter),
+              child: Semantics(
+                label: unplaced == 0
+                    ? 'Astroloji haritası'
+                    : 'Astroloji haritası. $unplaced gösterge etiketi sığmadı; gösterge listesinden erişilebilir.',
+                child: CustomPaint(painter: painter),
+              ),
             ),
           ),
         ),
