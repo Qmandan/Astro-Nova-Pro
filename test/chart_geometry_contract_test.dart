@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:astro_nova_pro/chart_layers.dart';
+import 'package:astro_nova_pro/layered_chart_wheel.dart';
+
+void main() {
+  test('cardinal coordinates follow the existing zodiac orientation', () {
+    const center = Offset(120, 100);
+    void check(double lon, double asc, Offset expected) {
+      final actual = layeredChartPoint(center, 80, lon, asc);
+      expect(actual.dx, closeTo(expected.dx, 1e-9));
+      expect(actual.dy, closeTo(expected.dy, 1e-9));
+    }
+    check(0, 0, const Offset(40, 100));
+    check(90, 0, const Offset(120, 180));
+    check(180, 0, const Offset(200, 100));
+    check(270, 0, const Offset(120, 20));
+    check(123, 123, const Offset(40, 100));
+    check(483, 123, const Offset(40, 100));
+  });
+
+  test('folded periods preserve equivalent projected positions', () {
+    for (final period in dialPeriods) {
+      expect(projection(period / 4, period), closeTo(90, 1e-9));
+      expect(projection(period * 1.25, period), closeTo(90, 1e-9));
+      expect(projection(-period / 4, period), closeTo(270, 1e-9));
+    }
+  });
+
+  test('glyph identity is independent of ordering and unknown factors', () {
+    final names = ['Mars', 'Ay', 'Güneş', 'Güney Ay Düğümü', 'Ceres'];
+    expect(names.map(chartGlyph).toList(), ['♂', '☽', '☉', '☋', 'Ceres']);
+    expect(names.reversed.map(chartGlyph).toList(),
+        ['Ceres', '☋', '☉', '☽', '♂']);
+  });
+}
