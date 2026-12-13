@@ -46,7 +46,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   bool extras = false, pairs = false, expanded = false, showAspects = true;
   double period = 360, interval = 90, orb = 1;
   bool uranian = false;
-  bool lightChart = false;
+  bool lightChart = true;
   double? manual;
   String? follow;
   StepUnit unit = StepUnit.gun;
@@ -68,9 +68,16 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
     if (old.request != widget.request) reset();
   }
 
+  void cancelDragRefresh() {
+    dragRefresh?.cancel();
+    dragRefresh = null;
+  }
+
   void reset() {
     pause();
-    dragRefresh?.cancel();
+    cancelDragRefresh();
+    dragAngle = null;
+    dragRemainder = 0;
     touchTime = false;
     renderedTarget = null;
     follow = null;
@@ -93,7 +100,10 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed && timer != null) setState(pause);
+    if (state != AppLifecycleState.resumed) {
+      if (timer != null) setState(pause);
+      scrubEnd();
+    }
   }
 
   @override
@@ -101,13 +111,13 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     revision++;
     pause();
-    dragRefresh?.cancel();
+    cancelDragRefresh();
     zoom.dispose();
     super.dispose();
   }
 
   Future<void> refresh({bool retainScene = false}) async {
-    dragRefresh?.cancel();
+    cancelDragRefresh();
     final requestedTarget = target;
     final id = ++revision;
     bool current() => mounted && id == revision;
@@ -146,7 +156,9 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
         setState(() {
           pause();
           refreshing = false;
-          if (retainScene && renderedTarget != null) target = renderedTarget!;
+          if (retainScene && renderedTarget != null && target == requestedTarget) {
+            target = renderedTarget!;
+          }
           error = '$e';
         });
     }
@@ -335,8 +347,7 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
   void scrubEnd() {
     dragAngle = null;
     if (dragRefresh != null) {
-      dragRefresh!.cancel();
-      dragRefresh = null;
+      cancelDragRefresh();
       refresh(retainScene: true);
     }
   }
@@ -432,11 +443,14 @@ class _Studio extends State<ChartStudio> with WidgetsBindingObserver {
             IconButton(
               tooltip: canScrub ? 'Yakınlaştırma moduna geç' : 'Dokunarak zamanı değiştir',
               isSelected: canScrub,
-              onPressed: () => setState(() {
+              onPressed: () {
+                scrubEnd();
+                setState(() {
                 pause();
                 touchTime = !touchTime;
                 zoom.value = Matrix4.identity();
-              }),
+                });
+              },
               icon: const Icon(Icons.swipe),
             ),
           IconButton(
