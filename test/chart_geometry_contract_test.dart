@@ -27,6 +27,23 @@ void main() {
     }
   });
 
+  test('all six Uranian dials have fixed north zero and wrap consistently', () {
+    const center = Offset(120, 100);
+    for (final period in dialPeriods) {
+      void check(double longitude, Offset expected) {
+        final actual = uranianDialPoint(center, 80, longitude, period);
+        expect(actual.dx, closeTo(expected.dx, 1e-9));
+        expect(actual.dy, closeTo(expected.dy, 1e-9));
+      }
+      check(0, const Offset(120, 20));
+      check(period / 4, const Offset(40, 100));
+      check(period / 2, const Offset(120, 180));
+      check(period * .75, const Offset(200, 100));
+      check(period, const Offset(120, 20));
+      check(-period / 4, const Offset(200, 100));
+    }
+  });
+
   test('glyph identity is independent of ordering and unknown factors', () {
     final names = ['Mars', 'Ay', 'Güneş', 'Güney Ay Düğümü', 'Ceres'];
     expect(names.map(chartGlyph).toList(), ['♂', '☽', '☉', '☋', 'Ceres']);
